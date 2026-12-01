@@ -255,3 +255,19 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.14) 0,rgba(255,255,25
  body.avec-fond .cosy-coin{display:none}
 }
 @media print{.cosy-coin{display:none!important}}
+
+/* Créateur d'habitant (2026-12-01) */
+.avh{font-size:19px;margin:18px 0 8px}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 0 6px}
+.preset{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border:0;border-radius:20px;cursor:pointer;font:700 13.5px "Nunito",sans-serif;color:#4a3322;
+  background:linear-gradient(180deg,#fffefb,#fbf1de);box-shadow:inset 0 0 0 2px var(--cz-trait),0 4px 0 #e6d2b0;transition:transform .12s}
+.preset:hover{transform:translateY(-2px)}
+.preset[aria-pressed=true]{box-shadow:inset 0 0 0 3px #447f33,0 4px 0 #2f5d23;background:linear-gradient(180deg,#f3fbee,#e4f4dc)}
+.preset .avsvg{border-radius:16px}
+.avgrp{margin:0 0 6px;border-radius:16px;background:rgba(255,250,240,.7);box-shadow:inset 0 0 0 2px var(--cz-trait);padding:6px 12px}
+.avgrp>summary{font:600 16px "Fredoka",sans-serif;color:#4a3322;padding:4px 0}
+.avgrp .optav{margin:4px 0 8px}
+.creator .apercu{position:sticky;top:12px}
+@media (max-width:560px){.creator .apercu{position:static;margin:0 auto}.presets{grid-template-columns:repeat(4,1fr)}}
+.card.profil{max-width:900px}
+.profil input{padding:10px 14px;font:16px "Nunito",sans-serif}

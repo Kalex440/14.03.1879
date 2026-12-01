@@ -473,13 +473,17 @@
   async function pageProfil() {
     document.title = "Mon profil · " + (SITE ? SITE.titre : "Révisions");
     const premiere = !avatarOk();
-    let cfg = avatarOk() ? { ...avatar() } : Avatar.defaut();
+    let cfg = avatarOk() ? { ...avatar() } : Avatar.defaut(); cfg = Avatar.normalise(cfg);
     const A = Avatar, sw = (cle, liste, nom) => `<fieldset class="optav"><legend>${nom}</legend><div class="rang">${liste.map((c, i) => `<button type="button" class="sw" data-k="${cle}" data-v="${i}" style="--sw:${c}" aria-label="${nom} ${i + 1}" aria-pressed="false"></button>`).join("")}</div></fieldset>`;
+    const grp = () => { const G = []; (A.OPTIONS || []).forEach(o => { let g = G.find(x => x.n === o.groupe); if (!g) G.push(g = { n: o.groupe, h: "" }); g.h += o.type === "couleur" ? sw(o.cle, o.valeurs, o.nom) : fm(o.cle, o.valeurs, o.nom); }); return G.map((g, i) => `<details class="avgrp" open><summary>${esc(g.n)}</summary>${g.h}</details>`).join(""); };
     const fm = (cle, liste, nom) => `<fieldset class="optav"><legend>${nom}</legend><div class="rang">${liste.map(v => `<button type="button" class="fm" data-k="${cle}" data-v="${v}" aria-pressed="false">${A.NOMS[v]}</button>`).join("")}</div></fieldset>`;
     main.innerHTML = `<div class="card profil"><h1>${premiere ? "Crée ton personnage" : "Mon profil"}</h1>
       <p class="mut">Ton personnage et ton pseudo restent <b>sur ton appareil</b>. Utilise un pseudo plutôt que ton nom complet.</p>
+      <h2 class="avh">Choisis un habitant tout fait…</h2>
+      <div class="presets" role="group" aria-label="Personnages tout faits">${(A.PRESETS || []).map((x, i) => `<button type="button" class="preset" data-p="${i}" aria-pressed="false">${A.svg(x.cfg, 64, "")}<span>${esc(x.nom)}</span></button>`).join("")}</div>
+      <h2 class="avh">…puis personnalise-le</h2>
       <div class="creator"><div class="apercu" id="apercu" role="img" aria-live="polite"></div>
-        <div class="opts">${sw("peau", A.PEAUX, "Peau")}${fm("coiffure", A.COIFFURES, "Coiffure")}${sw("cheveux", A.CHEVEUX, "Couleur des cheveux")}${fm("yeux", A.YEUX, "Yeux")}${fm("bouche", A.BOUCHES, "Bouche")}${sw("haut", A.HAUTS, "Couleur du haut")}${sw("fond", A.FONDS, "Fond")}
+        <div class="opts">${grp()}
         <button type="button" class="btn alt sm" id="hasard">🎲 Au hasard</button></div></div>
       <label for="pPseudo">Prénom ou pseudo</label><input id="pPseudo" maxlength="30" value="${esc(pseudo())}" placeholder="Ex. : Léa T2">
       <button class="btn" id="pOk" type="button">${premiere ? "C'est parti !" : "Enregistrer"}</button> <span class="note" id="pMsg" aria-live="polite"></span></div>
@@ -487,9 +491,11 @@
     const maj = () => {
       main.querySelector("#apercu").innerHTML = A.svg(cfg, 168, "Aperçu de ton personnage");
       main.querySelectorAll(".sw,.fm").forEach(b => b.setAttribute("aria-pressed", String(cfg[b.dataset.k]) === b.dataset.v));
+      main.querySelectorAll(".preset").forEach(b => b.setAttribute("aria-pressed", String(JSON.stringify(A.PRESETS[+b.dataset.p].cfg) === JSON.stringify(cfg))));
     };
     main.querySelector(".creator").addEventListener("click", e => { const b = e.target.closest(".sw,.fm"); if (!b) return; cfg[b.dataset.k] = (b.classList.contains("sw") ? +b.dataset.v : b.dataset.v); maj(); });
     main.querySelector("#hasard").onclick = () => { cfg = A.aleatoire(); maj(); };
+    main.querySelector(".presets").addEventListener("click", e => { const b = e.target.closest(".preset"); if (!b) return; cfg = { ...A.PRESETS[+b.dataset.p].cfg }; maj(); });
     maj();
     main.querySelector("#pOk").onclick = () => {
       store.set("avatar", cfg); store.set("pseudo", main.querySelector("#pPseudo").value.trim()); majNavProfil();
