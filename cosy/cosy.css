@@ -1,0 +1,217 @@
+/* ===== Décor « village cosy » (créé le 2026-12-01) =====
+   Direction artistique originale : pastel, bois, feuilles, bulles arrondies.
+   Chargé APRÈS les autres feuilles de style : il ne fait que changer l'apparence.
+   Tout est dessiné pour ce site (aucune image, police ou personnage d'un jeu existant). */
+
+:root{
+  --cz-creme:#fffaf0; --cz-creme2:#fdf1dc; --cz-papier:#fffdf7;
+  --cz-bois:#8a5a34; --cz-bois2:#7a4c2a; --cz-bois-l:#e9c999; --cz-bois-ll:#f6e4c4;
+  --cz-feuille:#4f8a3b; --cz-feuille-l:#8cc977; --cz-menthe:#e4f4dc;
+  --cz-ciel:#cdeef5; --cz-peche:#ffe3cc; --cz-rose:#f6b9c9; --cz-miel:#ffd770;
+  --cz-encre:#3d2e22; --cz-mut:#6b5644; --cz-trait:#ead9bd;
+  --ink:var(--cz-encre); --mut:var(--cz-mut); --line:var(--cz-trait); --navy:#4a3322;
+  --blue:#4f8a3b; --blue-d:#3d6f2d; --sun:var(--cz-miel);
+  --ok:#2f7a3a; --ok-l:#e3f5df; --ko:#b2414b; --ko-l:#fde8ea;
+}
+body{color:var(--cz-encre);background:linear-gradient(180deg,#cdeef5 0,#e9f6ef 260px,var(--cz-creme) 620px) fixed;padding-bottom:120px}
+h1,h2,h3{color:#4a3322}
+a{color:#3d6f2d}
+:focus-visible{outline:3px solid #e0902f;outline-offset:2px}
+canvas.ciel{display:none!important}
+
+/* Prairie + clôture en bas de l'écran */
+body::after{content:"";display:block!important;position:fixed;left:0;right:0;bottom:0;height:96px;z-index:0;pointer-events:none;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='%23f2d6a8' stroke='%23b9895a' stroke-width='3'%3E%3Crect x='-4' y='18' width='128' height='8' rx='4'/%3E%3Crect x='-4' y='36' width='128' height='8' rx='4'/%3E%3Cpath d='M22 58V12l8-8 8 8v46z'/%3E%3Cpath d='M82 58V12l8-8 8 8v46z'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/120px 60px,
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cpath d='M0 30C40 12 70 12 100 26S160 14 200 28V60H0z' fill='%2393cc7b'/%3E%3Cg%3E%3Ccircle cx='40' cy='44' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='44' r='1.8' fill='%23ffd15c'/%3E%3Ccircle cx='132' cy='50' r='4' fill='%23ffb3c7'/%3E%3Ccircle cx='132' cy='50' r='1.8' fill='%23fff4c2'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 36px/200px 60px;}
+
+/* Nuages et feuilles qui passent (cosy.js, coupé si « réduire les animations ») */
+.cosy-ciel{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cosy-nuage{position:absolute;width:150px;height:46px;background:#fff;border-radius:40px;opacity:.75;animation:czNuage 90s linear infinite}
+.cosy-nuage::before,.cosy-nuage::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cosy-nuage::before{width:70px;height:62px;left:24px;top:-30px}.cosy-nuage::after{width:54px;height:50px;left:76px;top:-20px}
+.cosy-nuage.n1{top:120px;animation-delay:-20s}.cosy-nuage.n2{top:210px;transform:scale(.7);animation-duration:120s;animation-delay:-70s}.cosy-nuage.n3{top:80px;transform:scale(.55);animation-duration:150s;animation-delay:-110s}
+@keyframes czNuage{from{left:-220px}to{left:110%}}
+.cosy-feuille{position:absolute;top:-30px;width:14px;height:14px;background:var(--fc,#8cc977);border-radius:0 80% 0 80%;opacity:.8;animation:czTombe 18s linear infinite,czBalance 4s ease-in-out infinite alternate}
+@keyframes czTombe{from{top:-30px}to{top:105%}}
+@keyframes czBalance{from{transform:translateX(-18px) rotate(-30deg)}to{transform:translateX(18px) rotate(40deg)}}
+body.avec-fond .cosy-nuage{display:none}
+
+/* ---------- En-tête : enseigne en bois ---------- */
+header{color:#fff8e8;border-bottom:0!important;box-shadow:0 6px 0 rgba(122,76,42,.18),0 10px 24px rgba(74,51,34,.18)!important;border-radius:0 0 26px 26px;
+  background:repeating-linear-gradient(180deg,#8f5e37 0 22px,#86572f 22px 24px,#8a5a34 24px 46px,#7f512c 46px 48px)!important}
+header::after{content:"";display:block!important;position:absolute;left:0;right:0;bottom:-10px;height:14px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath d='M6 2c6-2 12 2 10 8-6 2-12-2-10-8z' fill='%238cc977' stroke='%234f8a3b' stroke-width='1.5'/%3E%3Cpath d='M46 4c6-3 13 1 12 7-7 2-13-1-12-7z' fill='%2379b866' stroke='%234f8a3b' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='6' r='3' fill='%23f6b9c9'/%3E%3Ccircle cx='70' cy='5' r='2.6' fill='%23ffd770'/%3E%3C/svg%3E") repeat-x 0 0/80px 14px}
+.brand,.brand>div{color:#fff8e8!important}
+.brand small{color:#ffe9bd!important}
+.sunicon{animation:none!important}
+#nav a,header nav a,header .nbtn{color:#fff8e8!important;border-radius:16px!important}
+#nav a:hover,header nav a:hover,header .nbtn:hover{background:rgba(255,248,232,.16)!important}
+#nav a.on,header nav a.on,header .ngroup.on>.nbtn{background:#fff8e8!important;color:#5a3a20!important;box-shadow:0 3px 0 #5a3a20}
+#nav a.out,header nav a.out{border:2px solid rgba(255,248,232,.55)!important}
+.jeu-chip,#nav .jeu-chip{background:rgba(255,248,232,.14)!important;color:#fff8e8!important}
+
+/* ---------- Titres en pancarte ---------- */
+.rule,body.avec-fond .rule,body.sombre .rule{height:10px!important;max-width:200px;border-radius:0!important;margin:6px 0 16px!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M0 5q10-6 20 0t20 0' fill='none' stroke='%238cc977' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M18 5c3-4 8-4 9 0-3 3-7 3-9 0z' fill='%2379b866'/%3E%3C/svg%3E") repeat-x 0 0/40px 10px!important}
+
+/* ---------- Cartes, tuiles : papier crème cousu ---------- */
+.card,.tile,body[data-matiere=philosophie] .card,body[data-matiere=philosophie] .tile{background:var(--cz-papier)!important;border:0!important;border-radius:24px!important;
+  box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--cz-trait),0 5px 0 rgba(138,90,52,.16),0 10px 24px rgba(74,51,34,.08)!important;color:var(--cz-encre)}
+.card{padding:22px}
+.tile{border-left:0!important;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c,#8cc977);opacity:.85}
+.tile:hover{transform:translateY(-3px) rotate(-.4deg)}
+.tile b{color:#4a3322}
+.tile.err::before{background:var(--ko)}
+.tile.ajout{background:rgba(255,253,247,.9)!important;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--c,#8cc977)!important}
+.niv{color:#7a5230!important;background:var(--cz-bois-ll);border-radius:99px;padding:1px 10px}
+
+/* ---------- Boutons dodus ---------- */
+.btn{background:#447f33!important;color:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 4px 0 #2f5d23!important;font-weight:800;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #2f5d23!important}
+.btn.alt{background:#fff8e8!important;color:#5a3a20!important;box-shadow:inset 0 0 0 2px #c9a273,0 4px 0 #c9a273!important}
+.btn.green{background:#447f33!important}
+
+/* Onglets du chapitre + menu */
+.tabs button{border:0!important;background:#fff8e8!important;color:#5a3a20!important;border-radius:16px!important;box-shadow:inset 0 0 0 2px #e2cba6,0 3px 0 #e2cba6!important}
+.tabs button[aria-selected=true]{background:#447f33!important;color:#fff!important;box-shadow:0 3px 0 #2f5d23!important}
+.menuchap{background:repeating-linear-gradient(180deg,#8f5e37 0 18px,#86572f 18px 20px)!important;border-radius:20px!important;box-shadow:0 5px 0 rgba(122,76,42,.25)}
+.menuchap>a,.menuchap .nbtn{color:#fff8e8!important;border-radius:14px!important}
+.menuchap>a:first-child{background:#fff8e8!important;color:#5a3a20!important}
+.menuchap .nmenu,header .nmenu{background:var(--cz-papier)!important;border:3px solid #c9a273!important;border-radius:18px!important;box-shadow:0 12px 28px rgba(74,51,34,.22)!important}
+.menuchap .nmenu button,.menuchap .nmenu a,header .nmenu a{color:#4a3322!important}
+.menuchap .nmenu button:hover,.menuchap .nmenu a:hover,header .nmenu a:hover{background:var(--cz-menthe)!important}
+.menuchap .nmenu button[aria-selected=true],header .nmenu a.on{background:#447f33!important;color:#fff!important}
+
+/* ---------- QCM, flashcards, trous ---------- */
+fieldset.q{border:0}
+.num{color:#7a5230}
+.opt{background:#fffaf0!important;border:2px solid var(--cz-trait)!important;border-radius:18px!important;color:var(--cz-encre)!important;box-shadow:0 3px 0 var(--cz-trait)}
+.opt:hover:not(:disabled){border-color:#8cc977!important;background:#f6fbef!important}
+.opt.ok{background:var(--ok-l)!important;border-color:var(--ok)!important}
+.opt.ko{background:var(--ko-l)!important;border-color:var(--ko)!important}
+.face{border:0!important;border-radius:22px!important;background:var(--cz-papier)!important;color:#4a3322!important;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--c,#8cc977),0 5px 0 rgba(138,90,52,.16)!important}
+.face.tourne{background:#fff3cf!important;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #e8c25a,0 5px 0 rgba(138,90,52,.16)!important}
+.mot{background:var(--cz-menthe)!important;border-color:#8cc977!important;color:#2f5a24!important}
+.tt select{border-color:var(--cz-trait);border-radius:12px}
+.corr{background:var(--ok-l);border-radius:16px}
+summary{color:#3d6f2d}
+.cours blockquote{background:#fff3cf;border-left:0;border-radius:18px;box-shadow:inset 6px 0 0 #e8c25a}
+.cours h2{border-bottom:0;padding-bottom:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Ccircle cx='3' cy='3' r='2.2' fill='%23e2cba6'/%3E%3C/svg%3E") repeat-x left bottom/16px 6px}
+.cours th{background:var(--cz-menthe)}
+.cours th,.cours td{border-color:var(--cz-trait)}
+code{background:#f6ead2}
+.affiche{border-color:#8a5a34!important;border-radius:14px!important;background:#fffdf7!important}
+
+/* ---------- Pages des matières : décors pastel (motifs dans themes/) ---------- */
+body[data-matiere=maths]{background:url(../themes/maths.svg?v=cz1),linear-gradient(180deg,#cfe8f8 0,#eef7fd 360px,#fbfdff 100%) fixed}
+body[data-matiere=physique-chimie]{background:url(../themes/physique-chimie.svg?v=cz1),linear-gradient(180deg,#f3dff0 0,#fbf1f8 360px,#fffbfd 100%) fixed}
+body[data-matiere=philosophie]{background:url(../themes/philosophie.svg?v=cz1),linear-gradient(180deg,#fbe5c8 0,#fff3e0 360px,#fffaf0 100%) fixed}
+body[data-matiere=svt]{background:url(../themes/svt.svg?v=cz1),linear-gradient(180deg,#d8f0cc 0,#eef9e8 360px,#fbfef8 100%) fixed}
+/* plus de pages sombres : texte foncé partout */
+body.sombre main,body.sombre footer,body.sombre .fil,body.sombre .fil a,body.sombre footer a,body.sombre main h1.tmat,body.sombre main>.mut,body.sombre .presentation h3,body.sombre .carte .note{color:inherit}
+body.sombre main{color:var(--cz-encre)}
+body.sombre main h1.tmat{color:var(--c)}
+body.sombre main>.mut{color:var(--cz-mut)}
+body.sombre main>div>.niv,body.sombre main>.niv{color:#7a5230}
+.tmat{color:var(--c)}
+.fil{color:var(--cz-mut)}.fil a{color:#3d6f2d}
+
+/* ---------- Accueil : le village ---------- */
+body.avec-fond{background:#cdeef5}
+body.avec-fond::before{background:url(village.svg?v=cz1) center bottom/cover no-repeat!important;animation:none!important}
+body.avec-fond::after{display:none!important}
+body.avec-fond main h1,body.avec-fond .intro,body.avec-fond footer,body.avec-fond footer a{color:inherit}
+body.avec-fond .intro{text-shadow:none}
+body.avec-fond .intro b,body.avec-fond .intro strong{color:#a5521d}
+.hero .atome{display:none}
+.hero{justify-content:center;text-align:center;margin-top:18px}
+.hero h1{display:inline-block;position:relative;margin:26px 0 6px;padding:12px 30px;border-radius:22px;color:#fff8e8!important;font-size:34px;
+  background:repeating-linear-gradient(180deg,#8f5e37 0 22px,#86572f 22px 24px);box-shadow:0 6px 0 #5a3a20,0 14px 24px rgba(74,51,34,.25)}
+.hero h1::before,.hero h1::after{content:"";position:absolute;top:-26px;width:4px;height:26px;background:#b9895a;border-radius:2px}
+.hero h1::before{left:30px}.hero h1::after{right:30px}
+.hero .rule{display:none}
+/* bulle de dialogue */
+.cosy-dialogue{display:flex;align-items:flex-end;gap:6px;margin:22px auto 8px;max-width:820px}
+.cosy-perso{flex:none;width:130px;cursor:pointer;border-radius:20px;animation:czRespire 3.2s ease-in-out infinite}
+.cosy-perso svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 4px rgba(74,51,34,.2))}
+.cosy-perso.saute{animation:czSaute .5s ease-out}
+@keyframes czRespire{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.96) translateY(2px)}}
+@keyframes czSaute{30%{transform:translateY(-16px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+.cosy-bulle{position:relative;flex:1;background:#fffaf0;border-radius:36px;padding:26px 28px 16px;box-shadow:0 6px 0 rgba(138,90,52,.18),0 14px 30px rgba(74,51,34,.14)}
+.cosy-bulle::before{content:"";position:absolute;left:-16px;bottom:30px;width:34px;height:28px;background:#fffaf0;clip-path:polygon(100% 0,0 70%,100% 100%)}
+.cosy-nom{position:absolute;top:-16px;left:26px;background:#f0a35e;color:#3b2112;font:600 17px "Fredoka",sans-serif;padding:4px 18px;border-radius:99px;transform:rotate(-3deg);box-shadow:0 3px 0 #c97f3f}
+.cosy-bulle .intro{margin:0;font-size:17.5px;color:var(--cz-encre)}
+.cosy-bulle .intro p{margin:.4em 0}
+.cosy-conseil{margin:6px 0 0;font-size:15px;color:#6b5644;min-height:1.4em;font-style:italic}
+.cosy-conseil:empty::before{content:"(Clique sur moi pour un conseil !)";color:#725b48}
+
+/* matières = petites maisons du village */
+.matieres{gap:22px;margin-top:34px}
+.matiere,body.avec-fond .matiere{position:relative;margin-top:26px;background:#fffaf0!important;border:0!important;border-radius:0 0 26px 26px!important;padding:22px 18px 18px;text-align:center;align-items:center;
+  box-shadow:inset 0 0 0 4px #e9c999,0 6px 0 rgba(138,90,52,.25),0 14px 26px rgba(74,51,34,.16)!important}
+.matiere::before{content:"";position:absolute;left:-12px;right:-12px;top:-38px;height:42px;background:var(--c);border-radius:14px 14px 6px 6px;clip-path:polygon(50% 0,100% 82%,100% 100%,0 100%,0 82%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.matiere::after{content:"";position:absolute;left:50%;top:-24px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#ffe08a;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.matiere .mic{font-size:46px;background:#fff;border-radius:50%;width:76px;height:76px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px var(--cz-trait)}
+.matiere b{color:var(--c)!important}
+.matiere .mut{color:var(--cz-mut)!important}
+.matiere .badge{align-self:center;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.matiere:hover,body.avec-fond .matiere:hover{transform:translateY(-6px) rotate(-.6deg)!important}
+
+/* connexion : panneau d'accueil du village */
+.login{border-radius:28px!important}
+.login::before{content:"🍃 Bienvenue au village des révisions";display:block;text-align:center;margin:-40px auto 10px;padding:8px 20px;border-radius:16px;font:600 17px "Fredoka",sans-serif;color:#fff8e8;
+  background:repeating-linear-gradient(180deg,#8f5e37 0 18px,#86572f 18px 20px);box-shadow:0 4px 0 #5a3a20}
+body.avec-fond .login h1{color:#4a3322}
+.login input[type=text],.login input[type=password],.ajoutf input,.profil input{border-radius:14px!important;border:2px solid var(--cz-trait)!important;background:#fff}
+.login input:focus,.ajoutf input:focus,.profil input:focus{border-color:#8cc977!important}
+
+/* pied de page : petite pancarte */
+footer{padding-top:30px}
+footer .wrap{display:inline-flex;background:#fff8e8;border-radius:18px;padding:8px 18px;box-shadow:inset 0 0 0 3px #e9c999,0 4px 0 rgba(138,90,52,.2);width:auto;max-width:calc(100% - 32px)}
+footer,body.avec-fond footer{color:var(--cz-mut)!important}
+footer a,body.avec-fond footer a{color:#2f5d23!important}
+
+/* profil, avatar, bilan */
+.av{border-color:var(--cz-trait)!important;border-radius:18px!important;background:#fffaf0!important}
+.av.on{border-color:#447f33!important;background:var(--cz-menthe)!important;box-shadow:0 0 0 3px #cfe9bf!important}
+.apercu{border-radius:30px;box-shadow:0 6px 0 rgba(138,90,52,.2),0 12px 24px rgba(74,51,34,.14)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px #447f33}
+.fm{border-color:var(--cz-trait)!important;color:#4a3322!important;background:#fffaf0!important}
+.fm[aria-pressed=true]{background:#447f33!important;border-color:#447f33!important;color:#fff!important}
+.optav legend{color:#6b5644}
+table.notes th,table.notes td,table.bilan td{border-color:var(--cz-trait)}
+table.bilan th{border-color:#8cc977;color:#4a3322}
+
+/* XP, badges, notifications (jeu.js) */
+body .jeu-toast{background:#fffaf0;color:#3d2e22;border:0;border-radius:24px;box-shadow:inset 0 0 0 3px #e9c999,0 6px 0 rgba(138,90,52,.2),0 10px 24px rgba(74,51,34,.18)}
+body .jeu-toast.gros{background:#fff3cf}
+body .jeu-carte .jeu-barre{background:#f0e2c8;border-radius:99px}
+body .jeu-carte .jeu-barre i{background:linear-gradient(90deg,#8cc977,#e8c25a);border-radius:99px}
+body .jeu-chiffres span{background:var(--cz-menthe);color:#2f5a24;border-radius:14px}
+body .jeu-badges li{border:0;border-radius:20px;background:#fffaf0;box-shadow:inset 0 0 0 3px var(--cz-trait)}
+body .jeu-badges li small{color:#6b5644}
+
+/* ---------- Module « La nature et la justice » ---------- */
+body.cz-nj{background:url(../themes/philosophie.svg?v=cz1),linear-gradient(180deg,#fbe5c8 0,#fff3e0 360px,#fffaf0 100%) fixed!important;padding-bottom:120px}
+body.cz-nj .bulle{border-radius:26px}
+body.cz-nj .chip,body.cz-nj .pill{border-radius:14px}
+body.cz-nj input[type=text],body.cz-nj textarea{border-radius:14px;border-color:var(--cz-trait)}
+body.cz-nj .privacy summary{background:#fff3cf;color:#5a3a20;border-radius:14px}
+
+@media (max-width:560px){
+  .hero h1{font-size:25px;padding:10px 18px}
+  .cosy-dialogue{flex-direction:column;align-items:center}
+  .cosy-perso{width:96px}
+  .cosy-bulle::before{left:50%;top:-14px;bottom:auto;margin-left:-14px;width:28px;height:18px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .cosy-bulle{padding:26px 18px 14px}
+  .matiere::before{left:-8px;right:-8px}
+  .matiere .mic{width:60px;height:60px;font-size:34px}
+  header{border-radius:0 0 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){.cosy-ciel{display:none}.cosy-perso{animation:none!important}}
+@media print{body::after,.cosy-ciel,.cosy-perso{display:none!important}header::after{display:none!important}}
+.sw{box-shadow:0 0 0 1.5px #d8c3a0}
+.scene-pc svg{box-shadow:0 6px 0 rgba(138,90,52,.2),0 14px 28px rgba(74,51,34,.18)}

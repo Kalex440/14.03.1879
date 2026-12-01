@@ -12,3 +12,4 @@
 | Icônes des matières | emojis du système | affichés par l'appareil, aucun fichier |
 
 Aucun de ces éléments n'est chargé depuis un service extérieur. Exception : la partie « La nature et la justice » (dossier `nature-justice/`, reprise du site 25.05.1976) charge PeerJS (MIT) depuis unpkg.com, uniquement quand un élève lance « Jouer entre amis ». Ses images animées (`nature-justice/gif/`) viennent du site 25.05.1976 : origine à confirmer par Kendji.
+- Décor « village cosy » (dossier cosy/ et themes/ : village, mascotte Ti Tangue, motifs, feuilles) : dessins originaux créés pour ce site, aucun élément repris d'un jeu vidéo.

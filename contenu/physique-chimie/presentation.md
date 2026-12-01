@@ -3,7 +3,7 @@ style: libre
 <div class="scene-pc" role="img" aria-label="Un livre ouvert d'où s'envolent des formules de physique et de chimie : E = mc², la somme des forces égale m fois a, un atome, une planète à anneaux et une onde lumineuse.">
 <svg viewBox="0 0 800 380" aria-hidden="true">
 <defs>
-<radialGradient id="pcfond" cx="50%" cy="70%" r="75%"><stop offset="0" stop-color="#2a1f45"/><stop offset="1" stop-color="#0a0d1f"/></radialGradient>
+<radialGradient id="pcfond" cx="50%" cy="70%" r="75%"><stop offset="0" stop-color="#7a68b8"/><stop offset="1" stop-color="#463b7d"/></radialGradient>
 <linearGradient id="pconde" x1="0" x2="1"><stop offset="0" stop-color="#4fc3ff"/><stop offset=".5" stop-color="#b56cff"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient>
 <radialGradient id="pcplanete" cx="35%" cy="35%"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#b8692e"/></radialGradient>
 <filter id="pcneon"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
