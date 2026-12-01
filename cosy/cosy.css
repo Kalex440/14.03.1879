@@ -121,7 +121,7 @@ body.sombre main>div>.niv,body.sombre main>.niv{color:#7a5230}
 
 /* ---------- Accueil : le village ---------- */
 body.avec-fond{background:#cdeef5}
-body.avec-fond::before{background:url(plage.svg?v=cz2) center bottom/cover no-repeat!important;animation:none!important}
+body.avec-fond::before{background:url(plage.svg?v=cz3) center bottom/cover no-repeat!important;animation:none!important}
 body.avec-fond::after{display:none!important}
 body.avec-fond main h1,body.avec-fond .intro,body.avec-fond footer,body.avec-fond footer a{color:inherit}
 body.avec-fond .intro{text-shadow:none}
@@ -250,8 +250,8 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.14) 0,rgba(255,255,25
 .cosy-coin{display:none}
 @media (min-width:1240px){
  .cosy-coin{display:block;position:fixed;bottom:0;z-index:1;pointer-events:none;width:calc((100vw - 960px) / 2);max-width:360px;height:min(62vh,540px);background:no-repeat bottom/contain}
- .cosy-coin.g{left:0;background-image:url(coin-gauche.svg?v=1);background-position:left bottom}
- .cosy-coin.d{right:0;background-image:url(coin-droit.svg?v=1);background-position:right bottom}
+ .cosy-coin.g{left:0;background-image:url(coin-gauche.svg?v=3);background-position:left bottom}
+ .cosy-coin.d{right:0;background-image:url(coin-droit.svg?v=3);background-position:right bottom}
  body.avec-fond .cosy-coin{display:none}
 }
 @media print{.cosy-coin{display:none!important}}
