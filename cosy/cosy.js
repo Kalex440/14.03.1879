@@ -59,7 +59,12 @@
     document.body.prepend(c);
   }
 
+  function coins() {
+    if (document.querySelector(".cosy-coin")) return;
+    ["g", "d"].forEach(function (c) { var e = document.createElement("div"); e.className = "cosy-coin " + c; e.setAttribute("aria-hidden", "true"); document.body.appendChild(e); });
+  }
   function pret() {
+    coins();
     feuilles();
     var main = document.getElementById("contenu");
     if (main && document.querySelector("#nav")) {
