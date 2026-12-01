@@ -215,3 +215,12 @@ body.cz-nj .privacy summary{background:#fff3cf;color:#5a3a20;border-radius:14px}
 @media print{body::after,.cosy-ciel,.cosy-perso{display:none!important}header::after{display:none!important}}
 .sw{box-shadow:0 0 0 1.5px #d8c3a0}
 .scene-pc svg{box-shadow:0 6px 0 rgba(138,90,52,.2),0 14px 28px rgba(74,51,34,.18)}
+
+/* Mise en page : pied de page tout en bas, connexion centrée (2026-12-01) */
+body:not(.cz-nj){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:not(.cz-nj)>header{flex:none}
+body:not(.cz-nj)>main.wrap{flex:1 0 auto;width:100%}
+body:not(.cz-nj)>footer{flex:none;margin-top:auto}
+body:has(.login){padding-bottom:18px}
+body:has(.login)>main.wrap{display:flex;align-items:center;justify-content:center;padding-top:40px;padding-bottom:24px}
+body:has(.login) .login{margin:0 auto;width:100%}
