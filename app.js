@@ -448,7 +448,7 @@
   const lisible = s => String(s).replace(/\$/g, "").replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\(([\wπ.]+)\)\/\(([\wπ.]+)\)/g, "$1/$2").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)").replace(/\^2/g, "²").replace(/\^3/g, "³").replace(/\^\{([^{}]*)\}/g, "^$1").replace(/_\{([^{}]*)\}/g, "_$1").replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\(?:leq?|leqslant)/g, "≤").replace(/\\(?:geq?|geqslant)/g, "≥").replace(/\\infty/g, "∞").replace(/\\pi/g, "π").replace(/\\Delta/g, "Δ").replace(/\\(?:left|right|mathrm|text)/g, "").replace(/\\,/g, " ").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
   const fmt1 = n => String(Math.round(n * 10) / 10).replace(".", ",");
   const NOMS_TYPE = { qcm: "QCM", etude: "Étude de texte", exo: "Exercices" };
-  function majNavProfil() { const l = nav.querySelector("#navProfil"); let b = nav.querySelector("#navBilan"); if (prof() && !b && l) { l.insertAdjacentHTML("beforebegin", `<a href="#bilan" data-v="bilan" id="navBilan">📊 Bilan</a>`); } else if (!prof() && b) b.parentNode.removeChild(b); if (l) l.innerHTML = `<span class="navav" aria-hidden="true">${avatarOk() ? Avatar.svg(avatar(), 24, "") : "🙂"}</span> ${esc(pseudo() || "Mon profil")}`; }
+  function majNavProfil() { const l = nav.querySelector("#navProfil"); let b = nav.querySelector("#navBilan"); if (prof() && !b && l) { l.insertAdjacentHTML("beforebegin", `<a href="#bilan" data-v="bilan" id="navBilan">📊 Bilan</a>`); } else if (!prof() && b) b.parentNode.removeChild(b); if (l) l.innerHTML = `<span class="navav" aria-hidden="true">${avatarOk() ? Avatar.svg(avatar(), 24, "") : "🙂"}</span> ${esc(pseudo() || "Mon profil")}`; window.Jeu && Jeu.majNav(nav); }
   async function titreChap(cle) { const [mid, cid] = cle.split("/"); const m = MATIERES.find(x => x.id === mid); if (!m) return cle === "philosophie/nature-justice" ? "Philosophie · La nature et la justice" : cle; try { return m.nom + " · " + (await chapitre(mid, cid)).titre; } catch (e) { return cle; } }
   async function collecterNotes() {
     const out = [];
@@ -499,10 +499,10 @@
     if (premiere) return;
     const box = main.querySelector("#pNotes"); box.innerHTML = `<div class="card"><p class="note">Chargement de tes notes…</p></div>`;
     const notes = await collecterNotes(), err = await listeErreurs(), envoye = store.get("envoi", 0);
-    box.innerHTML = `<div class="card"><h2>Mes notes</h2>${notes.length ? `<table class="notes"><thead><tr><th>Chapitre</th><th>Épreuve</th><th>Meilleure note</th></tr></thead><tbody>${notes.map(n => `<tr><td>${esc(n.chap)}</td><td>${esc(n.type)}</td><td>${fmt1(n.note)}/20</td></tr>`).join("")}</tbody></table>` : `<p class="note">Pas encore de note : fais un QCM ou une étude de texte !</p>`}</div>
+    box.innerHTML = (window.Jeu ? Jeu.carte() : "") + `<div class="card"><h2>Mes notes</h2>${notes.length ? `<table class="notes"><thead><tr><th>Chapitre</th><th>Épreuve</th><th>Meilleure note</th></tr></thead><tbody>${notes.map(n => `<tr><td>${esc(n.chap)}</td><td>${esc(n.type)}</td><td>${fmt1(n.note)}/20</td></tr>`).join("")}</tbody></table>` : `<p class="note">Pas encore de note : fais un QCM ou une étude de texte !</p>`}</div>
       <div class="card"><h2>Mes erreurs les plus fréquentes</h2>${err.length ? `<ol class="erreurs">${err.slice(0, 10).map(x => `<li><b>${x.n}×</b> ${esc(lisible(x.q))} <span class="note">(${esc(x.chap)})</span></li>`).join("")}</ol><p class="note">Revois ces points dans le cours avant de refaire le QCM.</p>` : `<p class="note">Aucune erreur enregistrée pour l'instant.</p>`}</div>
       <div class="card"><h2>Envoyer mes résultats à Kendji</h2>
-        <p class="note">C'est <b>facultatif</b>. Si tu es d'accord, Kendji reçoit par e-mail (via le service FormSubmit) : ton pseudo, ton avatar, tes notes et la liste des questions que tu rates le plus. Il s'en sert pour t'aider à réviser, et les supprime à la fin de l'année scolaire ou plus tôt si tu le demandes. Voir les <a href="#mentions">mentions légales</a>.</p>
+        <p class="note">C'est <b>facultatif</b>. Si tu es d'accord, Kendji reçoit par e-mail (via le service FormSubmit) : ton pseudo, ton avatar, tes notes, ta progression (XP, niveau, badges) et la liste des questions que tu rates le plus. Il s'en sert pour t'aider à réviser, et les supprime à la fin de l'année scolaire ou plus tôt si tu le demandes. Voir les <a href="#mentions">mentions légales</a>.</p>
         <label class="rem"><input type="checkbox" id="pOui"> Je suis d'accord pour envoyer ces informations à Kendji.</label>
         <button class="btn" id="pEnvoi" type="button" disabled>Envoyer</button> <span class="note" id="pEnvMsg" aria-live="polite">${envoye ? "Dernier envoi : " + new Date(envoye).toLocaleString("fr-FR") : ""}</span></div>`;
     const oui = box.querySelector("#pOui"), bt = box.querySelector("#pEnvoi"), msg = box.querySelector("#pEnvMsg");
@@ -515,8 +515,9 @@
       const corps = { _subject: `📚 Résultats 14.03.1879 — ${nom}${moy === null ? "" : " : moyenne " + fmt1(moy) + "/20"}`, _template: "table", _captcha: "false",
         "Élève": nom, "Moyenne des épreuves": moy === null ? "—" : fmt1(moy) + "/20",
         "Notes": notes.map(n => `• ${n.chap} — ${n.type} : ${fmt1(n.note)}/20`).join("\n") || "—",
+        "Progression": window.Jeu ? (j => `${j.xp} XP · niveau ${j.nv} · ${j.b} badge${j.b > 1 ? "s" : ""} · meilleure série ${j.sr} j`)(Jeu.resume()) : "—",
         "Erreurs fréquentes": err.slice(0, 15).map(x => `• ${x.n}× ${lisible(x.q)} (${x.chap})`).join("\n") || "—",
-        "DONNEES": "DONNEES:" + b64({ v: 1, p: pseudo(), a: avTxt(), n: notes.map(n => [n.chap, n.type, Math.round(n.note * 10) / 10]), e: err.slice(0, 30).map(x => [x.chap, lisible(x.q), x.n]) }),
+        "DONNEES": "DONNEES:" + b64({ v: 1, p: pseudo(), a: avTxt(), x: window.Jeu ? Jeu.resume() : null, n: notes.map(n => [n.chap, n.type, Math.round(n.note * 10) / 10]), e: err.slice(0, 30).map(x => [x.chap, lisible(x.q), x.n]) }),
         "Date": new Date().toLocaleString("fr-FR") };
       try {
         const r = await fetch(MAIL_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(corps) });
@@ -530,7 +531,7 @@
   function pageBilan() {
     document.title = "Bilan de la classe";
     main.innerHTML = `<div class="card"><h1>📊 Bilan de la classe</h1>
-      <p class="mut">Colle ici le texte des e-mails reçus (un ou plusieurs, à la suite). Le site repère la ligne « DONNEES: » de chaque élève et calcule les erreurs les plus fréquentes. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
+      <p class="mut">Colle ici le texte des e-mails reçus (un ou plusieurs, à la suite). Le site repère la ligne « DONNEES: » de chaque élève et calcule les erreurs les plus fréquentes et le classement par XP. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
       <textarea id="bIn" rows="8" style="width:100%" placeholder="Colle les e-mails ici…"></textarea><button class="btn" id="bGo" type="button">Calculer le bilan</button></div><div id="bOut"></div>`;
     main.querySelector("#bGo").onclick = () => {
       const eleves = {}; [...main.querySelector("#bIn").value.matchAll(/DONNEES:([A-Za-z0-9+/=]+)/g)].forEach(x => { try { const d = JSON.parse(decodeURIComponent(escape(atob(x[1])))); eleves[d.p + "|" + d.a] = d; } catch (e) {} });
@@ -541,7 +542,10 @@
       const parChap = {}; L.forEach(d => d.n.forEach(([c, t, n]) => { (parChap[c] = parChap[c] || []).push(n); }));
       const moyChap = Object.keys(parChap).map(c => ({ c, m: parChap[c].reduce((s, x) => s + x, 0) / parChap[c].length, n: parChap[c].length })).sort((a, b) => a.m - b.m);
       const bas = L.map(d => ({ p: d.a + " " + d.p, m: d.n.length ? d.n.reduce((s, x) => s + x[2], 0) / d.n.length : null })).filter(x => x.m !== null).sort((a, b) => a.m - b.m);
-      out.innerHTML = `<div class="card"><h2>${N} élève${N > 1 ? "s" : ""} analysé${N > 1 ? "s" : ""}</h2>
+      const cl = L.filter(d => d.x).sort((a, b) => b.x.xp - a.x.xp), med = i => ["🥇", "🥈", "🥉"][i] || (i + 1) + ".";
+      const classement = cl.length ? `<div class="card classement"><h2>🏆 Classement de la classe</h2><p class="note">Par XP (gagnés avec les meilleures notes, les flashcards connues et les jours de révision). Seuls les élèves qui ont envoyé leurs résultats apparaissent. À projeter en classe : pseudos seulement.</p>
+        <table class="bilan"><thead><tr><th>Rang</th><th>Élève</th><th>XP</th><th>Niveau</th><th>Badges</th><th>Meilleure série</th></tr></thead><tbody>${cl.map((d, i) => `<tr><td><b>${med(i)}</b></td><td>${esc(d.p)}</td><td><b>${d.x.xp}</b></td><td>${window.Jeu ? Jeu.NIVEAUX[d.x.nv - 1][2] + " " + Jeu.NIVEAUX[d.x.nv - 1][1] : d.x.nv}</td><td>${d.x.b}</td><td>🔥 ${d.x.sr} j</td></tr>`).join("")}</tbody></table></div>` : "";
+      out.innerHTML = classement + `<div class="card"><h2>${N} élève${N > 1 ? "s" : ""} analysé${N > 1 ? "s" : ""}</h2>
         <h3>Erreurs les plus fréquentes</h3>${top.length ? `<table class="bilan"><thead><tr><th>Question ratée</th><th>Chapitre</th><th>Élèves concernés</th></tr></thead><tbody>${top.map(x => `<tr><td>${esc(lisible(x.q))}</td><td class="note">${esc(x.c)}</td><td><span class="barre"><i style="width:${Math.round(x.el / N * 100)}%"></i></span> <b>${x.el}/${N}</b> <span class="note">(${x.n}×)</span></td></tr>`).join("")}</tbody></table>` : "<p>Aucune erreur enregistrée.</p>"}
         <h3>Moyenne par chapitre (du plus faible au plus fort)</h3><ul>${moyChap.map(x => `<li>${esc(x.c)} : <b>${fmt1(x.m)}/20</b> (${x.n} note${x.n > 1 ? "s" : ""})</li>`).join("")}</ul>
         <h3>Élèves à accompagner en priorité</h3><ul>${bas.slice(0, 5).map(x => `<li>${esc(x.p)} : ${fmt1(x.m)}/20</li>`).join("")}</ul>
