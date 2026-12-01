@@ -121,7 +121,7 @@ body.sombre main>div>.niv,body.sombre main>.niv{color:#7a5230}
 
 /* ---------- Accueil : le village ---------- */
 body.avec-fond{background:#cdeef5}
-body.avec-fond::before{background:url(plage.svg?v=cz3) center bottom/cover no-repeat!important;animation:none!important}
+body.avec-fond::before{background:url(plage.svg?v=cz5) center bottom/cover no-repeat!important;animation:none!important}
 body.avec-fond::after{display:none!important}
 body.avec-fond main h1,body.avec-fond .intro,body.avec-fond footer,body.avec-fond footer a{color:inherit}
 body.avec-fond .intro{text-shadow:none}
