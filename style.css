@@ -289,3 +289,13 @@ table.bilan td{padding:8px;border-bottom:1px solid #d9e2f5;vertical-align:top}
 .opt.passe{border-style:dashed;background:transparent;color:var(--ink);opacity:.9}
 .opt.passe .note{font-size:13px}
 .bareme{margin:0 0 14px;padding:10px 14px}
+/* zone défilante « cosy » (app.js : rouleau) */
+.roll-wrap{position:relative}
+.roll{max-height:min(80vh,880px);overflow-y:auto;overscroll-behavior:contain;position:relative;border-radius:22px;padding:2px 8px 6px 2px;scrollbar-width:thin;scrollbar-color:#b07f4a #f3e6cf}
+.roll:focus-visible{outline:3px solid #447f33;outline-offset:3px}
+.roll::-webkit-scrollbar{width:10px}.roll::-webkit-scrollbar-track{background:#f3e6cf;border-radius:99px;margin:14px 0}.roll::-webkit-scrollbar-thumb{background:#b07f4a;border-radius:99px;border:2px solid #f3e6cf}
+.roll-wrap:not(.fin) .roll{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+.roll-aide{margin:6px 0;text-align:right;font:700 13px Nunito,sans-serif;color:#6b5644}
+.roll .scorebar{position:sticky;top:0;z-index:2}
+@media (max-width:760px){.roll{max-height:72vh}}
+@media print{.roll{max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}.roll-aide{display:none!important}}

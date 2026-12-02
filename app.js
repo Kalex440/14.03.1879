@@ -167,6 +167,24 @@
   function marquerNav(v) { nav.querySelectorAll("a").forEach(a => { const on = a.dataset.v === v; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }); }
   function fil(items) { return `<nav class="fil" aria-label="Fil d'Ariane">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a> <span aria-hidden="true">›</span> ` : `<span aria-current="page">${esc(it[0])}</span>`).join("")}</nav>`; }
 
+  /* zone défilante « cosy » : la page reste courte, on fait défiler dans un cadre (fondu en bas tant qu'il reste du contenu) */
+  function rouleau(el, nom) {
+    if (!el || el.classList.contains("roll")) return;
+    const w = document.createElement("div"); w.className = "roll-wrap";
+    const aide = document.createElement("p"); aide.className = "roll-aide"; aide.innerHTML = '<span aria-hidden="true">↕</span> fais défiler dans le cadre'; aide.hidden = true;
+    el.parentNode.insertBefore(aide, el); el.parentNode.insertBefore(w, el); w.appendChild(el);
+    el.classList.add("roll"); if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+    if (!el.hasAttribute("role")) { el.setAttribute("role", "region"); el.setAttribute("aria-label", (nom || "Contenu") + ", à faire défiler"); }
+    const maj = () => { const deborde = el.scrollHeight > el.clientHeight + 4; w.classList.toggle("fin", !deborde || el.scrollTop + el.clientHeight >= el.scrollHeight - 4); aide.hidden = !deborde; };
+    el.addEventListener("scroll", maj, { passive: true }); el.addEventListener("toggle", maj, true); el.addEventListener("click", () => setTimeout(maj, 60));
+    if (window.ResizeObserver) { const ro = new ResizeObserver(maj); ro.observe(el); [...el.children].forEach(x => ro.observe(x)); new MutationObserver(() => [...el.children].forEach(x => ro.observe(x))).observe(el, { childList: true }); }
+    maj(); setTimeout(maj, 400);
+  }
+  /* met tout le contenu de la page (sauf le fil d'Ariane) dans une seule zone défilante */
+  function rouleauPage(nom) {
+    const z = document.createElement("div"); [...main.children].filter(x => !x.classList.contains("fil")).forEach(x => z.appendChild(x)); main.appendChild(z); rouleau(z, nom);
+  }
+
   async function pageAccueil() {
     document.title = SITE.titre;
     if (SITE.fond) {
@@ -225,6 +243,7 @@
         <div style="--c:${esc(m.couleur)}">${c.niveau ? `<span class="niv">${esc(c.niveau)}</span>` : ""}
         <h1 class="tmat">${esc(c.titre)}</h1><div class="rule"></div>
         <article class="card cours presentation-chap">${md(c.cours)}</article></div>`;
+      rouleau(main.querySelector(".presentation-chap"), c.titre);
       return;
     }
     const tabs = [["cours", "📖 Cours", c.cours], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["bac", "🎓 Sujets de bac", bacTexte(c.cours) || m.id === "maths"]].filter(t => t[2]);
@@ -254,6 +273,7 @@
     if (onglet === "bac" && m.id !== "maths") p.innerHTML = `<article class="card cours">${md(bacTexte(c.cours))}</article>`;
     else if (onglet === "bac") await Bac.page(p, { m, c, cid, md, esc, store, lire, entete, qcm, cartes, lj, resKey, bacTexte, erreur: noterErreur });
     if (onglet === "trous") trous(p, m, c);
+    if (onglet !== "bac") rouleau(p, c.titre);
   }
 
   /* ---------- menu des chapitres de philosophie (comme le site nature-justice) ---------- */
@@ -316,6 +336,7 @@
 
   /* ---------- QCM ---------- */
   function qcm(p, m, c) {
+    p.scrollTop = 0;
     const qs = c.qcm.map(q => ({ ...q, o: shuffle(q.o) }));
     /* maths : barème du bac avec points négatifs (+1 juste, −0,5 faux, 0 « je ne sais pas ») */
     const neg = m.id === "maths", v1 = x => String(Math.round(x * 10) / 10).replace(".", ",");
@@ -396,6 +417,7 @@
       <div class="card"><h2>Effacer mes données</h2><p>Ta progression (notes, flashcards connues, XP et badges, erreurs, grilles cochées, pseudo et personnage) est gardée uniquement sur ton appareil. Ce bouton efface tout, tout de suite.</p>
       <button class="btn alt" id="eff">Effacer ma progression</button> <span id="effOk" class="note" aria-live="polite"></span></div>`;
     main.querySelector("#eff").onclick = () => { store.clear(); main.querySelector("#effOk").textContent = "C'est fait, ta progression est effacée."; };
+    rouleauPage("Mentions légales");
   }
 
 
@@ -523,6 +545,7 @@
       if (premiere) { location.hash = ""; return; }
       main.querySelector("#pMsg").textContent = "Enregistré ✔";
     };
+    rouleauPage("Mon profil");
     if (premiere) return;
     const box = main.querySelector("#pNotes"); box.innerHTML = `<div class="card"><p class="note">Chargement de tes notes…</p></div>`;
     const notes = await collecterNotes(), err = await listeErreurs(), envoye = store.get("envoi", 0);
@@ -561,6 +584,7 @@
     main.innerHTML = `<div class="card"><h1>📊 Bilan de la classe</h1>
       <p class="mut">Colle ici le texte des e-mails reçus (un ou plusieurs, à la suite). Le site repère la ligne « DONNEES: » de chaque élève et calcule les erreurs les plus fréquentes et le classement par XP. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
       <textarea id="bIn" rows="8" style="width:100%" placeholder="Colle les e-mails ici…"></textarea><button class="btn" id="bGo" type="button">Calculer le bilan</button></div><div id="bOut"></div>`;
+    rouleau(main.querySelector("#bOut"), "Bilan de la classe");
     main.querySelector("#bGo").onclick = () => {
       const eleves = {}; [...main.querySelector("#bIn").value.matchAll(/DONNEES:([A-Za-z0-9+/=]+)/g)].forEach(x => { try { const d = JSON.parse(decodeURIComponent(escape(atob(x[1])))); eleves[d.p + "|" + d.a] = d; } catch (e) {} });
       const L = Object.values(eleves), N = L.length, out = main.querySelector("#bOut");
