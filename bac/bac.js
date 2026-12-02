@@ -9,6 +9,7 @@ window.Bac = (() => {
   const ANNEES_APMEP = { 2026: "https://www.apmep.fr/Annee-2026", 2025: "https://www.apmep.fr/Annee-2025", 2024: "https://www.apmep.fr/Annee-2024", 2023: "https://www.apmep.fr/Annee-2023", 2022: "https://www.apmep.fr/Annee-2022", 2021: "https://www.apmep.fr/Annee-2021" };
   const MODES = [
     ["sujets", "📄", "Sujets du bac", h => h.annales],
+    ["methode", "🪜", "Corrigé méthode", h => h.liste.some(s => s.grilles.length)],
     ["fiche", "🧾", "Fiche méthode", h => !!h.fiche],
     null,
     ["lecon", "📖", "Leçon express", h => !!h.c.cours],
@@ -38,9 +39,10 @@ window.Bac = (() => {
     const { infos, corps } = H.entete(await H.lire(`contenu/${mid}/grilles/${id}.md`));
     const parties = corps.split(/^(?=### )/m).map(b => b.trim()).filter(b => b.startsWith("### ")).map(b => {
       const tete = b.match(/^### (.*)/)[1]; const pts = (tete.match(/\(([\d.,]+)\s*pts?\)\s*$/) || [])[1];
-      const items = [], conseils = [];
-      b.split("\n").slice(1).forEach(l => { l = l.trim(); if (/^[-*]\s+/.test(l)) items.push(l.replace(/^[-*]\s+/, "")); else if (l.startsWith(">")) conseils.push(l.slice(1).trim()); });
-      return { titre: tete.replace(/\s*\([\d.,]+\s*pts?\)\s*$/, ""), pts: pts ? parseFloat(pts.replace(",", ".")) : 1, items, conseils };
+      const items = [], conseils = [], etapes = []; let repere = "";
+      b.split("\n").slice(1).forEach(l => { l = l.trim(); if (/^[-*]\s+/.test(l)) items.push(l.replace(/^[-*]\s+/, "")); else if (l.startsWith(">")) conseils.push(l.slice(1).trim());
+        else if (/^\d+\.\s+/.test(l)) etapes.push(l.replace(/^\d+\.\s+/, "")); else if (/^rep[eè]re\s*:/i.test(l)) repere = l.replace(/^rep[eè]re\s*:\s*/i, ""); });
+      return { titre: tete.replace(/\s*\([\d.,]+\s*pts?\)\s*$/, ""), pts: pts ? parseFloat(pts.replace(",", ".")) : 1, items, conseils, etapes, repere };
     }).filter(p => p.items.length);
     return { id, titre: infos.titre || id, sujet: infos.sujet || "", corrige: infos.corrige || "", consigne: infos.consigne || "", parties };
   }
@@ -62,7 +64,7 @@ window.Bac = (() => {
     p.querySelector(".bx-mob select").onchange = e => { location.hash = lien(e.target.value); };
     const z = p.querySelector("#bxMain");
     const f = { sujets: modeSujets, fiche: modeFiche, lecon: modeLecon, feynman: modeFeynman, qcm: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.qcm(z.firstChild, m, c); },
-      flash: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.cartes(z.firstChild, m, c); }, libre: modeLibre, ecoute: modeEcoute, carte: modeCarte, parcours: modeParcours, copie: modeCopie }[mode];
+      flash: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.cartes(z.firstChild, m, c); }, libre: modeLibre, methode: modeMethode, ecoute: modeEcoute, carte: modeCarte, parcours: modeParcours, copie: modeCopie }[mode];
     await f(z);
   }
 
@@ -73,9 +75,11 @@ window.Bac = (() => {
     const an = H.store.get("bac:annee", "") in parAn ? H.store.get("bac:annee", "") : Object.keys(parAn).sort().reverse()[0];
     const rendre = a => {
       const l = parAn[a] || [];
-      z.querySelector("#bxListe").innerHTML = l.length ? l.map(s => `<div class="sj"><div><b>${H.esc(s.lieu)}</b> <span class="d">· ${H.esc(s.date)}</span>${s.grilles.length ? `<div class="t"><span>📷 ${s.grilles.length} grille${s.grilles.length > 1 ? "s" : ""} d'autocorrection</span></div>` : ""}</div>
-          <div class="acts"><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(s.sujet)}">📄 Sujet<span class="sr"> (PDF, site de l'APMEP)</span></a><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(s.corrige)}">✅ Corrigé<span class="sr"> (PDF, site de l'APMEP)</span></a>${s.grilles.length ? `<a class="btn sm" href="#${H.m.id}/${H.cid}/bac/copie" data-g="${H.esc(s.grilles[0])}">📷 Corriger ma copie</a>` : ""}</div></div>`).join("")
+      z.querySelector("#bxListe").innerHTML = l.length ? `<p class="sj-info">${l.length} sujets ${a} · <span aria-hidden="true">↕</span> fais défiler la liste</p><div class="sj-wrap"><div class="sj-roll" tabindex="0" role="region" aria-label="Sujets ${a}, liste à faire défiler">` + l.map(s => `<div class="sj${s.grilles.length ? " g" : ""}"><div><b>${H.esc(s.lieu)}</b> <span class="d">· ${H.esc(s.date)}</span>${s.grilles.length ? `<div class="t"><span>📷 ${s.grilles.length} grille${s.grilles.length > 1 ? "s" : ""} d'autocorrection</span></div>` : ""}</div>
+          <div class="acts"><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(s.sujet)}">📄 Sujet<span class="sr"> (PDF, site de l'APMEP)</span></a><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(s.corrige)}">✅ Corrigé<span class="sr"> (PDF, site de l'APMEP)</span></a>${s.grilles.length ? `<a class="btn alt sm" href="#${H.m.id}/${H.cid}/bac/methode" data-g="${H.esc(s.grilles[0])}">🪜 Méthode</a><a class="btn sm" href="#${H.m.id}/${H.cid}/bac/copie" data-g="${H.esc(s.grilles[0])}">📷 Corriger ma copie</a>` : ""}</div></div>`).join("") + `</div></div>`
         : `<p class="note">Les sujets ${a} ne sont pas encore listés ici. Tu les trouveras tous, avec leurs corrigés, sur <a target="_blank" rel="noopener" href="${ANNEES_APMEP[a]}">la page ${a} de l'APMEP</a>.</p>`;
+      const roll = z.querySelector(".sj-roll");
+      if (roll) { const fin = () => roll.parentNode.classList.toggle("fin", roll.scrollTop + roll.clientHeight >= roll.scrollHeight - 4); roll.onscroll = fin; fin(); }
       z.querySelectorAll("[data-g]").forEach(b => b.onclick = () => H.store.set("bac:grille", b.dataset.g));
       z.querySelectorAll(".chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === a));
     };
@@ -204,6 +208,26 @@ window.Bac = (() => {
   }
 
   /* ---------- 📷 Corriger ma copie : photo locale + grille à cocher ---------- */
+  /* ---------- 🪜 Corrigé méthode : repère, étapes, puis solution rédigée (cachée) ---------- */
+  async function modeMethode(z) {
+    const ids = H.liste.flatMap(s => s.grilles.map(g => ({ g, s })));
+    let gid = H.store.get("bac:grille", ""); if (!ids.some(x => x.g === gid)) gid = ids[0].g;
+    let G; try { G = await grille(H.m.id, gid); } catch (e) { z.innerHTML = `<div class="card"><p>⚠️ Ce corrigé est introuvable.</p></div>`; return; }
+    const sj = ids.find(x => x.g === gid).s, nom = x => `${x.s.lieu} ${x.s.annee} · ${x.g.split("-ex")[1] ? "exercice " + x.g.split("-ex")[1] : x.g}`;
+    z.innerHTML = `<div class="card"><h2 class="apx-h">🪜 Corrigé méthode</h2>
+      <label class="sel">Sujet : <select id="mtG">${ids.map(x => `<option value="${H.esc(x.g)}"${x.g === gid ? " selected" : ""}>${H.esc(nom(x))}</option>`).join("")}</select></label>
+      <p class="apx-sub">${H.md(G.titre, true)}. Pour chaque question : <b>reconnais</b> le type de question, <b>suis les étapes</b> sur ta feuille, et seulement ensuite <b>ouvre la solution</b> pour comparer.</p>
+      <p><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">📄 Énoncé<span class="sr"> (PDF, APMEP)</span></a></p>
+      ${G.parties.map((p, i) => `<section class="mt" aria-labelledby="mt${i}"><h3 id="mt${i}"><span class="mt-n" aria-hidden="true">${i + 1}</span>${H.md(p.titre, true)} <span class="warn">(${virgule(p.pts)} pt${p.pts > 1 ? "s" : ""})</span></h3>
+        ${p.repere ? `<p class="mt-rep"><b>🔎 Je reconnais :</b> ${H.md(p.repere, true)}</p>` : ""}
+        ${p.etapes.length ? `<p class="mt-t">🪜 La méthode, étape par étape</p><ol class="mt-et">${p.etapes.map(e => `<li>${H.md(e, true)}</li>`).join("")}</ol>` : ""}
+        <details class="mt-sol"><summary>✅ Voir la solution rédigée</summary><ul>${p.items.map(it => `<li>${H.md(it, true)}</li>`).join("")}</ul></details>
+        ${p.conseils.length ? `<p class="mt-ast">💡 <b>À retenir :</b> ${p.conseils.map(c => H.md(c, true)).join(" ")}</p>` : ""}</section>`).join("")}
+      <p><a class="btn sm" href="#${H.m.id}/${H.cid}/bac/copie">📷 J'ai fini : je corrige ma copie avec la grille</a></p>
+      <p class="warn">Corrigé méthode rédigé pour ce site (indicatif). Le corrigé complet de l'APMEP reste disponible : <a target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.corrige)}">corrigé détaillé (PDF, APMEP)</a>.</p></div>`;
+    z.querySelector("#mtG").onchange = e => { H.store.set("bac:grille", e.target.value); modeMethode(z); };
+  }
+
   async function modeCopie(z) {
     const avec = H.liste.filter(s => s.grilles.length);
     const ids = avec.flatMap(s => s.grilles.map(g => ({ g, s })));
