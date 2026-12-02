@@ -7,6 +7,13 @@
 window.Bac = (() => {
   const APMEP = "https://www.apmep.fr/IMG/pdf/";
   const ANNEES_APMEP = { 2026: "https://www.apmep.fr/Annee-2026", 2025: "https://www.apmep.fr/Annee-2025", 2024: "https://www.apmep.fr/Annee-2024", 2023: "https://www.apmep.fr/Annee-2023", 2022: "https://www.apmep.fr/Annee-2022", 2021: "https://www.apmep.fr/Annee-2021" };
+  /* Programme de Terminale spécialité maths : [thème, [[chapitre, id du fichier dans contenu/maths/ ou "" si pas encore écrit]]] */
+  const PROGRAMME = [
+    ["Analyse", [["Suites et récurrence", ""], ["Limites de fonctions", ""], ["Dérivation", "derivation"], ["Continuité, convexité, étude de fonction", "etude-de-fonction"],
+      ["Logarithme népérien", ""], ["Fonctions sinus et cosinus", ""], ["Primitives et équations différentielles", ""], ["Calcul intégral", ""]]],
+    ["Géométrie dans l'espace", [["Vecteurs, droites et plans", ""], ["Orthogonalité et distances", ""], ["Représentations paramétriques et équations de plans", ""]]],
+    ["Combinatoire et probabilités", [["Dénombrement", ""], ["Probabilités conditionnelles", ""], ["Loi binomiale", ""], ["Sommes de variables aléatoires", ""], ["Loi des grands nombres", ""]]],
+  ];
   const MODES = [
     ["sujets", "📄", "Sujets du bac", h => h.annales],
     ["methode", "🪜", "Corrigé méthode", h => h.liste.some(s => s.grilles.length)],
@@ -57,12 +64,15 @@ window.Bac = (() => {
     if (mode !== "copie" && !dispo.some(x => x && x[0] === mode)) mode = dispo.find(Boolean)[0];
     if (mode === "copie" && !H.annales) mode = dispo.find(Boolean)[0];
     const lien = k => `#${m.id}/${cid}/bac/${k}`;
-    const nav = `<nav class="bx-side" aria-label="Modes d'entraînement"><h2>🎓 Sujets de bac</h2>${dispo.map(x => x ? `<a href="${lien(x[0])}"${x[0] === mode ? ' aria-current="page" class="on"' : ""}><span class="i" aria-hidden="true">${x[1]}</span>${x[2]}</a>` : "<hr>").join("")}
+    const prog = m.id === "maths" ? PROGRAMME : null, nomChap = prog && (prog.flatMap(t => t[1]).find(x => x[1] === cid) || [])[0];
+    const choixChap = prog ? `<label class="bx-chap"><span>📚 Chapitre</span><select aria-label="Choisir le chapitre">${prog.map(([th, L]) => `<optgroup label="${H.esc(th)}">${L.map(([n, id]) => `<option value="${id}"${id === cid ? " selected" : ""}${id ? "" : " disabled"}>${H.esc(n)}${id ? "" : " (bientôt)"}</option>`).join("")}</optgroup>`).join("")}</select></label>` : "";
+    const nav = `<nav class="bx-side" aria-label="Modes d'entraînement"><h2>🎓 Sujets de bac</h2>${choixChap}${dispo.map(x => x ? `<a href="${lien(x[0])}"${x[0] === mode ? ' aria-current="page" class="on"' : ""}><span class="i" aria-hidden="true">${x[1]}</span>${x[2]}</a>` : "<hr>").join("")}
       ${H.annales ? `<hr><a href="${lien("copie")}" class="photo${mode === "copie" ? " on" : ""}"${mode === "copie" ? ' aria-current="page"' : ""}><span class="i" aria-hidden="true">📷</span><span>Corriger ma copie<small>photo + grille, sans IA</small></span></a>` : ""}</nav>`;
     const mob = `<label class="bx-mob">Mode : <select aria-label="Choisir un mode">${dispo.filter(Boolean).concat(H.annales ? [["copie", "📷", "Corriger ma copie"]] : []).map(x => `<option value="${x[0]}"${x[0] === mode ? " selected" : ""}>${x[1]} ${x[2]}</option>`).join("")}</select></label>`;
-    p.innerHTML = `${mob}<div class="bx">${nav}<div class="bx-main" id="bxMain"></div></div>`;
+    p.innerHTML = `<div class="bx-mobchap">${choixChap}</div>${mob}<div class="bx">${nav}<div class="bx-main" id="bxMain">${nomChap && !["sujets", "methode", "copie"].includes(mode) ? `<p class="bx-ici">📚 Chapitre : <b>${H.esc(nomChap)}</b> · <span>les questions de ce mode portent sur ce chapitre</span></p>` : ""}<div id="bxZone"></div></div></div>`;
+    p.querySelectorAll(".bx-chap select").forEach(s => s.onchange = e => { if (e.target.value) location.hash = `#${m.id}/${e.target.value}/bac/${mode}`; });
     p.querySelector(".bx-mob select").onchange = e => { location.hash = lien(e.target.value); };
-    const z = p.querySelector("#bxMain");
+    const z = p.querySelector("#bxZone");
     const f = { sujets: modeSujets, fiche: modeFiche, lecon: modeLecon, feynman: modeFeynman, qcm: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.qcm(z.firstChild, m, c); },
       flash: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.cartes(z.firstChild, m, c); }, libre: modeLibre, methode: modeMethode, ecoute: modeEcoute, carte: modeCarte, parcours: modeParcours, copie: modeCopie }[mode];
     await f(z);
