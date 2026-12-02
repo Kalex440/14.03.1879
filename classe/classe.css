@@ -113,3 +113,8 @@ button.cv-pill{cursor:pointer}
 .cv-invit{display:block;text-decoration:none;background:#fff3c4!important;border:2px solid #e0b84a!important;color:#4a3322!important}
 .cv-invit:hover{background:#ffe89a!important}
 [hidden]{display:none!important}
+/* Décor plage de l'accueil derrière toute la classe */
+body.cv-plage .cv-intro{background:rgba(255,250,240,.88);border-radius:14px;padding:8px 12px;display:inline-block}
+body.cv-plage .cv-h1,body.cv-plage .fil{background:rgba(255,250,240,.88);border-radius:14px;padding:2px 12px;display:inline-block}
+body.cv-plage .cv-barre{background:rgba(255,250,240,.92);border-radius:18px;padding:8px 12px}
+body.cv-plage .cv-copie:empty{display:none}

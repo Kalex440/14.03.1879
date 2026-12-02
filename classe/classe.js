@@ -128,6 +128,7 @@ window.Classe = (function () {
   async function page(racine, ctx, arg) {
     C = ctx; R = racine;
     document.title = "Classe virtuelle · Révisions";
+    document.body.classList.add("avec-fond", "cv-plage"); // même décor plage que l'accueil, derrière toute la page
     if (S) { dessinerSalle(); return; }
     const code = /^\d{6}$/.test(arg || "") ? arg : "";
     const pre = /^[a-z0-9-]+~[a-z0-9-]+$/.test(arg || "") ? arg.split("~") : null;
