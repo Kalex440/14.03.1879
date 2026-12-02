@@ -1,0 +1,23 @@
+# Annales du bac de maths (spécialité), source : APMEP, https://www.apmep.fr/Annales-Terminale-Generale
+# Une ligne par sujet : année | lieu | date | fichier PDF du sujet | fichier PDF du corrigé | grilles (facultatif, séparées par des virgules)
+# Les fichiers sont ceux de https://www.apmep.fr/IMG/pdf/ (on fait un lien, on ne recopie rien).
+# Les grilles sont dans contenu/maths/grilles/<nom>.md
+2025 | Amérique du Nord · jour 1 | 21 mai 2025 | Ame_rique_du_Nord_J1_spe_21_05_2025_FK.pdf | Corrige_Ame_rique_du_Nord_J1_spe_21_05_2025_FK_VT.pdf
+2025 | Amérique du Nord · jour 2 | 22 mai 2025 | Amerique_du_Nord_J2_spe_22_05_2025_DV_FK.pdf | Corrige_Am_du_Nord_J2_2025_DV_2.pdf
+2025 | Amérique du Nord · jour 2 (secours) | 22 mai 2025 | Amerique_du_Nord_J2_secours_spe_22_05_2025_FK.pdf | Corrige__Ame_rique_du_Nord_J2_secours_spe_22_05_2025_FK.pdf
+2025 | Asie · jour 1 | 11 juin 2025 | Asie_spe_J1_11_06_2025_DV.pdf | Corrige__Asie_J1_11_06_2025_VTFK.pdf
+2025 | Asie · jour 2 | 12 juin 2025 | Asie_speJ2_12_06_2025_VTFK.pdf | Corrige_bis_Asie_spe_J2_12_06_2025_BS.pdf
+2025 | Centres étrangers · jour 1 | 12 juin 2025 | Etranger_spe_J1_12_06_2025_DV.pdf | Corrige__centre_etranger_J1_12_06_2025_VT.pdf | etranger-j1-2025-ex3
+2025 | Centres étrangers · jour 2 | 13 juin 2025 | Etranger_spe_J2_13_06_2025_DV.pdf | Corrige_Etranger_spe_J2_13_06_2025__RRoux.pdf
+2025 | Métropole · jour 1 | 17 juin 2025 | Metro_J1_17_06_2025_DV.pdf | Corrige__Me_tropole_spe_J1_17_06_2025_VTFK.pdf | metropole-j1-2025-ex2
+2025 | Métropole · jour 2 | 18 juin 2025 | Metropole__spe_J2_18_06_2025_DV_2.pdf | Corrige_spe_Metropole_18_06_2025_DV.pdf | metropole-j2-2025-ex4
+2025 | Polynésie · jour 1 | 17 juin 2025 | Polynesie_spe_J1_17_06_2025_DV_2.pdf | Corrige__Polynesie_spe_J1_17_06_2025_VTFK_2.pdf
+2025 | Polynésie · jour 2 | 18 juin 2025 | Polynesie_spe_J2_18_06_2025_DV.pdf | Corrige_Polynesie_spe_J2_18_06_2025_FK.pdf
+2025 | Polynésie · jour 1 (septembre) | 2 septembre 2025 | Polynesie_spe_J1_02_09_2025_FK_VT_DV_2.pdf | Corrige_Polynesie_spe_J1_02_09_2025_FH.pdf
+2025 | Asie · jour 1 (septembre) | 5 septembre 2025 | Asie_spe_J1_05_09_2025_FK.pdf | Corrige_Asie_spe_J1_05_09_2025_FH.pdf
+2025 | Métropole · jour 1 (septembre) | 9 septembre 2025 | Metropole_J1_sept_2025_DV_2.pdf | Corrige__Metropole_J1_sept_2025_FK.pdf
+2025 | Métropole · jour 2 (septembre) | 10 septembre 2025 | Metropole_J2_sept_2025_DV.pdf | Corrige_Metropole_spe_J2_10_09_2025_AP3.pdf
+2025 | Amérique du Sud · jour 1 | 13 novembre 2025 | Ameri_du_Sud_J1__13_11_2025_DV.pdf | Corrige_Ameri_du_Sud_J1__13_11_2025_FH.pdf
+2025 | Amérique du Sud · jour 2 | 14 novembre 2025 | Ame_du_Sud_J2_14_11_2025_DV.pdf | Corrige_Am_du_Sud_J2_nov_2025_DV.pdf
+2025 | Nouvelle-Calédonie · jour 1 | 20 novembre 2025 | Caledonie_J1_20_11_2025_DV_2.pdf | BAC_general_spe_J1_Corrige_19-11-2026_Nlle-Caledonie_SD-2-2.pdf
+2025 | Nouvelle-Calédonie · jour 2 | 21 novembre 2025 | BAC_general_spe_J2_20-11-2026_Nouvelle-Caledonie_DV-2.pdf | Corrige_EDS_NC_sujet2-21-11_2025_SD_2.pdf

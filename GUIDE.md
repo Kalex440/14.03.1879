@@ -153,6 +153,26 @@ Chaque texte commence par `### Titre`. Les mots à cacher sont écrits entre dou
 Pour [[Cournot]], le hasard est la rencontre de deux séries [[causales]].
 ```
 
+### ✍️ `## Réponse libre` (onglet Sujets de bac)
+
+Un `###` par question. Les mots à trouver vont entre `[[ ]]` ; on peut accepter plusieurs réponses avec `|`. Une ligne `Indice :` (facultative) donne un coup de pouce.
+
+```
+### Théorème des valeurs intermédiaires
+L'équation $f(x)=k$ admet une [[unique|seule]] solution, d'après le théorème des [[valeurs intermédiaires|tvi]].
+Indice : le théorème parle des valeurs prises « entre » $f(a)$ et $f(b)$.
+```
+
+### 🗣️ `## Feynman` (onglet Sujets de bac)
+
+Un `###` par notion. `Mots :` liste les idées clés séparées par `;`, avec des variantes séparées par `/`. `Aide :` s'affiche si des idées manquent.
+
+```
+### La convexité
+Mots : dérivée seconde / f'' ; tangentes ; convexe ; concave ; inflexion
+Aide : Explique ce que donne le signe de $f''$.
+```
+
 ### 🃏 `## Flashcards`
 
 Une carte par ligne : le recto, deux deux-points `::`, puis le verso.
@@ -163,6 +183,12 @@ Allèle :: Une version d'un gène
 ```
 
 ---
+
+## 3 bis. Les sujets de bac de maths (APMEP)
+
+- `contenu/maths/annales.txt` : une ligne par sujet, `année | lieu | date | PDF du sujet | PDF du corrigé | grilles`. Les noms de PDF sont ceux de l'APMEP (par exemple, sur https://www.apmep.fr/Annee-2025, clic droit sur l'icône PDF > copier l'adresse, et garder seulement la fin après `IMG/pdf/`). On fait un lien, on ne recopie pas les PDF.
+- `contenu/maths/grilles/<nom>.md` : une grille d'autocorrection. En-tête `titre:` et `consigne:`, puis `---`, puis un `### Titre (1,5 pts)` par partie, avec une ligne `- …` par point à vérifier et des lignes `> …` de conseils (affichés si un point est oublié). Ajoute le nom de la grille en 6e colonne de `annales.txt`.
+- Pour les autres années, le site renvoie vers la page de l'APMEP correspondante.
 
 ## 4. Ajouter une image
 

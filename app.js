@@ -63,7 +63,7 @@
   async function chapitre(mid, cid) {
     const k = mid + "/" + cid; if (cacheChap[k]) return cacheChap[k];
     const { infos, corps } = entete(await lire(`contenu/${mid}/${cid}.md`));
-    const parts = { cours: [], exercices: "", etudes: "", qcm: "", flashcards: "", trous: "" };
+    const parts = { cours: [], exercices: "", etudes: "", qcm: "", flashcards: "", trous: "", libre: "", feynman: "" };
     corps.split(/^(?=## )/m).forEach(bloc => {
       const t = (bloc.match(/^## (.*)/) || [])[1];
       const n = (t || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -72,10 +72,12 @@
       else if (n === "qcm" || n === "quiz") parts.qcm += bloc.replace(/^## .*\n/, "");
       else if (n === "textes a trous" || n === "texte a trous" || n === "trous") parts.trous += bloc.replace(/^## .*\n/, "");
       else if (n === "flashcards" || n === "flashcard" || n === "cartes") parts.flashcards += bloc.replace(/^## .*\n/, "");
+      else if (n === "reponse libre" || n === "reponses libres") parts.libre += bloc.replace(/^## .*\n/, "");
+      else if (n === "feynman") parts.feynman += bloc.replace(/^## .*\n/, "");
       else if (n !== "cours") parts.cours.push(bloc); else parts.cours.push(bloc.replace(/^## .*\n/, ""));
     });
     const c = { id: cid, type: (infos.type || "").toLowerCase(), titre: infos.titre || cid, niveau: infos.niveau || "", resume: infos.resume || "",
-      cours: parts.cours.join("\n").trim(), exercices: lireExos(parts.exercices), etudes: lireExos(parts.etudes), qcm: lireQcm(parts.qcm), cartes: lireCartes(parts.flashcards), trous: lireTrous(parts.trous) };
+      cours: parts.cours.join("\n").trim(), exercices: lireExos(parts.exercices), etudes: lireExos(parts.etudes), qcm: lireQcm(parts.qcm), cartes: lireCartes(parts.flashcards), trous: lireTrous(parts.trous), libre: lireLibre(parts.libre), feynman: lireFeynman(parts.feynman) };
     return (cacheChap[k] = c);
   }
   function lireQcm(t) {
@@ -95,6 +97,20 @@
       const titre = b.match(/^### (.*)/)[1]; const texte = b.replace(/^### .*\n?/, "").trim();
       const mots = [...texte.matchAll(/\[\[(.+?)\]\]/g)].map(m => m[1].trim());
       return { titre, texte, mots };
+    }).filter(x => x.mots.length);
+  }
+  /* « ## Réponse libre » : ### titre, une phrase avec [[mot|variante]], puis « Indice : … » */
+  function lireLibre(t) {
+    return t.split(/^(?=### )/m).map(b => b.trim()).filter(b => b.startsWith("### ")).map(b => {
+      const titre = b.match(/^### (.*)/)[1]; const [texte, ...ind] = b.replace(/^### .*\n?/, "").split(/^\s*indice\s*:\s*/im);
+      return { titre, texte: texte.trim(), indice: ind.join(" ").trim().replace(/^./, x => x.toUpperCase()), mots: [...texte.matchAll(/\[\[(.+?)\]\]/g)].map(m => m[1].trim()) };
+    }).filter(x => x.mots.length);
+  }
+  /* « ## Feynman » : ### notion, « Mots : idée1 / variante ; idée2 », puis « Aide : … » */
+  function lireFeynman(t) {
+    return t.split(/^(?=### )/m).map(b => b.trim()).filter(b => b.startsWith("### ")).map(b => {
+      const titre = b.match(/^### (.*)/)[1], mots = (b.match(/^\s*mots\s*:\s*(.+)$/im) || [])[1] || "", aide = (b.match(/^\s*aide\s*:\s*([\s\S]+)$/im) || [])[1] || "";
+      return { titre, aide: aide.trim(), mots: mots.split(";").map(g => g.split("/").map(v => v.trim()).filter(Boolean)).filter(g => g.length) };
     }).filter(x => x.mots.length);
   }
   function lireCartes(t) {
@@ -211,7 +227,7 @@
         <article class="card cours presentation-chap">${md(c.cours)}</article></div>`;
       return;
     }
-    const tabs = [["cours", "📖 Cours", c.cours], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["bac", "🎓 Sujets de bac", bacTexte(c.cours)]].filter(t => t[2]);
+    const tabs = [["cours", "📖 Cours", c.cours], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["bac", "🎓 Sujets de bac", bacTexte(c.cours) || m.id === "maths"]].filter(t => t[2]);
     if (!tabs.some(t => t[0] === onglet)) onglet = tabs.length ? tabs[0][0] : "cours";
     main.innerHTML = `${fil([["Accueil", "#"], [m.nom, "#" + m.id], [c.titre, ""]])}
       <div style="--c:${esc(m.couleur)}">
@@ -235,7 +251,8 @@
       ${x.corr ? `<details><summary>Voir la correction</summary><div class="corr">${md(x.corr)}</div></details>` : ""}</section>`).join("");
     if (onglet === "qcm") qcm(p, m, c);
     if (onglet === "flashcards") cartes(p, m, c);
-    if (onglet === "bac") p.innerHTML = `<article class="card cours">${md(bacTexte(c.cours))}</article>`;
+    if (onglet === "bac" && m.id !== "maths") p.innerHTML = `<article class="card cours">${md(bacTexte(c.cours))}</article>`;
+    else if (onglet === "bac") await Bac.page(p, { m, c, cid, md, esc, store, lire, entete, qcm, cartes, lj, resKey, bacTexte, erreur: noterErreur });
     if (onglet === "trous") trous(p, m, c);
   }
 
@@ -447,7 +464,7 @@
   /* formules LaTeX -> texte lisible (pour les listes d'erreurs, les e-mails et le PDF) */
   const lisible = s => String(s).replace(/\$/g, "").replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\(([\wπ.]+)\)\/\(([\wπ.]+)\)/g, "$1/$2").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)").replace(/\^2/g, "²").replace(/\^3/g, "³").replace(/\^\{([^{}]*)\}/g, "^$1").replace(/_\{([^{}]*)\}/g, "_$1").replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\(?:leq?|leqslant)/g, "≤").replace(/\\(?:geq?|geqslant)/g, "≥").replace(/\\infty/g, "∞").replace(/\\pi/g, "π").replace(/\\Delta/g, "Δ").replace(/\\(?:left|right|mathrm|text)/g, "").replace(/\\,/g, " ").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
   const fmt1 = n => String(Math.round(n * 10) / 10).replace(".", ",");
-  const NOMS_TYPE = { qcm: "QCM", etude: "Étude de texte", exo: "Exercices" };
+  const NOMS_TYPE = { qcm: "QCM", etude: "Étude de texte", exo: "Exercices", libre: "Réponse libre" };
   function majNavProfil() { const l = nav.querySelector("#navProfil"); let b = nav.querySelector("#navBilan"); if (prof() && !b && l) { l.insertAdjacentHTML("beforebegin", `<a href="#bilan" data-v="bilan" id="navBilan">📊 Bilan</a>`); } else if (!prof() && b) b.parentNode.removeChild(b); if (l) l.innerHTML = `<span class="navav" aria-hidden="true">${avatarOk() ? Avatar.svg(avatar(), 24, "") : "🙂"}</span> ${esc(pseudo() || "Mon profil")}`; window.Jeu && Jeu.majNav(nav); }
   async function titreChap(cle) { const [mid, cid] = cle.split("/"); const m = MATIERES.find(x => x.id === mid); if (!m) return cle === "philosophie/nature-justice" ? "Philosophie · La nature et la justice" : cle; try { return m.nom + " · " + (await chapitre(mid, cid)).titre; } catch (e) { return cle; } }
   async function collecterNotes() {
@@ -458,7 +475,7 @@
       const titre = m.nom + " · " + c.titre, q = store.get(`qcm:${m.id}/${cid}`, null);
       if (q) out.push({ chap: titre, type: "QCM", note: q.s / q.n * 20 });
       let r = {}; try { r = JSON.parse(localStorage.getItem(`c:${m.id}/${cid}:myResults`) || "{}"); } catch (e) {}
-      Object.keys(r).forEach(k => { const t = NOMS_TYPE[k] || (k.startsWith("trou-") ? "Texte à trous" : k.startsWith("carte-") ? "Carte mentale" : null); if (t) out.push({ chap: titre, type: t, note: Math.max(0, Math.max(r[k].best ?? r[k].s, r[k].s)) / (r[k].m || 20) * 20 }); });
+      Object.keys(r).forEach(k => { const t = NOMS_TYPE[k] || (k.startsWith("trou-") ? "Texte à trous" : k.startsWith("carte-") ? "Carte mentale" : k.startsWith("copie-") ? "Copie (grille)" : null); if (t) out.push({ chap: titre, type: t, note: Math.max(0, Math.max(r[k].best ?? r[k].s, r[k].s)) / (r[k].m || 20) * 20 }); });
     }
     let r = {}; try { r = JSON.parse(localStorage.getItem("myResults") || "{}"); } catch (e) {}
     Object.keys(r).forEach(k => { const t = k === "qcm" ? "QCM" : k.startsWith("etude-") ? "Étude de texte" : k.startsWith("trou-") ? "Texte à trous" : k.startsWith("carte-") ? "Carte mentale" : null; if (t && r[k].m) out.push({ chap: "Philosophie · La nature et la justice", type: t, note: Math.max(0, Math.max(r[k].best ?? r[k].s, r[k].s)) / r[k].m * 20 }); });

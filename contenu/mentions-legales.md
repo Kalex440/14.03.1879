@@ -28,6 +28,8 @@ Trois fonctions font appel à un service extérieur, **seulement si tu les utili
 
 Ton personnage (avatar, dessiné par toi à partir d'éléments du site), ton pseudo, tes notes, la liste de tes erreurs et ta progression (meilleur score aux QCM, flashcards que tu connais, XP, niveau, badges et jours de révision) sont enregistrées **uniquement dans ton navigateur**, sur ton appareil (« stockage local »). Elles ne nous sont jamais envoyées. Le mot de passe n'est pas conservé. Tu peux l'effacer à tout moment avec le bouton ci-dessous, ou en effaçant les données de navigation de ton navigateur.
 
+**Sujets de bac.** La photo de ta copie (mode « Corriger ma copie ») est seulement affichée sur ton écran : elle n'est **ni envoyée ni enregistrée**, et disparaît quand tu quittes la page. Il n'y a aucune intelligence artificielle : c'est toi qui coches la grille. Ce que tu coches, tes réponses libres et tes explications « Feynman » restent dans le stockage local de ton navigateur ; les points oubliés rejoignent ta liste d'erreurs. Le mode « Écouter le cours » utilise la voix intégrée à ton appareil. Les sujets et corrigés s'ouvrent sur le site de l'[APMEP](https://www.apmep.fr/Annales-Terminale-Generale), qui en reste l'auteur ; les grilles d'autocorrection et leurs barèmes sont indicatifs et ont été écrits pour ce site.
+
 Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP) pour la sécurité de son service : voir la [déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
 
 Pour toute question, ou pour demander la suppression d'un récapitulatif envoyé, parle directement à Kendji au lycée. Tu peux aussi saisir la [CNIL](https://www.cnil.fr).

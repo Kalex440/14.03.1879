@@ -155,6 +155,58 @@ Pour étudier une fonction, on commence par son [[domaine]] de définition, puis
 
 La dérivée seconde $f''$ donne la convexité : si $f''\ge 0$ la fonction est [[convexe]] et la courbe est au-dessus de ses [[tangentes]]. Quand $f''$ change de signe, on a un point d'[[inflexion]]. Si $\lim_{x\to+\infty}f(x)=\ell$, la droite $y=\ell$ est une [[asymptote]] horizontale.
 
+## Réponse libre
+
+### Théorème des valeurs intermédiaires
+Si $f$ est continue et strictement croissante sur $[a;b]$ et que $k$ est compris entre $f(a)$ et $f(b)$, alors l'équation $f(x)=k$ admet une [[unique|seule]] solution sur $[a;b]$, d'après le théorème des [[valeurs intermédiaires|tvi]].
+Indice : le théorème porte le nom des valeurs que $f$ prend « entre » $f(a)$ et $f(b)$. La stricte monotonie garantit qu'il n'y en a qu'une.
+
+### Dérivée et variations
+Si $f'(x)>0$ sur un intervalle $I$, alors $f$ est strictement [[croissante]] sur $I$.
+Indice : une pente positive fait monter la courbe.
+
+### Asymptote horizontale
+Si $\lim_{x\to+\infty}f(x)=3$, alors la droite d'équation $y=3$ est une [[asymptote]] [[horizontale]] à la courbe en $+\infty$.
+Indice : deux mots. Le second dit si la droite est « couchée » ou « debout ».
+
+### Asymptote verticale
+Si $\lim_{x\to 2}f(x)=+\infty$, alors la droite d'équation $x=2$ est une asymptote [[verticale]].
+Indice : une droite d'équation $x=\dots$ est parallèle à l'axe des ordonnées.
+
+### Croissances comparées
+En $+\infty$, l'exponentielle l'emporte sur toute puissance de $x$ : $\lim_{x\to+\infty}x^{2}e^{-x}=$ [[0|zero]].
+Indice : écris $x^2e^{-x}=\dfrac{x^2}{e^x}$ : le dénominateur grandit beaucoup plus vite.
+
+### Convexité
+Si $f''(x)\geqslant0$ sur $I$, alors $f$ est [[convexe]] sur $I$ et sa courbe est au-dessus de ses [[tangentes|tangente]].
+Indice : pense à la forme d'un bol.
+
+### Point d'inflexion
+Quand $f''$ s'annule en [[changeant de signe|change de signe]], la courbe a un point d'[[inflexion]] : elle traverse sa tangente.
+Indice : s'annuler ne suffit pas, il faut aussi un changement de…
+
+### Équation de la tangente
+L'équation de la tangente à la courbe de $f$ au point d'abscisse $a$ est $y=$ [[f'(a)(x-a)+f(a)|f'(a)(x - a) + f(a)|f'(a)x-f'(a)a+f(a)]].
+Indice : coefficient directeur $f'(a)$, et la droite passe par le point $(a\,;f(a))$.
+
+## Feynman
+
+### Les variations d'une fonction
+Mots : dérivée / f' ; signe ; positive / positif / > 0 ; croissante / croit / monte ; négative / negatif / < 0 ; décroissante / decroit / descend ; tableau
+Aide : Explique le lien entre le **signe de la dérivée** et le **sens de variation** : $f'>0$ donne $f$ croissante, $f'<0$ donne $f$ décroissante, et on résume tout dans un **tableau** de variations.
+
+### La convexité
+Mots : dérivée seconde / f'' ; tangente / tangentes ; au-dessus ; convexe ; concave ; inflexion
+Aide : Dis ce que $f''$ indique : $f''\geqslant0$, la fonction est **convexe** (courbe au-dessus de ses tangentes) ; $f''\leqslant0$, elle est **concave**. Quand $f''$ change de signe, c'est un point d'**inflexion**.
+
+### Le théorème des valeurs intermédiaires
+Mots : continue / continuité ; strictement ; croissante / décroissante / monotone ; entre / compris ; unique / une seule
+Aide : Il faut trois choses : $f$ **continue**, **strictement monotone**, et $k$ **compris entre** les valeurs aux bornes. Alors l'équation $f(x)=k$ a une solution **unique**.
+
+### Les asymptotes
+Mots : limite ; infini ; horizontale ; verticale ; droite
+Aide : Une **limite finie** en l'**infini** donne une asymptote **horizontale** ; une limite infinie en un point donne une asymptote **verticale**. Dans les deux cas, c'est une **droite** dont la courbe se rapproche.
+
 ## QCM
 
 ? Quelle est la dérivée de $f(x)=x\,e^{x}$ ?
