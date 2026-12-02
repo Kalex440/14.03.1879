@@ -1,7 +1,10 @@
 titre: Centres étrangers 2025 (jour 1) · Exercice 3 : étude de fonction, valeurs intermédiaires, suite
 consigne: Exercice 3 (6 points). Fais-le sur papier sans regarder le corrigé, puis coche seulement ce que tu as vraiment écrit et justifié.
+contexte: On étudie la fonction $f(x)=4\ln(x+1)-\frac{x^2}{25}$ sur $]-1;+\infty[$ (dérivable), puis la suite $u_0=2$, $u_{n+1}=f(u_n)$.
 ---
 ### Partie A.1 et A.2 · Limite et dérivée (1,5 pts)
+Q : 1. Trouver la limite de $f$ en $-1$.
+Q : 2. Montrer que $f'(x)=\frac{100-2x-2x^2}{25(x+1)}$.
 Repère : une **limite en une borne ouverte** ($-1$), puis « montrer que $f'(x)=\dots$ ».
 1. Limite : étudie **chaque terme séparément**. $x+1\to0^+$, donc $\ln(x+1)\to-\infty$ ; $\frac{x^2}{25}\to\frac1{25}$.
 2. Pas de forme indéterminée : conclus **par somme**.
@@ -13,6 +16,7 @@ Repère : une **limite en une borne ouverte** ($-1$), puis « montrer que $f'(x)
 > Revois la dérivée de $\ln(u)$ : $\frac{u'}{u}$.
 
 ### Partie A.3 · Variations (1,5 pts)
+Q : 3. Étudier les variations de $f$ sur $]-1;+\infty[$, puis en déduire que $f$ est strictement croissante sur $[2;6{,}5]$.
 Repère : « étudier les **variations** » d'une fonction dont la dérivée est une fraction.
 1. Repère le **dénominateur toujours positif** sur l'intervalle : le signe de $f'$ est celui du numérateur.
 2. Le numérateur est un trinôme : calcule $\Delta$ et les racines, puis **garde seulement celles de l'intervalle** $]-1;+\infty[$.
@@ -25,6 +29,8 @@ Repère : « étudier les **variations** » d'une fonction dont la dérivée est
 > Le signe d'un trinôme : « signe de $a$ à l'extérieur des racines ».
 
 ### Partie A.4 et A.5 · Solution unique et algorithme (1,5 pts)
+Q : 4. On pose $h(x)=f(x)-x$ sur $[2;6{,}5]$. D'après le tableau donné, $h$ croît de $h(2)$ jusqu'à un maximum $M\approx2{,}265$ atteint en $m\approx2{,}364$, puis décroît jusqu'à $h(6{,}5)$. Montrer que $h(x)=0$ a une unique solution $\alpha$ dans $[2;6{,}5]$.
+Q : 5. Un script Python part de $x=6$ et ajoute un pas $p=10^{-n}$ tant que $f(x)-x>0$, puis renvoie $(x-p\,;x)$. a. Donner (arrondies au centième) les valeurs renvoyées par bornes(2). b. Les interpréter.
 Repère : « montrer que l'équation $h(x)=0$ admet une **unique solution** », puis un **algorithme** à interpréter.
 1. Découpe l'intervalle selon les **variations** de $h$.
 2. Sur la partie où $h$ reste positive (minimum $>0$), il n'y a **aucune** solution.
@@ -37,6 +43,9 @@ Repère : « montrer que l'équation $h(x)=0$ admet une **unique solution** », 
 > Au bac, cite toujours les trois conditions : continue, strictement monotone, 0 compris entre les valeurs aux bornes.
 
 ### Partie B · Suite et limite (1,5 pts)
+Q : 1. Montrer par récurrence que pour tout $n$ : $2\leqslant u_n\leqslant u_{n+1}<6{,}5$.
+Q : 2. En déduire que $(u_n)$ converge vers une limite $\ell$.
+Q : 3. Justifier que $\ell=\alpha$.
 Repère : une suite $u_{n+1}=f(u_n)$, un encadrement « pour tout $n$ » à prouver, puis la limite.
 1. « Pour tout entier $n$ » : **raisonnement par récurrence**. Initialisation : calcule $u_0$ et $u_1$.
 2. Hérédité : pars de l'hypothèse $2\leqslant u_n\leqslant u_{n+1}<6{,}5$ et **applique $f$**, croissante sur $[2;6{,}5]$ : l'ordre est conservé.

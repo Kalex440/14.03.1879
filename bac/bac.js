@@ -46,12 +46,12 @@ window.Bac = (() => {
     const { infos, corps } = H.entete(await H.lire(`contenu/${mid}/grilles/${id}.md`));
     const parties = corps.split(/^(?=### )/m).map(b => b.trim()).filter(b => b.startsWith("### ")).map(b => {
       const tete = b.match(/^### (.*)/)[1]; const pts = (tete.match(/\(([\d.,]+)\s*pts?\)\s*$/) || [])[1];
-      const items = [], conseils = [], etapes = []; let repere = "";
+      const items = [], conseils = [], etapes = [], questions = []; let repere = "";
       b.split("\n").slice(1).forEach(l => { l = l.trim(); if (/^[-*]\s+/.test(l)) items.push(l.replace(/^[-*]\s+/, "")); else if (l.startsWith(">")) conseils.push(l.slice(1).trim());
-        else if (/^\d+\.\s+/.test(l)) etapes.push(l.replace(/^\d+\.\s+/, "")); else if (/^rep[eè]re\s*:/i.test(l)) repere = l.replace(/^rep[eè]re\s*:\s*/i, ""); });
-      return { titre: tete.replace(/\s*\([\d.,]+\s*pts?\)\s*$/, ""), pts: pts ? parseFloat(pts.replace(",", ".")) : 1, items, conseils, etapes, repere };
+        else if (/^\d+\.\s+/.test(l)) etapes.push(l.replace(/^\d+\.\s+/, "")); else if (/^q\s*:/i.test(l)) questions.push(l.replace(/^q\s*:\s*/i, "")); else if (/^rep[eè]re\s*:/i.test(l)) repere = l.replace(/^rep[eè]re\s*:\s*/i, ""); });
+      return { titre: tete.replace(/\s*\([\d.,]+\s*pts?\)\s*$/, ""), pts: pts ? parseFloat(pts.replace(",", ".")) : 1, items, conseils, etapes, repere, questions };
     }).filter(p => p.items.length);
-    return { id, titre: infos.titre || id, sujet: infos.sujet || "", corrige: infos.corrige || "", consigne: infos.consigne || "", parties };
+    return { id, titre: infos.titre || id, sujet: infos.sujet || "", corrige: infos.corrige || "", consigne: infos.consigne || "", contexte: infos.contexte || "", parties };
   }
 
   /* ---------- page ---------- */
@@ -69,13 +69,21 @@ window.Bac = (() => {
     const nav = `<nav class="bx-side" aria-label="Modes d'entraînement"><h2>🎓 Sujets de bac</h2>${choixChap}${dispo.map(x => x ? `<a href="${lien(x[0])}"${x[0] === mode ? ' aria-current="page" class="on"' : ""}><span class="i" aria-hidden="true">${x[1]}</span>${x[2]}</a>` : "<hr>").join("")}
       ${H.annales ? `<hr><a href="${lien("copie")}" class="photo${mode === "copie" ? " on" : ""}"${mode === "copie" ? ' aria-current="page"' : ""}><span class="i" aria-hidden="true">📷</span><span>Corriger ma copie<small>photo + grille, sans IA</small></span></a>` : ""}</nav>`;
     const mob = `<label class="bx-mob">Mode : <select aria-label="Choisir un mode">${dispo.filter(Boolean).concat(H.annales ? [["copie", "📷", "Corriger ma copie"]] : []).map(x => `<option value="${x[0]}"${x[0] === mode ? " selected" : ""}>${x[1]} ${x[2]}</option>`).join("")}</select></label>`;
-    p.innerHTML = `<div class="bx-mobchap">${choixChap}</div>${mob}<div class="bx">${nav}<div class="bx-main" id="bxMain">${nomChap && !["sujets", "methode", "copie"].includes(mode) ? `<p class="bx-ici">📚 Chapitre : <b>${H.esc(nomChap)}</b> · <span>les questions de ce mode portent sur ce chapitre</span></p>` : ""}<div id="bxZone"></div></div></div>`;
+    p.innerHTML = `<div class="bx-mobchap">${choixChap}</div>${mob}<div class="bx">${nav}<div class="bx-main" id="bxMain">${nomChap && !["sujets", "methode", "copie"].includes(mode) ? `<p class="bx-ici">📚 Chapitre : <b>${H.esc(nomChap)}</b> · <span>les questions de ce mode portent sur ce chapitre</span></p>` : ""}${mode === "sujets" ? `<div id="bxZone"></div>` : `<p class="sj-info bx-aide"><span aria-hidden="true">↕</span> fais défiler dans le cadre</p><div class="sj-wrap bx-wrap"><div id="bxZone" class="bx-roll" tabindex="0" role="region" aria-label="Contenu du mode, à faire défiler"></div></div>`}</div></div>`;
     p.querySelectorAll(".bx-chap select").forEach(s => s.onchange = e => { if (e.target.value) location.hash = `#${m.id}/${e.target.value}/bac/${mode}`; });
     p.querySelector(".bx-mob select").onchange = e => { location.hash = lien(e.target.value); };
     const z = p.querySelector("#bxZone");
     const f = { sujets: modeSujets, fiche: modeFiche, lecon: modeLecon, feynman: modeFeynman, qcm: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.qcm(z.firstChild, m, c); },
       flash: z => { z.innerHTML = '<div class="bx-sub"></div>'; H.cartes(z.firstChild, m, c); }, libre: modeLibre, methode: modeMethode, ecoute: modeEcoute, carte: modeCarte, parcours: modeParcours, copie: modeCopie }[mode];
     await f(z);
+    /* zone défilante : fondu en bas tant qu'il reste du contenu, aide masquée si tout tient */
+    if (z.classList.contains("bx-roll")) {
+      const w = z.parentNode, aide = p.querySelector(".bx-aide");
+      const maj = () => { const deborde = z.scrollHeight > z.clientHeight + 4; w.classList.toggle("fin", !deborde || z.scrollTop + z.clientHeight >= z.scrollHeight - 4); if (aide) aide.hidden = !deborde; };
+      z.addEventListener("scroll", maj, { passive: true }); maj();
+      if (window.ResizeObserver) new ResizeObserver(maj).observe(z.firstElementChild || z);
+      z.addEventListener("toggle", maj, true); z.addEventListener("click", () => setTimeout(maj, 50));
+    }
   }
 
   /* ---------- 📄 Sujets (annales APMEP) ---------- */
@@ -227,8 +235,9 @@ window.Bac = (() => {
     z.innerHTML = `<div class="card"><h2 class="apx-h">🪜 Corrigé méthode</h2>
       <label class="sel">Sujet : <select id="mtG">${ids.map(x => `<option value="${H.esc(x.g)}"${x.g === gid ? " selected" : ""}>${H.esc(nom(x))}</option>`).join("")}</select></label>
       <p class="apx-sub">${H.md(G.titre, true)}. Pour chaque question : <b>reconnais</b> le type de question, <b>suis les étapes</b> sur ta feuille, et seulement ensuite <b>ouvre la solution</b> pour comparer.</p>
-      <p><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">📄 Énoncé<span class="sr"> (PDF, APMEP)</span></a></p>
+      ${G.contexte ? `<div class="mt-ctx"><p class="mt-t">📄 L'exercice</p><p>${H.md(G.contexte, true)}</p><p class="warn">Énoncé reformulé pour ce site d'après le sujet officiel. Texte original et figures : <a target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">énoncé complet (PDF, APMEP)</a>.</p></div>` : `<p><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">📄 Énoncé<span class="sr"> (PDF, APMEP)</span></a></p>`}
       ${G.parties.map((p, i) => `<section class="mt" aria-labelledby="mt${i}"><h3 id="mt${i}"><span class="mt-n" aria-hidden="true">${i + 1}</span>${H.md(p.titre, true)} <span class="warn">(${virgule(p.pts)} pt${p.pts > 1 ? "s" : ""})</span></h3>
+        ${p.questions.length ? `<div class="mt-q"><p class="mt-t">📝 Ce qu'on te demande</p><ul>${p.questions.map(q => `<li>${H.md(q, true)}</li>`).join("")}</ul></div>` : ""}
         ${p.repere ? `<p class="mt-rep"><b>🔎 Je reconnais :</b> ${H.md(p.repere, true)}</p>` : ""}
         ${p.etapes.length ? `<p class="mt-t">🪜 La méthode, étape par étape</p><ol class="mt-et">${p.etapes.map(e => `<li>${H.md(e, true)}</li>`).join("")}</ol>` : ""}
         <details class="mt-sol"><summary>✅ Voir la solution rédigée</summary><ul>${p.items.map(it => `<li>${H.md(it, true)}</li>`).join("")}</ul></details>
