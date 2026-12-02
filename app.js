@@ -16,7 +16,7 @@
   const store = {
     get(k, d) { try { const v = localStorage.getItem("rs:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("rs:" + k, JSON.stringify(v)); } catch (e) {} },
-    clear() { try { Object.keys(localStorage).filter(k => k.startsWith("rs:")).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+    clear() { try { const seuls = ["myResults", "myResultsSig", "pseudo", "recapSent"]; Object.keys(localStorage).filter(k => k.startsWith("rs:") || k.startsWith("c:") || seuls.includes(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
   };
   async function lire(chemin) {
     const r = await fetch(chemin, { cache: "no-cache" });
@@ -389,7 +389,7 @@
     document.title = "Mentions légales · " + SITE.titre;
     let t = ""; try { t = await lire("contenu/mentions-legales.md"); } catch (e) { t = "Mentions légales à compléter."; }
     main.innerHTML = `${fil([["Accueil", "#"], ["Mentions légales", ""]])}<article class="card cours">${md(t)}</article>
-      <div class="card"><h2>Effacer mes données</h2><p>Ta progression (scores des QCM, flashcards connues) est gardée uniquement sur ton appareil. Ce bouton l'efface tout de suite.</p>
+      <div class="card"><h2>Effacer mes données</h2><p>Ta progression (notes, flashcards connues, XP et badges, erreurs, grilles cochées, pseudo et personnage) est gardée uniquement sur ton appareil. Ce bouton efface tout, tout de suite.</p>
       <button class="btn alt" id="eff">Effacer ma progression</button> <span id="effOk" class="note" aria-live="polite"></span></div>`;
     main.querySelector("#eff").onclick = () => { store.clear(); main.querySelector("#effOk").textContent = "C'est fait, ta progression est effacée."; };
   }
@@ -525,13 +525,14 @@
     box.innerHTML = (window.Jeu ? Jeu.carte() : "") + `<div class="card"><h2>Mes notes</h2>${notes.length ? `<table class="notes"><thead><tr><th>Chapitre</th><th>Épreuve</th><th>Meilleure note</th></tr></thead><tbody>${notes.map(n => `<tr><td>${esc(n.chap)}</td><td>${esc(n.type)}</td><td>${fmt1(n.note)}/20</td></tr>`).join("")}</tbody></table>` : `<p class="note">Pas encore de note : fais un QCM ou une étude de texte !</p>`}</div>
       <div class="card"><h2>Mes erreurs les plus fréquentes</h2>${err.length ? `<ol class="erreurs">${err.slice(0, 10).map(x => `<li><b>${x.n}×</b> ${esc(lisible(x.q))} <span class="note">(${esc(x.chap)})</span></li>`).join("")}</ol><p class="note">Revois ces points dans le cours avant de refaire le QCM.</p>` : `<p class="note">Aucune erreur enregistrée pour l'instant.</p>`}</div>
       <div class="card"><h2>Envoyer mes résultats à Kendji</h2>
-        <p class="note">C'est <b>facultatif</b>. Si tu es d'accord, Kendji reçoit par e-mail (via le service FormSubmit) : ton pseudo, ton avatar, tes notes, ta progression (XP, niveau, badges) et la liste des questions que tu rates le plus. Il s'en sert pour t'aider à réviser, et les supprime à la fin de l'année scolaire ou plus tôt si tu le demandes. Voir les <a href="#mentions">mentions légales</a>.</p>
+        <p class="note">C'est <b>facultatif</b>. Si tu es d'accord, Kendji reçoit par e-mail (via le service FormSubmit) : ton pseudo, tes notes, ta progression (XP, niveau, badges) et la liste des questions que tu rates le plus. Il s'en sert pour t'aider à réviser, et les supprime à la fin de l'année scolaire ou plus tôt si tu le demandes. Voir les <a href="#mentions">mentions légales</a>.</p>
         <label class="rem"><input type="checkbox" id="pOui"> Je suis d'accord pour envoyer ces informations à Kendji.</label>
+        <label class="rem"><input type="checkbox" id="pAge"> J'ai 15 ans ou plus, <b>ou</b> un de mes parents est d'accord pour cet envoi.</label>
         <button class="btn" id="pEnvoi" type="button" disabled>Envoyer</button> <span class="note" id="pEnvMsg" aria-live="polite">${envoye ? "Dernier envoi : " + new Date(envoye).toLocaleString("fr-FR") : ""}</span></div>`;
-    const oui = box.querySelector("#pOui"), bt = box.querySelector("#pEnvoi"), msg = box.querySelector("#pEnvMsg");
-    oui.onchange = () => { bt.disabled = !oui.checked; };
+    const oui = box.querySelector("#pOui"), age = box.querySelector("#pAge"), bt = box.querySelector("#pEnvoi"), msg = box.querySelector("#pEnvMsg");
+    oui.onchange = age.onchange = () => { bt.disabled = !(oui.checked && age.checked); };
     bt.onclick = async () => {
-      if (!oui.checked) return;
+      if (!oui.checked || !age.checked) return;
       if (!pseudo()) { msg.textContent = "Ajoute d'abord un prénom ou un pseudo ci-dessus (puis Enregistrer)."; return; }
       bt.disabled = true; msg.textContent = "Envoi…";
       const nom = `${avTxt()} ${pseudo()}`, moy = notes.length ? notes.reduce((t, n) => t + n.note, 0) / notes.length : null;

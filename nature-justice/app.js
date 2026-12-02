@@ -92,7 +92,7 @@ async function sendMail(kind,score,at){
 }
 function mailHTML(at){
   const st=mailState[at]||{};
-  if(st.s==="need") return `<div class="mailst warn">✏️ Tu as terminé les 4 modules ! <b>Si tu le veux</b>, tu peux envoyer ton récapitulatif (ton prénom ou pseudo et tes notes) à Kendji : <input type="text" class="mailname" maxlength="40" placeholder="Prénom ou pseudo" value="${esc(store.get("pseudo","")||"")}"> <button class="btn sm" data-mailgo="${at}">Envoyer à Kendji</button> <span class="note">Rien n'est envoyé si tu ne cliques pas.</span></div>`;
+  if(st.s==="need") return `<div class="mailst warn">✏️ Tu as terminé les 4 modules ! <b>Si tu le veux</b>, tu peux envoyer ton récapitulatif (ton prénom ou pseudo et tes notes) à Kendji : <input type="text" class="mailname" maxlength="40" placeholder="Prénom ou pseudo" value="${esc(store.get("pseudo","")||"")}"> <label class="note"><input type="checkbox" class="mailage"> J'ai 15 ans ou plus, <b>ou</b> un de mes parents est d'accord.</label> <button class="btn sm" data-mailgo="${at}">Envoyer à Kendji</button> <span class="note">Rien n'est envoyé si tu ne cliques pas.</span></div>`;
   if(st.s==="sending") return `<div class="mailst">📨 Envoi de ton récapitulatif à Kendji…</div>`;
   if(st.s==="ok") return `<div class="mailst ok">✓ Bravo, tu as terminé les 4 modules ! Ton récapitulatif (toutes tes notes et ta moyenne) a été envoyé à Kendji.</div>`;
   if(st.s==="wait") return `<div class="mailst">📨 Ton récapitulatif sera envoyé à Kendji quand tu auras terminé les 4 modules. Il te reste : <b>${st.manque.join(", ")}</b>.</div>`;
@@ -103,7 +103,7 @@ function mailHTML(at){
 function updMail(at){ const e=document.getElementById("mail-"+at); if(e) e.innerHTML=mailHTML(at); }
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-mailgo]"), r=e.target.closest("[data-mailretry]");
-  if(g){ const v=g.parentElement.querySelector(".mailname").value.trim(); if(!v) return; pseudoIn.value=v; store.set("pseudo",v); const at=+g.dataset.mailgo; mailState[at].go(); }
+  if(g){ const v=g.parentElement.querySelector(".mailname").value.trim(), ag=g.parentElement.querySelector(".mailage"); if(!v) return; if(ag&&!ag.checked){ ag.parentElement.style.outline="3px solid #c7365f"; ag.focus(); return; } pseudoIn.value=v; store.set("pseudo",v); const at=+g.dataset.mailgo; mailState[at].go(); }
   if(r){ const at=+r.dataset.mailretry; mailState[at].retry&&mailState[at].retry(); }
 });
 function recapBox(M){
