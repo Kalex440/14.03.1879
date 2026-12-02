@@ -231,11 +231,15 @@ window.Bac = (() => {
     const ids = H.liste.flatMap(s => s.grilles.map(g => ({ g, s })));
     let gid = H.store.get("bac:grille", ""); if (!ids.some(x => x.g === gid)) gid = ids[0].g;
     let G; try { G = await grille(H.m.id, gid); } catch (e) { z.innerHTML = `<div class="card"><p>⚠️ Ce corrigé est introuvable.</p></div>`; return; }
+    let en = ""; try { en = await H.lire(`contenu/${H.m.id}/grilles/${gid}.enonce.md`); } catch (e) {}
     const sj = ids.find(x => x.g === gid).s, nom = x => `${x.s.lieu} ${x.s.annee} · ${x.g.split("-ex")[1] ? "exercice " + x.g.split("-ex")[1] : x.g}`;
     z.innerHTML = `<div class="card"><h2 class="apx-h">🪜 Corrigé méthode</h2>
       <label class="sel">Sujet : <select id="mtG">${ids.map(x => `<option value="${H.esc(x.g)}"${x.g === gid ? " selected" : ""}>${H.esc(nom(x))}</option>`).join("")}</select></label>
       <p class="apx-sub">${H.md(G.titre, true)}. Pour chaque question : <b>reconnais</b> le type de question, <b>suis les étapes</b> sur ta feuille, et seulement ensuite <b>ouvre la solution</b> pour comparer.</p>
-      ${G.contexte ? `<div class="mt-ctx"><p class="mt-t">📄 L'exercice</p><p>${H.md(G.contexte, true)}</p><p class="warn">Énoncé reformulé pour ce site d'après le sujet officiel. Texte original et figures : <a target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">énoncé complet (PDF, APMEP)</a>.</p></div>` : `<p><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">📄 Énoncé<span class="sr"> (PDF, APMEP)</span></a></p>`}
+      ${en ? `<div class="mt-ctx"><p class="mt-t">📄 Le sujet <span class="warn">· fais défiler dans la fenêtre</span></p>
+        <div class="mt-sujet cours" tabindex="0" role="region" aria-label="Énoncé de l'exercice, à faire défiler">${H.md(en)}</div>
+        <p class="warn">Sujet officiel du baccalauréat ${H.esc(sj.annee)} (${H.esc(sj.lieu)}), retapé pour ce site. Original : <a target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">énoncé complet (PDF, APMEP)</a>.</p></div>`
+      : G.contexte ? `<div class="mt-ctx"><p class="mt-t">📄 L'exercice</p><p>${H.md(G.contexte, true)}</p><p class="warn">Énoncé reformulé pour ce site d'après le sujet officiel. Texte original et figures : <a target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">énoncé complet (PDF, APMEP)</a>.</p></div>` : `<p><a class="btn alt sm" target="_blank" rel="noopener" href="${APMEP + encodeURI(sj.sujet)}">📄 Énoncé<span class="sr"> (PDF, APMEP)</span></a></p>`}
       ${G.parties.map((p, i) => `<section class="mt" aria-labelledby="mt${i}"><h3 id="mt${i}"><span class="mt-n" aria-hidden="true">${i + 1}</span>${H.md(p.titre, true)} <span class="warn">(${virgule(p.pts)} pt${p.pts > 1 ? "s" : ""})</span></h3>
         ${p.questions.length ? `<div class="mt-q"><p class="mt-t">📝 Ce qu'on te demande</p><ul>${p.questions.map(q => `<li>${H.md(q, true)}</li>`).join("")}</ul></div>` : ""}
         ${p.repere ? `<p class="mt-rep"><b>🔎 Je reconnais :</b> ${H.md(p.repere, true)}</p>` : ""}
