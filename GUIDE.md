@@ -190,6 +190,18 @@ Allèle :: Une version d'un gène
 - `contenu/maths/grilles/<nom>.md` : une grille d'autocorrection. En-tête `titre:` et `consigne:`, puis `---`, puis un `### Titre (1,5 pts)` par partie, avec une ligne `- …` par point à vérifier et des lignes `> …` de conseils (affichés si un point est oublié). Ajoute le nom de la grille en 6e colonne de `annales.txt`.
 - Pour les autres années, le site renvoie vers la page de l'APMEP correspondante.
 
+## 3 ter. La classe virtuelle (menu « 🏫 Classe »)
+
+Un prof animal (6 au choix) présente le cours devant une salle de 10 tables, avec les personnages des élèves.
+
+- **Ouvrir une salle** : choisir le prof, puis le cours : un **chapitre du site** (chaque partie `### …` du cours devient une page du tableau), des **photos du cours** (20 au maximum) ou un **PDF** (40 pages au maximum). Le site donne un **code à 6 chiffres** (ou un lien, en cliquant sur le code).
+- **Rejoindre** : menu « 🏫 Classe », entrer le code. Dans l'onglet « Cours » d'un chapitre, le bandeau « Suivre ce cours en classe virtuelle » prépare la salle avec ce chapitre.
+- **Ce que dit le prof** : la première phrase de chaque page, lue à voix haute (voix de l'appareil). L'hôte peut écrire une autre phrase (« Faire parler ») ou faire lire toute la page.
+- **Questions** : chaque élève peut appuyer sur « ✋ Pause, j'ai une question » : le prof se tait et le cours se met en pause. L'hôte répond dans le chat (case « Répondre en tant que … »), puis reprend le cours. Le prof indique tout seul la page qui parle des mots de la question (recherche simple, sans IA).
+- **Fin du cours** : le chat et les fichiers sont effacés pour tout le monde. Rien n'est enregistré, ni sur un serveur ni sur les appareils.
+- L'hôte (celui qui ouvre la salle) doit garder la page ouverte : s'il la quitte, le cours se termine.
+- Pour ajouter un PDF de façon durable, le plus simple reste de l'ouvrir depuis ton ordinateur au moment du cours.
+
 ## 4. Ajouter une image
 
 1. Dans `contenu/images/`, clique sur **Add file → Upload files** et dépose ton image (nom en minuscules, sans espace : `cellule.png`). Garde-la légère (moins de 300 Ko si possible).

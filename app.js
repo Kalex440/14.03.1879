@@ -53,7 +53,7 @@
       .map(l => { const [id, nom, icone, couleur, desc] = l.split("|").map(s => (s || "").trim()); return { id, nom, icone, couleur: couleur || "#1f63d6", desc }; });
     document.getElementById("brandTitle").textContent = SITE.titre;
     document.getElementById("brandSmall").textContent = SITE.sous || "Révisions";
-    nav.innerHTML = `<a href="#" data-v="">Accueil</a>` + MATIERES.map(m => `<a href="#${esc(m.id)}" data-v="${esc(m.id)}"><span aria-hidden="true">${esc(m.icone)}</span> ${esc(m.nom)}</a>`).join("") + `<a href="#profil" data-v="profil" id="navProfil">🙂 Mon profil</a><a href="#" class="out" onclick="deconnexion();return false">Déconnexion</a>`;
+    nav.innerHTML = `<a href="#" data-v="">Accueil</a>` + MATIERES.map(m => `<a href="#${esc(m.id)}" data-v="${esc(m.id)}"><span aria-hidden="true">${esc(m.icone)}</span> ${esc(m.nom)}</a>`).join("") + `<a href="#classe" data-v="classe">🏫 Classe</a><a href="#profil" data-v="profil" id="navProfil">🙂 Mon profil</a><a href="#" class="out" onclick="deconnexion();return false">Déconnexion</a>`;
   }
   async function listeChapitres(mid) {
     try {
@@ -244,7 +244,7 @@
       if (j !== null) { e.preventDefault(); bs[j].click(); }
     });
     const p = main.querySelector("#panneau");
-    if (onglet === "cours") p.innerHTML = `<article class="card cours">${md(c.cours || "*Le cours arrive bientôt.*")}</article>`;
+    if (onglet === "cours") p.innerHTML = `${c.cours ? `<a class="card cv-invit" href="#classe/${esc(m.id)}~${esc(cid)}"><span aria-hidden="true">🏫</span> <b>Suivre ce cours en classe virtuelle</b><span class="note"> : un prof animal le présente, tes amis te rejoignent avec un code.</span></a>` : ""}<article class="card cours">${md(c.cours || "*Le cours arrive bientôt.*")}</article>`;
     if (onglet === "etudes") noter(p, m, c, cid, "etude");
     if (onglet === "exercices" && m.id === "philosophie") noter(p, m, c, cid, "exo");
     else if (onglet === "exercices") p.innerHTML = c.exercices.map((x, i) => `<section class="card"><h2>${md(x.titre, true)}</h2>${md(x.enonce)}
@@ -596,13 +596,15 @@
       nav.hidden = false;
       if (!avatarOk() && mid !== "mentions" && mid !== "profil") { history.replaceState(null, "", "#profil"); mid = "profil"; cid = onglet = undefined; }
       majNavProfil();
+      if (mid !== "classe" && window.Classe && Classe.actif()) Classe.quitter();
       const m = MATIERES.find(x => x.id === mid);
-      marquerNav(m ? m.id : mid ? "-" : "");
+      marquerNav(m ? m.id : mid === "classe" ? "classe" : mid ? "-" : "");
       if (m) document.body.dataset.matiere = m.id; else delete document.body.dataset.matiere;
       document.body.classList.toggle("sombre", !!m && ["maths", "physique-chimie", "svt"].includes(m.id));
       if (mid === "mentions") await pageMentions();
       else if (mid === "profil") await pageProfil();
       else if (mid === "bilan" && prof()) pageBilan();
+      else if (mid === "classe") await Classe.page(main, { MATIERES, listeChapitres, chapitre, md, esc, store, avatar, pseudo, fil }, cid);
       else if (m && cid) await pageChapitre(m, cid, onglet);
       else if (m) await pageMatiere(m);
       else await pageAccueil();
