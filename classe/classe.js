@@ -29,7 +29,7 @@ window.Classe = (function () {
   }
   function loadPeer() {
     if (window.Peer) return Promise.resolve();
-    const srcs = ["https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js", "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"];
+    const srcs = ["outils/peerjs/peerjs.min.js?v=1.5.4"]; // module hébergé sur le site (licence MIT)
     return new Promise((ok, ko) => {
       const essai = i => {
         if (i >= srcs.length) return ko(new Error("module"));
