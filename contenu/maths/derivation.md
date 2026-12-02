@@ -109,6 +109,186 @@ Minimum en $x = 2$ : $f(2) = 4 - 8 + 1 = -3$.
 - $y = f'(a)x + a$
 > Retiens : « pente × (x − a) + hauteur ».
 
+? La dérivée de $x^3$ est :
+- $x^2$
++ $3x^2$
+- $3x^3$
+> $(x^n)'=nx^{n-1}$ avec $n=3$.
+
+? La dérivée de $\sqrt{x}$ est :
+- $\sqrt{x}$
+- $\dfrac{1}{\sqrt{x}}$
++ $\dfrac{1}{2\sqrt{x}}$
+> Formule à connaître : $(\sqrt x)'=\dfrac{1}{2\sqrt x}$.
+
+? La dérivée de $5x+2$ est :
++ $5$
+- $5x$
+- $7$
+> La dérivée de $ax+b$ est $a$.
+
+? La dérivée d'une fonction constante, par exemple $f(x)=7$, est :
+- $7$
+- $1$
++ $0$
+> Une constante ne varie pas : sa dérivée est nulle.
+
+? La dérivée d'une somme $u+v$ est :
++ $u'+v'$
+- $u'v'$
+- $u'v+uv'$
+> On dérive chaque terme séparément.
+
+? La dérivée d'un produit $uv$ est :
+- $u'v'$
++ $u'v+uv'$
+- $u'v-uv'$
+> À connaître par cœur : $(uv)'=u'v+uv'$.
+
+? La dérivée d'un quotient $\dfrac uv$ est :
+- $\dfrac{u'}{v'}$
+- $\dfrac{u'v+uv'}{v^2}$
++ $\dfrac{u'v-uv'}{v^2}$
+> Attention au signe « moins » et au carré au dénominateur.
+
+? La dérivée de $3x^2-4x+1$ est :
++ $6x-4$
+- $6x-4x$
+- $3x-4$
+> $3\times2x-4+0=6x-4$.
+
+? La dérivée de $(2x+1)^2$ est :
+- $2(2x+1)$
++ $4(2x+1)$
+- $(2x+1)$
+> $\big(g(ax+b)\big)'=a\,g'(ax+b)$ : ici $2\times2(2x+1)$.
+
+? La dérivée de $e^{x}$ est :
++ $e^{x}$
+- $x\,e^{x-1}$
+- $\dfrac{1}{x}$
+> L'exponentielle est égale à sa dérivée.
+
+? La dérivée de $e^{3x}$ est :
+- $e^{3x}$
++ $3e^{3x}$
+- $3x\,e^{3x}$
+> $\big(e^{ax+b}\big)'=a\,e^{ax+b}$.
+
+? La dérivée de $\dfrac{1}{x^2}$ est :
+- $\dfrac{1}{2x}$
+- $-\dfrac{1}{x^3}$
++ $-\dfrac{2}{x^3}$
+> $\dfrac1{x^2}=x^{-2}$, donc la dérivée vaut $-2x^{-3}$.
+
+? La dérivée de $\dfrac{1}{2x+1}$ est :
+- $\dfrac{1}{(2x+1)^2}$
++ $-\dfrac{2}{(2x+1)^2}$
+- $-\dfrac{1}{(2x+1)^2}$
+> $\left(\dfrac1v\right)'=-\dfrac{v'}{v^2}$ avec $v'=2$.
+
+? Le nombre dérivé $f'(a)$ est défini par :
++ $\displaystyle\lim_{h\to0}\dfrac{f(a+h)-f(a)}{h}$
+- $\dfrac{f(a)}{a}$
+- $\displaystyle\lim_{h\to0}\big(f(a+h)-f(a)\big)$
+> C'est la limite du taux d'accroissement quand $h$ tend vers $0$.
+
+? Le taux d'accroissement de $f$ entre $a$ et $a+h$ est :
+- $f(a+h)-f(a)$
++ $\dfrac{f(a+h)-f(a)}{h}$
+- $\dfrac{h}{f(a+h)-f(a)}$
+> « Variation des images » divisée par « variation des abscisses ».
+
+? Pour $f(x)=x^2$, $f'(3)$ vaut :
+- $9$
+- $3$
++ $6$
+> $f'(x)=2x$, donc $f'(3)=6$.
+
+? La tangente au point d'abscisse $a$ est horizontale si :
+- $f(a)=0$
++ $f'(a)=0$
+- $a=0$
+> Tangente horizontale = pente nulle.
+
+? La tangente à la courbe de $x^2$ au point d'abscisse $1$ a pour équation :
++ $y=2x-1$
+- $y=2x+1$
+- $y=x+1$
+> $f(1)=1$ et $f'(1)=2$ : $y=2(x-1)+1=2x-1$.
+
+? Si $f'(x)>0$ pour tout $x$ d'un intervalle $I$, alors $f$ est sur $I$ :
+- décroissante
++ strictement croissante
+- positive
+> Le signe de la dérivée donne le sens de variation, pas le signe de $f$.
+
+? Si $f'(a)=0$, alors en $a$ la fonction $f$ admet :
+- forcément un maximum
+- forcément un minimum
++ pas forcément un extremum
+> Contre-exemple : $x^3$ en $0$. Il faut que $f'$ **change de signe**.
+
+? $f$ admet un extremum local en $a$ quand :
+- $f(a)=0$
++ $f'$ s'annule en $a$ en changeant de signe
+- $f'(a)>0$
+> Le changement de signe de $f'$ est indispensable.
+
+? $f(x)=x^2-4x$ atteint son minimum en :
+- $x=0$
++ $x=2$
+- $x=4$
+> $f'(x)=2x-4$ s'annule en $2$ et passe de $-$ à $+$.
+
+? Le minimum de $f(x)=x^2-4x$ vaut :
++ $-4$
+- $0$
+- $2$
+> $f(2)=4-8=-4$.
+
+? Pour $f(x)=x^3-3x$, $f'(x)$ s'annule en :
+- $0$ seulement
++ $-1$ et $1$
+- $-3$ et $3$
+> $f'(x)=3x^2-3=3(x-1)(x+1)$.
+
+? $f(x)=x^3-3x$ est, sur $[-1;1]$ :
+- croissante
++ décroissante
+- constante
+> Entre les racines, $f'(x)=3x^2-3\le0$.
+
+? $\sqrt{x}$ est dérivable sur :
+- $[0;+\infty[$
++ $]0;+\infty[$
+- $\mathbb{R}$
+> En $0$, la tangente est verticale : pas de nombre dérivé.
+
+? Si $d(t)$ est la distance parcourue à l'instant $t$, la vitesse instantanée est :
+- $d(t)$
++ $d'(t)$
+- $\dfrac{d(t)}{t}$
+> La vitesse instantanée est la dérivée de la position.
+
+? La dérivée de $\dfrac{2}{x}$ est :
+- $\dfrac{2}{x^2}$
++ $-\dfrac{2}{x^2}$
+- $2\ln x$
+> $2\times\left(-\dfrac{1}{x^2}\right)$.
+
+? Si $f'(x)=-2x+6$, alors $f$ est croissante sur :
++ $]-\infty;3]$
+- $[3;+\infty[$
+- $\mathbb{R}$
+> $-2x+6\ge0 \iff x\le3$.
+
+? La dérivée de $x\sqrt{x}$ sur $]0;+\infty[$ est :
+- $\dfrac{1}{2\sqrt x}$
+- $\sqrt{x}$
++ $\dfrac32\sqrt{x}$
+> Produit : $\sqrt x+x\times\dfrac{1}{2\sqrt x}=\sqrt x+\dfrac{\sqrt x}{2}$.
+
 ## Flashcards
 
 Nombre dérivé $f'(a)$ :: Limite du taux d'accroissement quand $h \to 0$ ; pente de la tangente en $a$.

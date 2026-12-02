@@ -293,6 +293,167 @@ Aide : Une **limite finie** en l'**infini** donne une asymptote **horizontale** 
 - une asymptote
 > $f$ croît puis décroît : maximum local.
 
+? $\displaystyle\lim_{x\to+\infty}\dfrac{\ln x}{x}$ vaut :
+- $+\infty$
+- $1$
++ $0$
+- $-\infty$
+> Croissances comparées : $x$ l'emporte sur $\ln x$.
+
+? $\displaystyle\lim_{x\to0^+}x\ln x$ vaut :
+- $-\infty$
++ $0$
+- $1$
+- $+\infty$
+> Croissances comparées en $0$ : $x\ln x\to0$.
+
+? $\displaystyle\lim_{x\to-\infty}e^{x}$ vaut :
+- $-\infty$
+- $1$
++ $0$
+- $+\infty$
+> L'exponentielle tend vers $0$ en $-\infty$ : la courbe a l'asymptote $y=0$.
+
+? $\displaystyle\lim_{x\to+\infty}\dfrac{2x^2+1}{x^2-3}$ vaut :
+- $+\infty$
++ $2$
+- $1$
+- $-\dfrac13$
+> Factorise par $x^2$ en haut et en bas : il reste $\dfrac{2}{1}$.
+
+? $\displaystyle\lim_{x\to0^+}\dfrac1x$ vaut :
+- $0$
+- $1$
+- $-\infty$
++ $+\infty$
+> On divise $1$ par un nombre positif de plus en plus petit.
+
+? La dérivée de $f(x)=\ln(x^2+1)$ est :
+- $\dfrac{1}{x^2+1}$
++ $\dfrac{2x}{x^2+1}$
+- $2x\ln(x^2+1)$
+- $\dfrac{x^2+1}{2x}$
+> $(\ln u)'=\dfrac{u'}{u}$ avec $u=x^2+1$ et $u'=2x$.
+
+? La dérivée de $f(x)=x\ln x$ sur $]0;+\infty[$ est :
+- $\dfrac1x$
+- $\ln x$
++ $\ln x+1$
+- $x+\ln x$
+> Produit : $1\times\ln x+x\times\dfrac1x=\ln x+1$.
+
+? La dérivée de $f(x)=e^{-x^2}$ est :
+- $e^{-x^2}$
+- $-x^2e^{-x^2}$
++ $-2x\,e^{-x^2}$
+- $-2x\,e^{-2x}$
+> $(e^u)'=u'e^u$ avec $u=-x^2$, donc $u'=-2x$.
+
+? Pour tout réel $x$, $e^{x}$ est :
++ strictement positif
+- positif ou nul
+- du signe de $x$
+- strictement négatif si $x<0$
+> L'exponentielle ne s'annule jamais et reste toujours $>0$.
+
+? $\ln x>0$ équivaut à :
+- $x>0$
++ $x>1$
+- $x>e$
+- $0<x<1$
+> $\ln 1=0$ et $\ln$ est strictement croissante.
+
+? $f$ est continue et strictement croissante sur $[0;2]$, avec $f(0)=-1$ et $f(2)=3$. L'équation $f(x)=0$ a sur $[0;2]$ :
+- aucune solution
++ exactement une solution
+- exactement deux solutions
+- on ne peut pas savoir
+> Corollaire du TVI : continue, strictement monotone, et $0$ est entre $-1$ et $3$.
+
+? Une fonction dérivable sur un intervalle $I$ est :
++ continue sur $I$
+- convexe sur $I$
+- croissante sur $I$
+- forcément positive sur $I$
+> Dérivable implique continue (la réciproque est fausse : pense à $|x|$ en $0$).
+
+? Si $f$ est convexe sur $I$, sa courbe est :
+- en dessous de ses tangentes
++ au-dessus de ses tangentes
+- au-dessus de l'axe des abscisses
+- une droite
+> Convexe : « en creux », au-dessus de ses tangentes.
+
+? La courbe de $f(x)=x^3$ a un point d'inflexion en :
++ $x=0$
+- $x=1$
+- $x=-1$
+- elle n'en a pas
+> $f''(x)=6x$ s'annule en $0$ en changeant de signe.
+
+? La fonction exponentielle est :
+- concave sur $\mathbb{R}$
++ convexe sur $\mathbb{R}$
+- convexe seulement sur $[0;+\infty[$
+- ni convexe ni concave
+> $(e^x)''=e^x>0$ partout.
+
+? La fonction $\ln$ est sur $]0;+\infty[$ :
++ concave
+- convexe
+- décroissante
+- négative
+> $(\ln x)''=-\dfrac{1}{x^2}<0$.
+
+? $\displaystyle\lim_{x\to+\infty}\dfrac{e^{x}}{x^3}$ vaut :
+- $0$
+- $1$
++ $+\infty$
+- $3$
+> Croissances comparées : l'exponentielle l'emporte sur toute puissance de $x$.
+
+? Laquelle de ces formes est **indéterminée** ?
+- $+\infty+\infty$
++ $+\infty-\infty$
+- $\dfrac{1}{+\infty}$
+- $5\times(+\infty)$
+> « $\infty-\infty$ » : on ne peut pas conclure sans transformer l'expression.
+
+? $\displaystyle\lim_{x\to+\infty}(x^2-3x)$ vaut :
+- $0$
+- $-\infty$
+- $-3$
++ $+\infty$
+> Factorise : $x^2\left(1-\dfrac3x\right)$, et $1-\dfrac3x\to1$.
+
+? La dérivée de $f(x)=\dfrac{x-1}{x+2}$ est :
+- $\dfrac{1}{(x+2)^2}$
++ $\dfrac{3}{(x+2)^2}$
+- $\dfrac{-3}{(x+2)^2}$
+- $\dfrac{2x+1}{(x+2)^2}$
+> $\dfrac{1\times(x+2)-(x-1)\times1}{(x+2)^2}=\dfrac{3}{(x+2)^2}$.
+
+? Si $f'(x)=(x-2)e^{x}$, alors $f$ est décroissante sur :
++ $]-\infty;2]$
+- $[2;+\infty[$
+- $\mathbb{R}$
+- $]-\infty;0]$
+> $e^x>0$, donc $f'$ a le signe de $x-2$ : négatif avant $2$.
+
+? La solution de $e^{x}=5$ est :
+- $x=e^5$
++ $x=\ln 5$
+- $x=\dfrac5e$
+- il n'y en a pas
+> On applique $\ln$ des deux côtés : $x=\ln 5$.
+
+? Si $f''(x)=-2$ pour tout réel $x$, alors $f$ est :
+- convexe
++ concave
+- constante
+- croissante
+> $f''<0$ partout : $f$ est concave.
+
 ## Flashcards
 
 Domaine de définition :: Ensemble des réels $x$ pour lesquels $f(x)$ existe (dénominateur non nul, etc.).

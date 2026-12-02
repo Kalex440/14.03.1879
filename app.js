@@ -317,26 +317,30 @@
   /* ---------- QCM ---------- */
   function qcm(p, m, c) {
     const qs = c.qcm.map(q => ({ ...q, o: shuffle(q.o) }));
+    /* maths : barème du bac avec points négatifs (+1 juste, −0,5 faux, 0 « je ne sais pas ») */
+    const neg = m.id === "maths", v1 = x => String(Math.round(x * 10) / 10).replace(".", ",");
     let score = 0, faites = 0;
     const best = store.get(`qcm:${m.id}/${c.id}`, null);
-    p.innerHTML = `<div class="scorebar card" aria-live="polite"><span>Score : <b id="sc">0</b> / ${qs.length}</span>${best ? `<span class="note">Ton meilleur : ${best.s}/${best.n}</span>` : ""}<button class="btn alt sm" id="again">Recommencer</button></div>
+    p.innerHTML = `<div class="scorebar card" aria-live="polite"><span>Score : <b id="sc">0</b> / ${qs.length}</span>${best ? `<span class="note">Ton meilleur : ${v1(best.s)}/${best.n}</span>` : ""}<button class="btn alt sm" id="again">Recommencer</button></div>
+      ${neg ? `<p class="card note bareme">📏 <b>Barème avec points négatifs</b> : bonne réponse <b>+1</b>, mauvaise réponse <b>−0,5</b>, « Je ne sais pas » <b>0</b>. Ne réponds au hasard que si tu es assez sûr de toi ! La note finale ne descend pas sous 0.</p>` : ""}
       ${qs.map((q, i) => `<fieldset class="card q" data-i="${i}"><legend><span class="num">${i + 1}.</span> ${md(q.q, true)}</legend>
-        <div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}">${md(o.t, true)}</button>`).join("")}</div>
+        <div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}">${md(o.t, true)}</button>`).join("")}${neg ? `<button class="opt passe" data-j="-1">🤷 Je ne sais pas <span class="note">(0 point)</span></button>` : ""}</div>
         <div class="fb" aria-live="polite"></div></fieldset>`).join("")}
       <div id="fin" class="card hide" aria-live="polite"></div>`;
     p.querySelector("#again").onclick = () => qcm(p, m, c);
     p.querySelectorAll(".q").forEach(fs => fs.addEventListener("click", e => {
       const b = e.target.closest(".opt"); if (!b || fs.dataset.done) return;
-      const q = qs[fs.dataset.i]; const o = q.o[b.dataset.j]; fs.dataset.done = 1; faites++;
-      fs.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (q.o[j].ok) x.classList.add("ok"); });
-      if (o.ok) score++; else { b.classList.add("ko"); noterErreur(m.id + "/" + c.id, q.q); }
-      fs.querySelector(".fb").innerHTML = `<p><b>${o.ok ? "✅ Bonne réponse !" : "❌ Raté."}</b> ${q.e ? md(q.e, true) : ""}</p>`;
-      p.querySelector("#sc").textContent = score;
+      const q = qs[fs.dataset.i], passe = b.dataset.j === "-1", o = passe ? { ok: false } : q.o[b.dataset.j]; fs.dataset.done = 1; faites++;
+      fs.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.j !== "-1" && q.o[x.dataset.j].ok) x.classList.add("ok"); });
+      if (o.ok) score++; else { if (!passe) { b.classList.add("ko"); if (neg) score -= .5; } noterErreur(m.id + "/" + c.id, q.q); }
+      fs.querySelector(".fb").innerHTML = `<p><b>${o.ok ? `✅ Bonne réponse !${neg ? " +1" : ""}` : passe ? "🤷 Pas de réponse : 0 point." : `❌ Raté.${neg ? " −0,5" : ""}`}</b> ${q.e ? md(q.e, true) : ""}</p>`;
+      p.querySelector("#sc").textContent = v1(score);
       if (faites === qs.length) {
-        if (!best || score > best.s || best.n !== qs.length) store.set(`qcm:${m.id}/${c.id}`, { s: score, n: qs.length });
-        const r = score / qs.length;
+        const net = Math.max(0, score);
+        if (!best || net > best.s || best.n !== qs.length) store.set(`qcm:${m.id}/${c.id}`, { s: net, n: qs.length });
+        const r = net / qs.length;
         const fin = p.querySelector("#fin"); fin.classList.remove("hide");
-        fin.innerHTML = `<h2>${r >= .8 ? "Bravo ! 🎉" : r >= .5 ? "Pas mal ! 👍" : "Continue, tu vas y arriver 💪"}</h2><p>Tu as ${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${qs.length}.</p><button class="btn" id="again2">Recommencer le QCM</button>`;
+        fin.innerHTML = `<h2>${r >= .8 ? "Bravo ! 🎉" : r >= .5 ? "Pas mal ! 👍" : "Continue, tu vas y arriver 💪"}</h2><p>${neg ? `Ton score : <b>${v1(score)} / ${qs.length}</b>, soit <b>${v1(net / qs.length * 20)}/20</b>${score < 0 ? " (ramené à 0)" : ""}.` : `Tu as ${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${qs.length}.`}</p><button class="btn" id="again2">Recommencer le QCM</button>`;
         fin.querySelector("#again2").onclick = () => { qcm(p, m, c); p.scrollIntoView(); };
       }
     }));

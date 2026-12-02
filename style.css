@@ -286,3 +286,6 @@ table.bilan td{padding:8px;border-bottom:1px solid #d9e2f5;vertical-align:top}
 .sw:focus-visible,.fm:focus-visible{outline:3px solid #ffc634;outline-offset:2px}
 .navav{display:inline-block;vertical-align:middle;line-height:0;margin-right:2px}.navav .avsvg{border-radius:7px}
 .creator .opts .btn{align-self:flex-start}
+.opt.passe{border-style:dashed;background:transparent;color:var(--ink);opacity:.9}
+.opt.passe .note{font-size:13px}
+.bareme{margin:0 0 14px;padding:10px 14px}
