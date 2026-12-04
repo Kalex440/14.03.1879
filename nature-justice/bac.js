@@ -15,7 +15,7 @@ function renderBac(id){
   const sec = (title, inner, open) => `<details class="acc" ${open ? "open" : ""}><summary>${title}</summary><div class="accb">${inner}</div></details>`;
   $("#bBody").innerHTML = `<p><a href="#bac" class="btn alt sm">← Tous les sujets</a></p>
    <span class="pill">${esc(b.type)}</span><h2 style="margin-top:8px">${esc(b.sujet)}</h2>
-   ${b.texte ? `<div class="texte">${esc(b.texte)}</div><div class="src">Pascal, Pensées (fragment « Justice, force », éd. Brunschvicg 298)</div>` : ""}
+   ${b.texte ? `<div class="texte">${esc(b.texte)}</div><div class="src">${esc(b.src || "Pascal, Pensées (fragment « Justice, force », éd. Brunschvicg 298)")}</div>` : ""}
    <div class="card" style="background:var(--sun-l);border-color:#f1d27a"><b>⏱️ Conseil :</b> cherche d'abord seul pendant 20 minutes (analyse du sujet, problématique, idée de plan), puis ouvre la correction partie par partie.</div>
    ${sec("1. Analyse du sujet", `<ul>${b.analyse.map(x => `<li>${x}</li>`).join("")}</ul>`, true)}
    ${sec("2. Problématique", `<p>${esc(b.probleme)}</p>`)}

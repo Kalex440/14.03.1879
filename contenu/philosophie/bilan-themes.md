@@ -20,6 +20,74 @@ résumé: Un QCM mixte et des sujets de bac pour relier les quatre thèmes.
 3. « Sommes-nous responsables de ce qui nous arrive ? »
 4. Explication de texte : Épictète, *Manuel*, 1 (ce qui dépend de nous).
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « Conduis-moi, ô père, maître du ciel immense, partout où il t'a plu : je n'hésite pas à obéir, me voici prêt. Suppose que je ne le veuille pas : je te suivrai en gémissant, et je subirai en mauvais homme ce que j'aurais pu accomplir en homme de bien. Les destins conduisent celui qui consent, ils traînent celui qui résiste. Vivons ainsi, parlons ainsi : que le destin nous trouve prêts et dispos. Une grande âme est celle qui s'est remise à lui. »
+>
+> *Sénèque, Lettres à Lucilius, lettre 107 (vers 64 ap. J.-C.), citant le stoïcien Cléanthe, traduction adaptée (texte antique, domaine public).*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** Face à ce qui nous arrive sans que nous l'ayons choisi (une maladie, un échec, la mort d'un proche), nous pouvons nous révolter ou accepter. Dans cette lettre, **Sénèque** reprend une prière du stoïcien Cléanthe pour montrer que la **liberté** ne consiste pas à échapper au **destin**, mais à y **consentir**. Le problème : si tout arrive nécessairement, que reste-t-il à notre liberté ? Le texte avance en trois moments : la prière d'obéissance, la comparaison entre celui qui consent et celui qui résiste, puis la leçon morale.
+
+**1er moment : la prière.** Le sage s'adresse au « père », le dieu qui gouverne le monde selon les stoïciens (la **Providence**, ou la raison du monde). Il ne demande rien : il se déclare « prêt » à aller où le destin le mène. Ce n'est pas une soumission d'esclave : c'est un **choix**, celui d'accorder sa volonté à l'ordre du monde.
+
+**2e moment : consentir ou être traîné.** Sénèque imagine le refus : « je te suivrai en gémissant ». Le résultat est le même, car le destin s'accomplit de toute façon ; ce qui change, c'est **la manière** de le vivre. Celui qui résiste subit « en mauvais homme » ; celui qui consent agit « en homme de bien ». La formule centrale le résume : « Les destins conduisent celui qui consent, ils traînent celui qui résiste. » Image : un chien attaché à une charrette, qui peut la suivre en marchant ou être tiré par terre.
+
+**3e moment : la leçon.** « Que le destin nous trouve prêts » : la sagesse est une **préparation**. La grandeur d'âme ne se mesure pas au pouvoir de changer les choses, mais à la capacité de les accueillir.
+
+**Discussion.** Ce texte relie les quatre notions du chapitre : **destin** (l'ordre du monde), **fatalité** (on ne peut l'éviter), **liberté** (consentir) et même **hasard** (ce qui nous paraît hasard fait partie de l'ordre). Il rejoint l'**amor fati** de Nietzsche. Mais on peut objecter que consentir à tout, c'est aussi accepter l'injustice : **Sartre** dirait que c'est une fuite devant notre liberté de changer les choses. Les stoïciens répondraient qu'il faut agir sur ce qui dépend de nous, et accepter seulement le reste (Épictète).
+
+**Conclusion.** Pour Sénèque, nous ne choisissons pas ce qui nous arrive, mais nous choisissons notre attitude : la liberté devient un **consentement** lucide.
+
+> 🧠 Mnémo : « **Conduit ou traîné, le chemin est le même** : seule l'attitude change. »
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. Suis-je libre si tout a une cause ?
+2. Accepter son destin, est-ce renoncer à sa liberté ?
+3. Le hasard est-il l'ennemi de la liberté ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : déterminisme (Laplace, Spinoza) ; mais mes choix sont aussi des causes (Leibniz) ; liberté comme compréhension des causes (Spinoza) ou comme projet (Sartre).
+- **Sujet 2** : oui si accepter = se résigner (mauvaise foi, Sartre) ; non si accepter = consentir (stoïciens, Nietzsche) ; distinguer ce qui dépend de nous ou non (Épictète).
+- **Sujet 3** : le hasard rend imprévisible et menace nos projets ; mais un monde sans hasard serait un monde sans choix ; Cournot : le hasard est une rencontre qu'on peut saisir.
+
+</details>
+
+**Explication de texte**
+
+> « Ainsi l'enfant croit désirer librement le lait, le jeune garçon irrité vouloir se venger, et le peureux s'enfuir. [...] Les hommes se croient libres pour cette seule cause qu'ils sont conscients de leurs actions, et ignorants des causes par où ils sont déterminés. »
+>
+> *Spinoza, Éthique (1677), troisième partie, proposition 2, scolie, texte abrégé (domaine public).*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : le sentiment de liberté est une illusion qui vient de l'ignorance des causes.
+- **Plan possible** : (1) trois exemples où l'on se croit libre ; (2) la cause générale de l'illusion : conscience des actes + ignorance des causes.
+- **Mots à expliquer** : « conscients », « déterminés ».
+- **Discussion** : lien avec le déterminisme et la fatalité ; mais pour Spinoza, comprendre les causes rend plus libre ; objection de Descartes (nous sentons notre libre arbitre).
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — Plan sur « Le hasard est-il l'ennemi de la liberté ? »

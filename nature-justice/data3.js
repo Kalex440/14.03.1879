@@ -153,6 +153,35 @@ const BAC = [
  concl:"Pascal montre que la justice a besoin de la force pour exister, mais que, la justice étant toujours disputée, c'est la force qui s'est fait reconnaître comme juste. Ce constat lucide ne justifie pas la tyrannie : il invite à la modestie et à la paix. On peut toutefois, avec Rousseau, refuser que le droit se réduise à la force, et chercher dans le débat démocratique une manière de rendre fort ce qui est juste.",
  pieges:["Paraphraser le texte sans l'expliquer : il faut définir les mots et donner des exemples.","Faire de Pascal un défenseur de la loi du plus fort : il constate, il ne recommande pas.","Oublier l'importance des connecteurs (« donc », « ainsi ») qui structurent le raisonnement."],
  memo:"<b>« Sans force, la justice dort ; sans justice, la force mord. »</b> Puis : la justice <b>se dispute</b>, la force <b>se voit</b>."},
+{id:"b4", type:"Explication de texte", sujet:"Expliquez le texte suivant : Rousseau, Du contrat social, I, 3, « Du droit du plus fort »",
+ src:"Rousseau, Du contrat social (1762), livre I, chapitre 3, texte abrégé",
+ texte:"Le plus fort n'est jamais assez fort pour être toujours le maître, s'il ne transforme sa force en droit, et l'obéissance en devoir. [...] La force est une puissance physique ; je ne vois point quelle moralité peut résulter de ses effets. Céder à la force est un acte de nécessité, non de volonté ; c'est tout au plus un acte de prudence. En quel sens pourra-ce être un devoir ? [...] Sitôt que c'est la force qui fait le droit, l'effet change avec la cause ; toute force qui surmonte la première succède à son droit. Sitôt qu'on peut désobéir impunément on le peut légitimement, et puisque le plus fort a toujours raison, il ne s'agit que de faire en sorte qu'on soit le plus fort. Or qu'est-ce qu'un droit qui périt quand la force cesse ? [...] Convenons donc que force ne fait pas droit, et qu'on n'est obligé d'obéir qu'aux puissances légitimes.",
+ analyse:[
+  "<b>Thème</b> : le rapport entre la force et le droit, à travers l'expression « droit du plus fort ».",
+  "<b>Question</b> : la force peut-elle fonder une obligation d'obéir ?",
+  "<b>Thèse</b> : non : « force ne fait pas droit » ; on ne doit obéir qu'aux pouvoirs légitimes.",
+  "<b>Méthode de Rousseau</b> : il fait semblant d'accepter l'idée (« supposons un moment ce prétendu droit ») pour montrer qu'elle se détruit elle-même. C'est un raisonnement par l'absurde."],
+ probleme:"Tout pouvoir cherche à se faire obéir non seulement par la peur, mais par devoir. Mais la force, qui est un simple fait physique, peut-elle produire un devoir, c'est-à-dire une obligation morale ?",
+ plan:[
+  {t:"1er mouvement (du début à « …l'obéissance en devoir ») : la force a besoin du droit", p:[
+   "Constat : la force seule est <b>fragile</b> ; le plus fort finit toujours par trouver plus fort, ou par vieillir.",
+   "Le puissant cherche donc à <b>transformer</b> sa force en droit (être reconnu) et l'obéissance en <b>devoir</b> (être obéi sans contrainte). Exemple : un dictateur qui organise des élections truquées pour paraître légitime."]},
+  {t:"2e mouvement (de « La force est une puissance physique » à « …un devoir ? ») : la force ne produit pas de devoir", p:[
+   "La force est <b>physique</b> ; le devoir est <b>moral</b>. On ne passe pas de l'un à l'autre.",
+   "Céder à la force est un acte de <b>nécessité</b> (je n'ai pas le choix) ou de <b>prudence</b> (j'évite d'être blessé), pas de <b>volonté</b>. Exemple : donner son portefeuille à un voleur armé n'est pas un devoir.",
+   "Repère du programme : <b>obligation / contrainte</b>."]},
+  {t:"3e mouvement (de « Sitôt que c'est la force » à la fin) : l'absurdité du « droit du plus fort »", p:[
+   "Si la force fait le droit, le droit <b>change</b> avec la force : le nouveau plus fort a raison contre l'ancien. Un droit qui « périt quand la force cesse » n'est pas un droit.",
+   "Pire : désobéir devient légitime dès qu'on peut le faire sans être puni. L'expression « droit du plus fort » est donc vide : le mot droit « n'ajoute rien à la force ».",
+   "Conclusion : on ne doit obéir qu'aux <b>puissances légitimes</b>, ce qui prépare l'idée du contrat social (chapitres suivants)."]},
+  {t:"Intérêt philosophique (discussion)", p:[
+   "Réponse à <b>Calliclès</b> (le plus fort doit avoir plus) et au constat de <b>Pascal</b> (on a fait que ce qui est fort fût juste).",
+   "Le texte fonde la distinction <b>légal / légitime</b> et la possibilité de la désobéissance aux pouvoirs illégitimes.",
+   "Limite : le droit a quand même besoin de la force pour être appliqué (Pascal : « la justice sans la force est impuissante »). Rousseau ne nie pas cela : il refuse seulement que la force <b>fonde</b> le droit."]}],
+ intro:"On parle parfois de « la loi du plus fort » comme si la force donnait le droit de commander. Dans ce chapitre du Contrat social, Rousseau examine cette idée : la force peut-elle fonder une obligation d'obéir ? Il montre, par un raisonnement par l'absurde, que la force ne produit jamais un devoir, et que l'expression « droit du plus fort » est contradictoire. Nous verrons d'abord pourquoi le plus fort a besoin de transformer sa force en droit, puis pourquoi céder à la force n'est pas un devoir, enfin pourquoi un « droit » fondé sur la force se détruit lui-même.",
+ concl:"Rousseau montre que la force est un fait et le droit une valeur : on cède à la force par nécessité, on obéit au droit par devoir. Un pouvoir qui ne repose que sur la force n'a donc aucune autorité légitime. Ce texte ouvre la question du chapitre suivant : si la force ne fonde pas le droit, quel est le fondement d'un pouvoir légitime ? Pour Rousseau, ce sera une convention, le contrat social.",
+ pieges:["Croire que Rousseau nie l'existence de la force : il nie seulement qu'elle crée un droit.","Oublier le raisonnement par l'absurde (« supposons un moment ») : c'est le cœur du texte.","Confondre nécessité, prudence et devoir : ce sont trois notions différentes à définir."],
+ memo:"<b>« Force fait plier, droit fait obéir. »</b> Un droit qui meurt avec la force n'est pas un droit."},
 ];
 
 /* Moyens mnémotechniques */

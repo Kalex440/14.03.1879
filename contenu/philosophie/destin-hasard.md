@@ -94,6 +94,74 @@ Pour **Laplace** (1814), un esprit qui connaîtrait toutes les causes ne verrait
 | Hasard subjectif | Laplace, Poincaré | Il n'est que notre ignorance des causes. |
 | Hasard maîtrisé | Pascal, Fermat | On peut le calculer sans le supprimer. |
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « Les hommes presque de tout temps ont été troublés par un sophisme que les anciens appelaient la raison paresseuse, parce qu'il allait à ne rien faire, ou du moins à n'avoir soin de rien. Car, disait-on, si l'avenir est nécessaire, ce qui doit arriver arrivera, quoi que je puisse faire. [...] On a appelé cela le destin à la turque, parce qu'on dit qu'un argument semblable fait que les Turcs n'évitent pas les lieux où la peste fait ravage. [...] Mais on ne considère pas que, l'événement étant prévu, les causes qui doivent le produire le sont aussi : si l'on doit réussir, c'est parce qu'on aura agi. Ainsi la connexion des causes et des effets, bien loin de causer une fatalité insupportable, fournit plutôt un moyen de la lever. »
+>
+> *Leibniz, Essais de théodicée (1710), préface, texte abrégé et adapté : à comparer à l'original (domaine public).*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** « Ce qui doit arriver arrivera » : cette phrase semble pleine de sagesse, mais elle peut servir d'excuse pour ne rien faire. Dans ce texte, **Leibniz** examine l'idée de **destin** et montre qu'elle est souvent mal comprise. Sa thèse : croire que tout est déterminé ne doit pas nous rendre passifs, car **nos actions font partie des causes** de ce qui arrive. Le problème : si l'avenir est déjà fixé, à quoi bon agir ? Le texte présente d'abord l'argument paresseux, puis son exemple (le « destin à la turque »), enfin sa réfutation.
+
+**1er moment : l'argument paresseux.** Leibniz l'appelle un **sophisme**, c'est-à-dire un raisonnement qui a l'air juste mais qui est faux. Il est « paresseux » parce qu'il conduit à « ne rien faire ». Son principe : si l'avenir est **nécessaire**, il arrivera « quoi que je puisse faire ». Exemple : « si je dois avoir mon bac, je l'aurai sans réviser ».
+
+**2e moment : un exemple concret.** Le « destin à la turque » (expression de l'époque) désigne ceux qui ne fuient pas la peste, puisque leur mort serait déjà écrite. L'exemple montre que ce sophisme n'est pas un simple jeu d'esprit : il a des **conséquences graves** sur la vie et la santé.
+
+**3e moment : la réfutation.** Leibniz ne nie pas que l'avenir soit déterminé. Il montre que le sophisme oublie une chose : si l'événement est prévu, **ses causes le sont aussi**. « Si l'on doit réussir, c'est parce qu'on aura agi. » Mon effort n'est pas extérieur au destin, il en fait partie. Ainsi, la connaissance de l'enchaînement des causes et des effets ne nous écrase pas : elle nous donne au contraire le **moyen d'agir** sur l'avenir (fuir la peste, réviser, se soigner).
+
+**Discussion.** Ce texte distingue clairement **fatalisme** (le résultat est fixé quoi que je fasse) et **déterminisme** (tout a des causes, dont mes actes). On peut le rapprocher du **démon de Laplace** et de la tradition stoïcienne. Mais une question reste ouverte : si mes efforts eux-mêmes sont déterminés, suis-je vraiment libre de les faire ? Leibniz laisse place à la liberté comme action réfléchie, guidée par la raison.
+
+**Conclusion.** L'argument paresseux confond le destin avec une force qui agirait sans nous. Leibniz montre que l'avenir se fait **par nous** : croire au destin bien compris doit nous pousser à agir, non à nous résigner.
+
+> 🧠 Mnémo : « **Le destin passe par mes mains** » : mes actes sont des causes.
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. Le hasard existe-t-il ?
+2. Faut-il croire au destin ?
+3. Ce qui nous arrive dépend-il de nous ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : hasard comme ignorance (Laplace, Poincaré) ; hasard réel comme rencontre de séries indépendantes (Cournot) ; hasard dans le vivant (Monod).
+- **Sujet 2** : croire au destin rassure (Providence, stoïciens) ; mais risque de passivité (argument paresseux) ; le destin social peut être compris pour être changé (Bourdieu) ; Sartre : l'homme se fait.
+- **Sujet 3** : Épictète (ce qui dépend de nous / ce qui n'en dépend pas) ; le hasard des rencontres (Aristote) ; ce qui nous arrive dépend en partie de ce que nous en faisons (amor fati, Nietzsche).
+
+</details>
+
+**Explication de texte**
+
+> « Ne demande pas que ce qui arrive arrive comme tu le veux ; mais veuille que les choses arrivent comme elles arrivent, et ta vie sera heureuse. »
+>
+> *Épictète, Manuel (vers 125), article 8, traduction adaptée (texte antique, domaine public).*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : le bonheur ne consiste pas à changer le monde, mais à accorder sa volonté avec ce qui arrive.
+- **Plan possible** : (1) ce qu'il ne faut pas faire : exiger que le monde nous obéisse ; (2) ce qu'il faut faire : vouloir ce qui arrive ; (3) la promesse : le bonheur.
+- **Mots à expliquer** : « demander », « vouloir », « heureuse ».
+- **Discussion** : sagesse face à ce qui ne dépend pas de nous (la mort, la météo) ; mais risque de résignation face à ce qu'on pourrait changer (injustice). Compare avec l'amor fati de Nietzsche.
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — Distinguer fatalité, destin, destinée

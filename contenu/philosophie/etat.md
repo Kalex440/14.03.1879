@@ -122,6 +122,74 @@ Pour **Rousseau** (*Du contrat social*, 1762), la **souveraineté** appartient a
 2. **Mais vouloir faire notre bonheur à notre place** mène au despotisme doux (Tocqueville) ; le bonheur est une affaire privée.
 3. **L'État doit garantir la liberté** (Spinoza), chacun cherchant ensuite son bonheur à sa façon.
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « La souveraineté ne peut être représentée, par la même raison qu'elle ne peut être aliénée ; elle consiste essentiellement dans la volonté générale, et la volonté ne se représente point : elle est la même, ou elle est autre ; il n'y a point de milieu. Les députés du peuple ne sont donc ni ne peuvent être ses représentants, ils ne sont que ses commissaires ; ils ne peuvent rien conclure définitivement. Toute loi que le peuple en personne n'a pas ratifiée est nulle ; ce n'est point une loi. Le peuple anglais pense être libre ; il se trompe fort, il ne l'est que durant l'élection des membres du parlement ; sitôt qu'ils sont élus, il est esclave, il n'est rien. »
+>
+> *Rousseau, Du contrat social (1762), livre III, chapitre 15.*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** Dans nos démocraties, nous votons pour des représentants qui font les lois à notre place. Mais sommes-nous encore libres entre deux élections ? Dans ce texte, **Rousseau** affirme que la **souveraineté** du peuple ne peut pas être **représentée** : un peuple qui confie la loi à des élus cesse d'être libre. Le problème : peut-on déléguer son pouvoir politique sans perdre sa liberté ? Le texte avance en trois moments : le principe (la volonté ne se représente pas), la conséquence pour les députés et les lois, puis l'exemple anglais.
+
+**1er moment : le principe.** La souveraineté est le pouvoir suprême de faire la loi. Pour Rousseau, elle consiste dans la **volonté générale**, c'est-à-dire la volonté du peuple tournée vers le bien commun. Or une volonté ne peut pas être exercée par un autre : « elle est la même, ou elle est autre ». Si quelqu'un veut à ma place, ce n'est plus ma volonté. Exemple : un ami peut porter ma lettre, mais il ne peut pas décider à ma place de ce que je veux écrire.
+
+**2e moment : les conséquences.** Les députés ne sont donc pas des **représentants** (qui voudraient à la place du peuple), mais des **commissaires** : des chargés de mission qui préparent les lois sans pouvoir les adopter « définitivement ». D'où une conclusion radicale : une loi que le peuple n'a pas **ratifiée** lui-même « est nulle ». La légitimité de la loi vient du peuple en personne, pas de ses élus.
+
+**3e moment : l'exemple anglais.** Le parlement anglais était alors un modèle de liberté. Rousseau le critique durement : le peuple n'est libre qu'**au moment du vote** ; ensuite, il obéit à des lois qu'il n'a pas faites, il est « esclave ». La liberté politique n'est pas un acte d'un jour, c'est une **participation** continue.
+
+**Discussion.** Le texte a une grande force critique : il rappelle que voter ne suffit pas à être citoyen, et il éclaire le référendum ou les formes de démocratie participative. Mais sa solution semble difficile dans un grand État : Rousseau lui-même pensait à de petites républiques. **Montesquieu** défendait au contraire la représentation, car le peuple n'est pas toujours capable de discuter les affaires. Et **Tocqueville** montre le risque d'un peuple qui abandonne tout à ses gouvernants.
+
+**Conclusion.** Pour Rousseau, la liberté politique exige que le peuple fasse lui-même ses lois : déléguer sa volonté, c'est la perdre. Ce texte reste une question posée à nos démocraties représentatives.
+
+> 🧠 Mnémo : « **Je peux déléguer une tâche, pas une volonté.** »
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. Peut-on être libre sans l'État ?
+2. L'État doit-il se mêler de notre vie privée ?
+3. La démocratie est-elle le règne du peuple ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : sans État, guerre de tous contre tous (Hobbes) ; mais l'État peut opprimer (Nietzsche, Marx) ; liberté garantie par un État limité (Spinoza, Montesquieu).
+- **Sujet 2** : repère public / privé ; l'État protège la vie privée (sécurité, droits) ; totalitarisme = destruction du privé (Arendt) ; despotisme doux (Tocqueville).
+- **Sujet 3** : souveraineté du peuple (Rousseau) ; représentation et ses limites (texte de Rousseau ci-dessus) ; risque de la tyrannie de la majorité (Tocqueville).
+
+</details>
+
+**Explication de texte**
+
+> « Aussi longtemps que les hommes vivent sans un pouvoir commun qui les tienne tous en respect, ils sont dans cette condition qu'on appelle guerre, et cette guerre est celle de chacun contre chacun. »
+>
+> *Hobbes, Léviathan (1651), chapitre 13, traduction adaptée (domaine public).*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : sans État, les hommes vivent dans un état de guerre permanent.
+- **Plan possible** : (1) la condition : l'absence de « pouvoir commun » ; (2) la conséquence : la guerre de chacun contre chacun.
+- **Mots à expliquer** : « pouvoir commun », « en respect », « guerre » (Hobbes précise ailleurs que c'est la menace permanente, pas seulement la bataille).
+- **Discussion** : justification de l'État par la sécurité ; Rousseau objecte que Hobbes prête à l'homme naturel les vices de la société (voir La nature et la justice) ; Clastres et les sociétés sans État.
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — État, gouvernement ou nation ?

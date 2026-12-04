@@ -85,6 +85,72 @@ Si tout est écrit, à quoi bon agir ? « Si tu dois guérir, tu guériras, que 
 
 La fatalité est-elle une **réalité** ou une **excuse** ? Beaucoup de « fatalités » sont des **causes sociales ou psychologiques** que l'on peut comprendre, et parfois changer. Elle devient alors une **croyance** qui nous paralyse plus qu'une force qui nous contraint.
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « La volonté étant, de sa nature, très étendue, ce nous est un avantage très grand de pouvoir agir par son moyen, c'est-à-dire librement ; en sorte que nous soyons tellement les maîtres de nos actions, que nous sommes dignes de louange lorsque nous les conduisons bien. Car, tout ainsi qu'on ne donne point aux machines qu'on voit se mouvoir en plusieurs façons diverses, aussi justement qu'on saurait désirer, des louanges qui se rapportent véritablement à elles, parce que ces machines ne représentent aucune action qu'elles ne doivent faire par le moyen de leurs ressorts, et qu'on en donne à l'ouvrier qui les a faites, parce qu'il a eu le pouvoir et la volonté de les composer avec tant d'artifice ; de même on doit nous attribuer quelque chose de plus, de ce que nous choisissons ce qui est vrai, lorsque nous le distinguons d'avec le faux, par une détermination de notre volonté, que si nous y étions déterminés et contraints par un principe étranger. »
+>
+> *Descartes, Les Principes de la philosophie, I, article 37 (1644 ; traduction française de 1647, domaine public).*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** Quand on félicite quelqu'un pour une bonne action, on suppose qu'il aurait pu agir autrement. Mais sommes-nous vraiment les auteurs de nos actes, ou seulement des mécanismes plus compliqués que les autres ? Dans cet extrait des *Principes de la philosophie*, **Descartes** affirme que la volonté humaine est **libre** et que cette liberté est précisément ce qui nous rend **dignes de louange**. Le problème est le suivant : qu'est-ce qui distingue un acte humain du mouvement d'une machine ? Le texte avance en deux moments : d'abord la thèse (la volonté nous rend maîtres de nos actions), puis une comparaison avec la machine et l'ouvrier qui la justifie.
+
+**1er moment : la volonté nous rend maîtres de nos actions.** Descartes part de la nature de la **volonté** : elle est « très étendue », c'est-à-dire qu'elle peut se porter sur tout, dire oui ou non à n'importe quoi. Agir « par son moyen », c'est agir **librement**. Il en tire une conséquence morale : nous sommes « les maîtres de nos actions », donc **responsables**. La louange n'a de sens que si l'action vient de nous. Exemple : on félicite l'élève qui a choisi de réviser, pas l'horloge qui sonne à l'heure.
+
+**2e moment : la comparaison avec la machine.** Une machine peut faire des mouvements parfaits, « aussi justement qu'on saurait désirer ». Pourtant, on ne la loue pas : elle ne fait que ce que ses **ressorts** l'obligent à faire. La louange va à **l'ouvrier**, parce que lui a eu « le pouvoir et la volonté » de la construire. Descartes applique ce critère à l'homme : quand nous choisissons le vrai « par une détermination de notre volonté », nous méritons plus que si nous y étions « contraints par un principe étranger ». Le mérite ne vient donc pas du résultat, mais de **l'origine** de l'acte : est-ce moi qui me détermine, ou une cause extérieure ?
+
+**Discussion.** Le texte a un grand intérêt : il fonde la **responsabilité** morale et juridique sur la liberté. Mais on peut lui objecter, avec **Spinoza**, que nous nous croyons libres parce que nous ignorons les causes de nos choix : l'homme serait alors une machine qui ne voit pas ses ressorts. Descartes répondrait que nous **sentons** en nous ce pouvoir de choisir, et que c'est une des notions les plus évidentes (article 39).
+
+**Conclusion.** Pour Descartes, la liberté de la volonté est la « principale perfection » de l'homme : c'est elle qui le distingue de la machine et qui donne un sens à l'éloge et au blâme. Reste à savoir si ce sentiment de liberté est une preuve, ou une illusion.
+
+> 🧠 Mnémo : **M-O-L** = la **M**achine ne mérite rien, l'**O**uvrier mérite, la **L**iberté fait le mérite.
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. Être libre, est-ce faire ce que l'on veut ?
+2. Pouvons-nous échapper à notre destin ?
+3. Peut-on être tenu pour responsable de ce que l'on n'a pas voulu ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : distingue liberté d'agir et liberté de vouloir. Piste : le désir peut être subi (Spinoza) ; l'autonomie (Rousseau, Kant) ; la responsabilité du choix (Sartre).
+- **Sujet 2** : définis destin et fatalité. Piste : Œdipe (on n'y échappe pas) ; l'argument paresseux est faux (nos actes sont des causes) ; l'amor fati (Nietzsche).
+- **Sujet 3** : distingue responsabilité morale (intention) et juridique (conséquences). Piste : Sartre (je suis responsable même de ce que je n'ai pas voulu clairement), l'erreur et l'imprudence.
+
+</details>
+
+**Explication de texte**
+
+> « Ce n'est donc pas tant l'entendement qui fait parmi les animaux la distinction spécifique de l'homme que sa qualité d'agent libre. La nature commande à tout animal, et la bête obéit. L'homme éprouve la même impression, mais il se reconnaît libre d'acquiescer, ou de résister ; et c'est surtout dans la conscience de cette liberté que se montre la spiritualité de son âme. »
+>
+> *Rousseau, Discours sur l'origine et les fondements de l'inégalité parmi les hommes (1755), première partie.*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : ce qui distingue l'homme de l'animal n'est pas d'abord l'intelligence, mais la **liberté**.
+- **Plan possible** : (1) l'homme n'est pas défini par l'entendement ; (2) l'animal obéit à la nature, l'homme peut acquiescer ou résister ; (3) la conscience de cette liberté révèle « l'âme ».
+- **Mots à expliquer** : « entendement », « agent libre », « acquiescer ».
+- **Discussion** : la liberté de résister à la nature (jeûner, se sacrifier) ; mais cette liberté peut aussi faire le malheur de l'homme (Rousseau parle ailleurs de la perfectibilité).
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — Libre ou pas libre ?

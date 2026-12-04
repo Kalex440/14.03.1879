@@ -119,6 +119,74 @@ Dans « Une difficulté de la psychanalyse » (1917), Freud dit que l'humanité 
 2. **Elle n'est pas réfutable** : elle explique tout (Popper). Voir [La science](#philosophie/la-science).
 3. **Elle est peut-être une interprétation** plutôt qu'une science expérimentale : elle cherche le **sens**, pas seulement les causes (Ricœur).
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « Supposez que dans cette salle et dans cet auditoire, dont je ne saurais trop louer le calme, il se trouve un individu qui se conduise de façon à me déranger par ses rires, ses bavardages et ses bruits de pieds. Plusieurs hommes vigoureux se lèvent et, après une courte lutte, le mettent à la porte. Il est donc « refoulé », et je peux continuer ma leçon. Mais pour que le trouble ne se reproduise pas, ces messieurs placent leurs chaises contre la porte et forment ainsi une « résistance ». Si vous appelez maintenant les deux lieux, la salle et le couloir, le « conscient » et l'« inconscient », vous aurez une image assez fidèle du refoulement. »
+>
+> *Freud, Cinq leçons sur la psychanalyse (conférences de 1909), deuxième leçon, traduction adaptée et abrégée (œuvre originale dans le domaine public).*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** Pourquoi oublions-nous certains souvenirs, alors que d'autres restent ? Dans cette conférence donnée aux États-Unis en 1909, **Freud** explique à un public non spécialiste un mécanisme central de la psychanalyse : le **refoulement**. Il le fait par une **analogie** : le perturbateur expulsé d'une salle de cours. Le problème : comment une idée peut-elle être à la fois hors de la conscience et toujours active ? Le texte avance en trois moments : la scène, la mise en place de la « résistance », puis l'application de l'image au psychisme.
+
+**1er moment : la scène.** Freud imagine un auditeur qui **perturbe** la leçon. Des hommes « vigoureux » l'expulsent après « une courte lutte ». L'image dit trois choses : (a) le perturbateur représente un **désir** jugé inacceptable ; (b) son expulsion n'est pas paisible, c'est un **conflit** ; (c) le but est de pouvoir « continuer » : le refoulement protège le fonctionnement normal du moi.
+
+**2e moment : la résistance.** Expulser ne suffit pas : il faut empêcher le retour. Les chaises contre la porte figurent la **résistance**, la force qui maintient l'idée hors de la conscience. Freud en tire une leçon pour la cure : quand le patient a du mal à parler de certains souvenirs, c'est le signe d'une résistance, donc d'un refoulement.
+
+**3e moment : la clé de l'image.** La salle est le **conscient**, le couloir l'**inconscient**. Le perturbateur n'est pas détruit : il est **dehors**, il existe toujours et peut frapper à la porte. C'est ce que Freud appelle ailleurs le **retour du refoulé** : le désir revient sous une forme déguisée (rêve, lapsus, symptôme). L'inconscient n'est donc pas un simple oubli, c'est une **force active**.
+
+**Discussion.** L'analogie rend clair un mécanisme invisible. Mais elle a des limites : qui sont les « hommes vigoureux » ? Ils doivent savoir qui est le perturbateur pour l'expulser. **Sartre** en tire son objection : la censure sait ce qu'elle refoule, donc elle est consciente, et l'inconscient serait de la **mauvaise foi**. Freud répondrait que la censure elle-même est en grande partie inconsciente (le surmoi, dans sa seconde théorie).
+
+**Conclusion.** Par une image simple, Freud montre que l'inconscient est le lieu de désirs **chassés mais vivants**. Comprendre ce mécanisme, c'est comprendre que « le moi n'est pas maître dans sa propre maison ».
+
+> 🧠 Mnémo : **Salle = conscient, couloir = inconscient, chaises = résistance, coups à la porte = retour du refoulé.**
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. Peut-on se mentir à soi-même ?
+2. L'inconscient nous empêche-t-il d'être libres ?
+3. La conscience de soi est-elle une connaissance de soi ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : paradoxe (pour se mentir, il faut savoir la vérité) ; Sartre et la mauvaise foi ; Freud : le refoulement explique qu'une partie de nous ignore ce que l'autre sait.
+- **Sujet 2** : oui, des forces cachées agissent en nous (Freud, Spinoza) ; non, l'inconscient peut être connu et la cure élargit le moi ; Alain refuse d'en faire une excuse.
+- **Sujet 3** : Descartes (le cogito, connaissance immédiate) ; Leibniz (petites perceptions), Freud (inconscient) ; Ricœur (se connaître par le détour de l'interprétation).
+
+</details>
+
+**Explication de texte**
+
+> « Mais qu'est-ce donc que je suis ? Une chose qui pense. Qu'est-ce qu'une chose qui pense ? C'est-à-dire une chose qui doute, qui conçoit, qui affirme, qui nie, qui veut, qui ne veut pas, qui imagine aussi, et qui sent. »
+>
+> *Descartes, Méditations métaphysiques (1641), seconde méditation, traduction française de 1647 (domaine public).*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : je suis une « chose qui pense », et penser recouvre toutes les activités de l'esprit dont j'ai conscience.
+- **Plan possible** : (1) la question de l'identité du moi ; (2) la réponse : une chose qui pense ; (3) la liste des formes de la pensée.
+- **Mots à expliquer** : « chose », « pense », « conçoit ».
+- **Discussion** : chez Descartes, l'esprit se connaît par la conscience ; objections de Leibniz (perceptions insensibles) et de Freud (le moi n'est pas maître chez lui).
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — Inconscient au sens faible ou au sens freudien ?

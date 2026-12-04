@@ -118,6 +118,74 @@ Trois grandes réponses :
 2. **Non en fait** : sans communauté politique, les droits ne protègent plus personne (Arendt, les apatrides).
 3. **Les droits sont fondés en raison, mais garantis par l'État** : d'où l'importance de l'État de droit et du droit international (Kant).
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « Après l'idée générale de la vertu, je n'en sais pas de plus belle que celle des droits, ou plutôt ces deux idées se confondent. L'idée des droits n'est autre chose que l'idée de la vertu introduite dans le monde politique. C'est avec l'idée des droits que les hommes ont défini ce qu'étaient la licence et la tyrannie. Éclairé par elle, chacun a pu se montrer indépendant sans arrogance et soumis sans bassesse. L'homme qui obéit à la violence se plie et s'abaisse ; mais quand il se soumet au droit de commander qu'il reconnaît à son semblable, il s'élève en quelque sorte au-dessus de celui même qui lui commande. »
+>
+> *Tocqueville, De la démocratie en Amérique, tome I (1835), deuxième partie, chapitre 6, texte abrégé.*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** Obéir à quelqu'un, est-ce toujours s'abaisser ? On pense souvent que la liberté consiste à n'obéir à personne. Dans ce texte, **Tocqueville** soutient au contraire que l'**idée des droits** permet d'obéir sans perdre sa dignité. Sa thèse : le droit est « la vertu introduite dans le monde politique ». Le problème : comment l'obéissance peut-elle être compatible avec la liberté ? Le texte avance en trois moments : l'éloge de l'idée des droits, son rôle (distinguer licence et tyrannie), puis l'opposition entre obéir à la violence et se soumettre au droit.
+
+**1er moment : droit et vertu.** Tocqueville rapproche deux idées : la **vertu** (la disposition à bien agir) et les **droits**. Les droits sont la vertu appliquée à la vie commune : respecter le droit d'autrui, c'est une manière d'être juste envers lui dans la société.
+
+**2e moment : ni licence, ni tyrannie.** L'idée des droits trace une limite des deux côtés. La **licence**, c'est la liberté sans règle de celui qui fait ce qu'il veut, même au détriment des autres. La **tyrannie**, c'est le pouvoir sans règle de celui qui commande. Grâce au droit, chacun peut être « indépendant sans arrogance et soumis sans bassesse » : indépendant parce qu'il a des droits, soumis parce qu'il respecte ceux des autres et les règles communes.
+
+**3e moment : la violence et le droit.** Obéir à la **violence**, c'est céder par peur : on « se plie et s'abaisse ». Mais se soumettre à un pouvoir qu'on **reconnaît** comme légitime est un acte de raison et de liberté. Celui qui obéit ainsi « s'élève » même au-dessus de celui qui commande, car il agit par principe et non par crainte. On retrouve la distinction de **Rousseau** : « force ne fait pas droit » (voir La nature et la justice), et le repère **obligation / contrainte**.
+
+**Discussion.** Le texte éclaire le fondement de l'**État de droit** : l'autorité légitime est celle que les citoyens reconnaissent. Mais il suppose que le droit soit juste : face à des lois injustes, se soumettre peut redevenir une bassesse, et la **désobéissance civile** peut être un devoir. De plus, **Marx** objecterait que les droits restent souvent formels pour ceux qui n'ont pas les moyens de les exercer.
+
+**Conclusion.** Pour Tocqueville, le droit transforme l'obéissance : céder à la force humilie, reconnaître le droit grandit. C'est pourquoi « sans respect des droits », dit-il plus loin, il n'y a pas de grand peuple.
+
+> 🧠 Mnémo : « **La force fait plier, le droit fait grandir.** »
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. Le droit peut-il être injuste ?
+2. Faut-il punir pour rendre justice ?
+3. Les droits de l'homme sont-ils universels ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : distinguer légal et légitime ; lois injustes de l'histoire ; le droit se corrige (constitution, droits de l'homme) ; désobéissance civile (voir La nature et la justice).
+- **Sujet 2** : Hegel (la peine rétablit le droit) ; Beccaria (prévenir) ; Foucault (la punition comme contrôle) ; réparer la victime.
+- **Sujet 3** : universels en principe (DDHC, DUDH) ; critiques de Marx (formels) et d'Arendt (il faut une communauté pour les garantir) ; Kant et le droit cosmopolitique.
+
+</details>
+
+**Explication de texte**
+
+> « Dire qu'il n'y a rien de juste ni d'injuste que ce qu'ordonnent ou défendent les lois positives, c'est dire qu'avant qu'on eût tracé de cercle, tous les rayons n'étaient pas égaux. »
+>
+> *Montesquieu, De l'esprit des lois (1748), livre I, chapitre 1.*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : le juste existe avant les lois écrites ; les lois ne le créent pas, elles le reconnaissent.
+- **Plan possible** : (1) la thèse rejetée : le juste = ce que dit la loi ; (2) l'analogie du cercle : les propriétés du cercle existent avant qu'on le dessine.
+- **Mots à expliquer** : « lois positives », « rayons égaux » (une vérité nécessaire).
+- **Discussion** : le droit naturel (voir La nature et la justice) ; objection de Pascal sur la diversité des lois ; Kelsen et le positivisme juridique.
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — Droit ou morale ?

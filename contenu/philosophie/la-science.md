@@ -28,6 +28,72 @@ Pour **Thomas Kuhn** (*La Structure des révolutions scientifiques*, 1962), la s
 - Une vérité scientifique est **provisoire** sans être **arbitraire** : elle résiste aux tests, jusqu'à preuve du contraire.
 - Sujets possibles : « La science peut-elle tout expliquer ? », « Une théorie scientifique est-elle vraie ? ».
 
+### Sujets de bac : explication de texte corrigée
+
+> 📝 Au bac (4 heures), tu choisis entre **deux dissertations** et **une explication de texte** d'un auteur du programme. Expliquer un texte, c'est le comprendre de l'intérieur avant de le discuter. Cherche d'abord seul, puis ouvre le corrigé.
+
+**Sujet : Expliquez le texte suivant.**
+
+> « Ceux qui ont traité des sciences ont été ou des empiriques ou des dogmatiques. Les empiriques, semblables à la fourmi, se contentent d'amasser et de consommer ; les rationalistes, semblables à l'araignée, tirent tout d'eux-mêmes pour tisser leur toile. L'abeille tient le milieu : elle recueille sa matière sur les fleurs des jardins et des champs, mais elle la transforme et la digère par une faculté qui lui est propre. C'est l'image du véritable travail de la philosophie : il ne se repose pas sur les seules forces de l'esprit, et il ne dépose pas non plus dans la mémoire, tels quels, les matériaux tirés de l'histoire naturelle et des expériences ; il les transforme et les travaille dans l'entendement. »
+>
+> *Bacon, Novum Organum (1620), livre I, aphorisme 95, traduction adaptée (domaine public).*
+
+**La méthode en 4 étapes**
+
+1. **Lire** le texte trois fois. Repère le **thème** (de quoi il parle), la **thèse** (ce qu'il affirme) et le **problème** (la difficulté qu'il résout).
+2. **Découper** le texte en 2 ou 3 moments : c'est le plan de ton explication.
+3. **Expliquer** chaque moment dans l'ordre : définis les mots importants, reformule, donne des exemples, montre les liens logiques (« car », « donc », « mais »).
+4. **Discuter** : montre l'intérêt du texte et ses limites, avec un autre auteur ou un exemple.
+
+<details><summary>📖 Voir le corrigé rédigé</summary>
+
+**Introduction.** Comment la science produit-elle des connaissances ? En observant les faits, ou en raisonnant ? Dans cet aphorisme du *Novum Organum*, **Bacon** refuse de choisir : à travers trois images animales, il montre que la vraie science unit **l'expérience** et **la raison**. Le problème : d'où vient la connaissance scientifique ? Le texte présente d'abord deux méthodes insuffisantes (la fourmi et l'araignée), puis la bonne méthode (l'abeille).
+
+**1er moment : deux impasses.** Les **empiriques** ressemblent à la **fourmi** : ils accumulent des observations sans les comprendre. Ils ont des faits, mais pas de lois. Les **dogmatiques** (ou rationalistes) ressemblent à **l'araignée** : ils tirent tout de leur propre esprit, comme l'araignée tire sa toile de son corps. Leurs théories sont belles et bien construites, mais elles ne touchent pas le réel. Exemple : un savant qui déduirait le mouvement des planètes de principes purement logiques, sans jamais regarder le ciel.
+
+**2e moment : l'abeille.** L'abeille **recueille** le pollen (les faits, les expériences), mais elle le **transforme** en miel grâce à une faculté propre (l'entendement, la raison). La science véritable fait de même : elle part de l'observation et de l'**expérimentation**, puis elle élabore ces matériaux pour en tirer des **lois**. Ni la mémoire seule (fourmi), ni l'esprit seul (araignée), mais leur collaboration.
+
+**Discussion.** Ce texte annonce la **méthode expérimentale** moderne (Galilée, puis Claude Bernard : observation, hypothèse, expérience). Il a l'intérêt de montrer qu'un fait n'est pas encore une connaissance. Mais on peut le prolonger avec **Popper** : la science ne part pas des faits pour « récolter » des lois ; elle propose d'abord des **hypothèses** audacieuses qu'elle soumet ensuite à l'épreuve des faits. L'abeille de Bacon donne peut-être trop de place à la récolte.
+
+**Conclusion.** Pour Bacon, la science n'est ni une collection de faits ni un système de pensées : elle est un **travail** de transformation de l'expérience par la raison.
+
+> 🧠 Mnémo : **Fourmi = faits**, **Araignée = idées**, **Abeille = les deux, transformés**.
+
+</details>
+
+### Sujets de bac : à toi de jouer
+
+> 💪 Des sujets pour t'entraîner seul. Fais d'abord ton brouillon (définitions, problème, plan), puis ouvre les pistes pour vérifier.
+
+**Dissertations**
+
+1. La science peut-elle tout expliquer ?
+2. L'expérience suffit-elle à établir une vérité ?
+3. Faut-il croire ce que dit la science ?
+
+<details><summary>💡 Pistes pour les dissertations</summary>
+
+- **Sujet 1** : la science explique les phénomènes par des lois ; mais elle ne dit pas ce qui est bien (valeurs) ni le sens de la vie ; ses théories restent provisoires (Popper, Kuhn).
+- **Sujet 2** : l'expérience est nécessaire (Bacon) ; mais elle ne prouve jamais définitivement (induction, Popper : on peut réfuter, pas vérifier) ; il faut une théorie pour interpréter les faits.
+- **Sujet 3** : distinguer croire et savoir ; la science est la meilleure connaissance disponible, mais elle reste révisable ; ne pas confondre confiance raisonnée et croyance aveugle.
+
+</details>
+
+**Explication de texte**
+
+> « Toute la suite des hommes, pendant le cours de tant de siècles, doit être considérée comme un même homme qui subsiste toujours et qui apprend continuellement. »
+>
+> *Pascal, Préface sur le Traité du vide (vers 1651, domaine public).*
+
+<details><summary>💡 Pistes pour ce texte</summary>
+
+- **Thèse** : le savoir scientifique est cumulatif : l'humanité apprend comme un seul homme qui grandit.
+- **Plan possible** : (1) l'image d'un « même homme » ; (2) « apprend continuellement » : le progrès des sciences.
+- **Mots à expliquer** : « subsiste », « continuellement ».
+- **Discussion** : la science progresse par accumulation ; mais Kuhn parle de révolutions (ruptures, pas seulement accumulation) ; le progrès scientifique ne garantit pas le progrès moral.
+
+</details>
+
 ## Exercices
 
 ### Exercice 1 — Réfutable ou non ?
