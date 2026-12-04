@@ -111,7 +111,7 @@ window.Bac = (() => {
   }
 
   /* ---------- 🧾 Fiche méthode ---------- */
-  function modeFiche(z) { z.innerHTML = `<article class="card cours">${H.md(H.fiche)}</article>`; }
+  function modeFiche(z) { z.innerHTML = `<article class="card cours">${H.md(H.fiche)}</article>`; if (window.FicheAnim) FicheAnim(z, H); }
 
   /* ---------- 📖 Leçon express : chaque partie du cours en résumé ---------- */
   function modeLecon(z) {

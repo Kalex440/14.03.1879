@@ -173,6 +173,12 @@ Mots : dérivée seconde / f'' ; tangentes ; convexe ; concave ; inflexion
 Aide : Explique ce que donne le signe de $f''$.
 ```
 
+### 🎬 Exemples animés (mode « Fiche méthode »)
+
+Rien à écrire : dans la partie `### Sujets de bac` du cours, chaque ligne de liste qui parle de **variations**, de **limites / asymptotes**, d'**unique solution** (TVI), de **convexité / inflexion** ou de **tangente** reçoit automatiquement un bouton « 🎬 Voir les cas en animation » avec tous les cas possibles. Le code est dans `bac/fiche-anim.js` (pour ajouter un type ou un cas, copier un bloc de `TYPES`).
+
+Les limites écrites `\lim_{x\to+\infty}` sont affichées partout avec `x → +∞` **sous** le mot lim, même dans une phrase.
+
 ### 🃏 `## Flashcards`
 
 Une carte par ligne : le recto, deux deux-points `::`, puis le verso.

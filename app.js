@@ -39,7 +39,7 @@
     txt = txt.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (m, b, i) => { f.push([b !== undefined ? b : i, b !== undefined]); return "@@F" + (f.length - 1) + "@@"; });
     txt = txt.replace(/\]\(images\//g, "](contenu/images/"); // les images vont dans contenu/images
     let html = inline ? marked.parseInline(txt) : marked.parse(txt);
-    html = html.replace(/@@F(\d+)@@/g, (m, n) => { try { return katex.renderToString(f[n][0], { displayMode: f[n][1], throwOnError: false }); } catch (e) { return esc(f[n][0]); } });
+    html = html.replace(/@@F(\d+)@@/g, (m, n) => { try { return katex.renderToString(f[n][0].replace(/\\lim(?![a-zA-Z])(?!\s*\\(?:no)?limits)/g, "\\lim\\limits"), { displayMode: f[n][1], throwOnError: false }); } catch (e) { return esc(f[n][0]); } });
     html = html.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
     return html;
   }
