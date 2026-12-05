@@ -231,6 +231,37 @@
       if (mode === "pas") pasAPas(zone, cours, c, cle, 0);
     };
     modes.forEach(b => b.onclick = () => choisir(b.dataset.mode));
+    podcast(barre, m, c);
+  }
+  /* 🎧 Podcast du chapitre : affiché seulement si contenu/<matière>/podcasts/<chapitre>.mp3 existe */
+  function podcast(barre, m, c) {
+    const src = `contenu/${m.id}/podcasts/${c.id}`;
+    fetch(src + ".mp3", { method: "HEAD", cache: "no-cache" }).then(r => {
+      if (!r.ok || !barre.isConnected) return;
+      const k = document.createElement("section"); k.className = "card pg-pod";
+      k.innerHTML = `<img class="pg-pod-kame" src="${KAME("lecture")}" alt="">
+        <div class="pg-pod-c"><h2>🎧 Le Journal des Révisions</h2>
+        <p class="note">Ti Kamé te présente l'essentiel du chapitre en 2 ou 3 minutes. Idéal dans le bus, avant de lire le cours ou pour réviser la veille.</p>
+        <audio controls preload="none" src="${src}.mp3"></audio>
+        <div class="pg-pod-v" role="group" aria-label="Vitesse d'écoute">Vitesse : ${[0.8, 1, 1.25, 1.5].map(v => `<button type="button" class="btn alt sm${v === 1 ? " on" : ""}" data-v="${v}" aria-pressed="${v === 1}">×${String(v).replace(".", ",")}</button>`).join("")}</div>
+        <details class="pg-pod-t"><summary>📄 Lire le texte du podcast</summary><div class="pg-pod-txt">Chargement…</div></details>
+        <p class="pg-pod-m">Voix de synthèse Piper (« siwis », licence CC BY 4.0). Le fichier est lu depuis ce site, rien n'est envoyé ailleurs.</p></div>`;
+      barre.parentNode.insertBefore(k, barre);
+      const au = k.querySelector("audio");
+      k.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+        au.playbackRate = +b.dataset.v;
+        k.querySelectorAll("[data-v]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      });
+      au.addEventListener("play", () => voix.stop());
+      au.addEventListener("ended", () => {
+        const cle = `podcasts`, vus = LS(cle, {});
+        if (!vus[`${m.id}/${c.id}`]) { vus[`${m.id}/${c.id}`] = Date.now(); LSset(cle, vus); fete(null, 1, "Podcast écouté !"); }
+      });
+      k.querySelector("details").addEventListener("toggle", e => {
+        const d = k.querySelector(".pg-pod-txt"); if (!e.target.open || d.dataset.ok) return;
+        fetch(src + ".txt").then(r => r.ok ? r.text() : Promise.reject()).then(t => { d.dataset.ok = 1; d.innerHTML = t.trim().split(/\n+/).map(l => `<p>${esc(l)}</p>`).join(""); }).catch(() => { d.textContent = "Texte indisponible."; });
+      });
+    }).catch(() => {});
   }
   function planCours(zone, cours, art) {
     zone.innerHTML = `<div class="card pg-plan"><h2>🗺️ Le plan du cours</h2><p class="note">Lire le plan avant le cours aide ton cerveau à ranger les idées. Pour chaque partie, demande-toi : « qu'est-ce que je sais déjà là-dessus ? »</p>
@@ -652,7 +683,7 @@
   window.Pedago = {
     init(outils) { A = outils; sac(); },
     page(main, nom) { voix.stop(); return nom === "revision" ? pageRevision(main) : pageMethodes(main); },
-    cours: coursOutils, accueil, fete, voix: () => voix.choisir(), quitter() { voix.stop(); }
+    cours: coursOutils, accueil, fete, voix: () => voix.choisir(), quitter() { voix.stop(); document.querySelectorAll(".pg-pod audio").forEach(x => x.pause()); }
   };
   appliquer();
   /* modules de nature-justice/ : toutes les notes passent par saveResult() */

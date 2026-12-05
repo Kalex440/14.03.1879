@@ -1,0 +1,16 @@
+Bonjour à toutes et à tous, et bienvenue dans Le Journal des Révisions ! Je suis Ti Kamé, et aujourd'hui, au sommaire : l'étude de fonction. On y va !
+Premier titre : le plan d'une étude de fonction. On suit presque toujours les mêmes étapes. Un : le domaine de définition. Deux : la parité. Trois : les limites et les asymptotes. Quatre : la dérivée, son signe et le tableau de variations. Cinq : la convexité. Six : la tangente, puis le tracé.
+Petit réflexe en or : écrivez toujours le domaine en premier. Une étude faite sur un mauvais domaine est fausse dès la première ligne.
+Une fonction est paire si f de moins x égale f de x : sa courbe est symétrique par rapport à l'axe des ordonnées. Elle est impaire si f de moins x égale moins f de x : la courbe est symétrique par rapport à l'origine.
+Deuxième titre : limites et asymptotes. À connaître par cœur : l'exponentielle de x tend vers plus l'infini quand x tend vers plus l'infini, et vers zéro quand x tend vers moins l'infini.
+Les croissances comparées nous disent que l'exponentielle l'emporte sur toute puissance de x. Exponentielle de x sur x puissance n tend vers plus l'infini, et x puissance n fois exponentielle de moins x tend vers zéro.
+Côté courbe : une limite finie l en l'infini donne une asymptote horizontale, la droite y égale l. Une limite infinie en un nombre a donne une asymptote verticale, la droite x égale a. Et si f de x moins m x plus p tend vers zéro, la droite y égale m x plus p est une asymptote oblique.
+Troisième titre : dérivée et variations. C'est le résultat central. Si f prime est positive sur un intervalle, f est croissante. Si f prime est négative, f est décroissante.
+Si f prime s'annule en changeant de signe, on a un extremum : un maximum si f prime passe de plus à moins, un minimum si elle passe de moins à plus.
+Rappel des formules : la dérivée de exponentielle de u, c'est u prime fois exponentielle de u. Et la dérivée de u puissance n, c'est n fois u prime fois u puissance n moins un.
+Quatrième titre : la convexité. On regarde la dérivée seconde. Si f seconde est positive, f est convexe : la courbe est au-dessus de ses tangentes. Si elle est négative, f est concave : la courbe est en dessous.
+Et si f seconde s'annule en changeant de signe, on a un point d'inflexion : la courbe traverse sa tangente.
+Cinquième titre : la tangente au point d'abscisse a, d'équation y égale f prime de a fois x moins a, plus f de a.
+Pour finir, notre exemple du jour : f de x égale x fois exponentielle de moins x. Elle est définie sur R. Elle tend vers moins l'infini en moins l'infini, et vers zéro en plus l'infini : asymptote horizontale y égale zéro.
+Sa dérivée vaut un moins x, fois exponentielle de moins x. Donc f croît jusqu'à un, puis décroît, avec un maximum égal à un sur e. Elle change de convexité en deux, son point d'inflexion. Et sa tangente en zéro, c'est la droite y égale x.
+C'était Le Journal des Révisions. Maintenant, place aux sujets de bac et aux animations de la fiche méthode. À très vite !

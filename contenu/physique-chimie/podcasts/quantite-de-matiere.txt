@@ -1,0 +1,11 @@
+Bonjour à toutes et à tous, et bienvenue dans Le Journal des Révisions ! Je suis Ti Kamé, et aujourd'hui, au sommaire : la quantité de matière. On y va !
+Premier titre, et quel titre : un seul verre d'eau contient environ dix puissance vingt-cinq molécules. C'est un un suivi de vingt-cinq zéros ! Impossible à compter une par une.
+Alors les chimistes ont eu une idée maline : compter par paquets, comme on achète les œufs à la douzaine. Ce paquet s'appelle la mole.
+Une mole, c'est un paquet de six virgule zéro deux fois dix puissance vingt-trois entités. Ce nombre, c'est la constante d'Avogadro, notée N A. Retenez-la bien, elle tombe souvent au contrôle.
+Deuxième titre : passer du nombre d'entités au nombre de moles. La quantité de matière n est égale à N, le nombre d'entités, divisé par la constante d'Avogadro.
+Par exemple, deux fois six virgule zéro deux fois dix puissance vingt-trois molécules, ça fait deux paquets, donc deux moles.
+Troisième titre : la masse molaire. C'est la masse d'une mole d'entités, notée grand M, en grammes par mole.
+Pour une molécule, on additionne les masses molaires des atomes. L'eau, H deux O : deux fois un, plus seize, ça fait dix-huit grammes par mole.
+Et pour trouver une quantité de matière à partir d'une masse : n égale petit m sur grand M, la masse de l'échantillon divisée par la masse molaire.
+Le résumé du jour : la mole est un paquet ; n égale N sur N A ; et n égale m sur M.
+C'était Le Journal des Révisions. Maintenant, file ouvrir les cadeaux du cours pour vérifier que tu as tout retenu. À très vite !

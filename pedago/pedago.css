@@ -216,3 +216,17 @@ html.pg-calme .pg-cadeau-btn svg{animation:none}
 .pg-astuce{font-size:13.5px;padding:4px 0 8px;border-top:2px dashed var(--cz-trait,#ead9bd)}
 .pg-astuce summary{cursor:pointer;font-weight:700;padding-top:6px}
 .pg-astuce p{margin:.4em 0}
+
+/* 🎧 Podcast du chapitre */
+.pg-pod { display: flex; gap: 1rem; align-items: flex-start; border: 2px solid #e8c88a; background: linear-gradient(160deg, #fff8e8, #fdeccd); color: #4a3520; }
+.pg-pod h2 { margin: .1rem 0 .3rem; font-size: 1.15rem; color: #6b3f12; }
+.pg-pod .note { margin: 0 0 .6rem; color: #5c4530; }
+.pg-pod-kame { width: 84px; flex: none; }
+.pg-pod-c { flex: 1; min-width: 0; }
+.pg-pod audio { width: 100%; max-width: 520px; display: block; }
+.pg-pod-v { margin: .5rem 0; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; font-size: .9rem; }
+.pg-pod-v .btn.on { outline: 2px solid #c9771e; }
+.pg-pod-t summary { cursor: pointer; font-weight: 600; }
+.pg-pod-txt { max-height: 260px; overflow: auto; background: #fffdf7; border-radius: 10px; padding: .4rem .8rem; margin-top: .4rem; }
+.pg-pod-m { font-size: .75rem; opacity: .75; margin: .5rem 0 0; }
+@media (max-width: 560px) { .pg-pod-kame { width: 54px; } .pg-pod { gap: .6rem; } }

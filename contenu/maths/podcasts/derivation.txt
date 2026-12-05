@@ -1,0 +1,12 @@
+Bonjour à toutes et à tous, et bienvenue dans Le Journal des Révisions ! Je suis Ti Kamé, et aujourd'hui, au sommaire : la dérivation. On y va !
+Premier titre : le nombre dérivé. On prend une fonction f et un nombre a. Le taux d'accroissement de f entre a et a plus h, c'est f de a plus h, moins f de a, le tout divisé par h.
+Quand h devient tout petit et que ce quotient se rapproche d'un nombre réel, on dit que f est dérivable en a. Ce nombre, c'est le nombre dérivé, noté f prime de a.
+Et voici l'info à retenir : f prime de a, c'est le coefficient directeur de la tangente à la courbe, au point d'abscisse a. Autrement dit, c'est la pente de la courbe à cet endroit.
+Deuxième titre : l'équation de la tangente. Elle s'écrit : y égale f prime de a, fois x moins a, plus f de a. Une formule qui tombe très souvent au contrôle !
+Troisième titre : les dérivées usuelles. La dérivée d'une constante, c'est zéro. La dérivée de x, c'est un. La dérivée de x au carré, c'est deux x. Plus généralement, la dérivée de x puissance n, c'est n fois x puissance n moins un.
+La dérivée de un sur x, c'est moins un sur x au carré. Et la dérivée de racine de x, c'est un sur deux racine de x.
+Quatrième titre : les opérations. La dérivée d'une somme, c'est la somme des dérivées. Un nombre devant une fonction reste devant la dérivée.
+Pour un produit u fois v : u prime v plus u v prime. Et pour un quotient u sur v : u prime v moins u v prime, le tout sur v au carré.
+Dernier titre, et pas des moindres : dérivée et variations. Si f prime est positive sur un intervalle, f est croissante. Si f prime est négative, f est décroissante.
+Et si f prime s'annule en changeant de signe en a, alors f admet un extremum en a : un maximum ou un minimum.
+C'était Le Journal des Révisions. Maintenant, ouvre les cadeaux du cours et fais le QCM pour vérifier que tout est bien rangé. À très vite !
