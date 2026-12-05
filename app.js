@@ -251,7 +251,8 @@
     if (onglet === "etudes") noter(p, m, c, cid, "etude");
     if (onglet === "exercices" && m.id === "philosophie") noter(p, m, c, cid, "exo");
     else if (onglet === "exercices") p.innerHTML = c.exercices.map((x, i) => `<section class="card"><h2>${md(x.titre, true)}</h2>${md(x.enonce)}
-      ${x.corr ? `<details><summary>Voir la correction</summary><div class="corr">${md(x.corr)}</div></details>` : ""}</section>`).join("");
+      ${x.corr ? `<details><summary>Voir la correction</summary><div class="corr">${md(x.corr)}</div></details>` : ""}</section>`).join("") + `<section class="card pg-bilan-exos"><h2>🏁 J'ai fini les exercices</h2><p class="note">Combien en as-tu réussi <b>sans regarder la correction</b> ? Sois honnête, c'est pour toi.</p><div class="pg-choix">${Array.from({ length: c.exercices.length + 1 }, (_, n) => `<button type="button" class="btn alt sm" data-n="${n}">${n} / ${c.exercices.length}</button>`).join("")}</div></section>`;
+    if (onglet === "exercices" && m.id !== "philosophie") p.querySelectorAll(".pg-bilan-exos [data-n]").forEach(b => b.onclick = () => window.Pedago && Pedago.fete(b.closest("section"), +b.dataset.n / c.exercices.length));
     if (onglet === "qcm") qcm(p, m, c);
     if (onglet === "flashcards") cartes(p, m, c);
     if (onglet === "bac" && m.id !== "maths") p.innerHTML = `<article class="card cours">${md(bacTexte(c.cours))}</article>`;
@@ -296,6 +297,7 @@
         const old = r[k] ? Math.max(r[k].best ?? r[k].s, r[k].s) : -1;
         r[k] = { s: note, best: Math.max(old, note), n: 1 };
         try { localStorage.setItem(resKey(m, cid), JSON.stringify(r)); } catch (e) {}
+        window.Pedago && Pedago.fete(s, note / 20, note >= 12 ? "🔓 Débloqué !" : null);
         s.querySelector(".resultat").textContent = `${String(note).replace(".", ",")}/20 ` + (note >= 12 ? `🔓 Bravo, ${apres} sont débloqués !` : `🔒 Il faut 12/20 pour débloquer ${apres} : relis la correction et réessaie.`);
       };
     });
@@ -344,6 +346,7 @@
         const r = net / qs.length;
         const fin = p.querySelector("#fin"); fin.classList.remove("hide");
         fin.innerHTML = `<h2>${r >= .8 ? "Bravo ! 🎉" : r >= .5 ? "Pas mal ! 👍" : "Continue, tu vas y arriver 💪"}</h2><p>${neg ? `Ton score : <b>${v1(score)} / ${qs.length}</b>, soit <b>${v1(net / qs.length * 20)}/20</b>${score < 0 ? " (ramené à 0)" : ""}.` : `Tu as ${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${qs.length}.`}</p><button class="btn" id="again2">Recommencer le QCM</button>`;
+        window.Pedago && Pedago.fete(fin, r);
         fin.querySelector("#again2").onclick = () => { qcm(p, m, c); p.scrollIntoView(); };
       }
     }));
@@ -369,6 +372,7 @@
         const note = Math.max(0, pts) / sels.length * 20;
         sec.querySelector(".res").innerHTML = `<b>${Math.round(note * 10) / 10} / 20</b> — ${sels.filter(s => s.classList.contains("ok")).length} bonne(s) réponse(s) sur ${sels.length}. Les erreurs sont en rouge : survole-les pour voir la réponse.`;
         sels.forEach((sl, j) => { if (sl.classList.contains("ko")) sl.insertAdjacentHTML("afterend", `<span class="corrige"> (${esc(x.mots[j])})</span>`); });
+        window.Pedago && Pedago.fete(sec, note / 20);
       };
       sec.querySelector(".refaire").onclick = () => trous(p, m, c);
     });

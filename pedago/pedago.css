@@ -140,3 +140,33 @@ html.pg-calme body::after{opacity:.35}
 span.pg-tuile-ic{display:grid;place-items:center}
 span.pg-tuile-ic .pg-plante{width:58px;height:58px}
 .pg-ligne>span:last-child:not(:first-child){display:flex;gap:6px;flex:none}
+
+/* ---------- 🎉 Fête de fin ---------- */
+.pg-pluie{position:fixed;inset:0;z-index:75;pointer-events:none;overflow:hidden}
+.pg-conf{position:absolute;top:-30px;width:14px;height:14px;animation:pgTombe var(--d,3s) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes pgTombe{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--x),105vh) rotate(var(--r));opacity:0}}
+.pg-c-f{background:var(--h);border-radius:0 80% 0 80%}
+.pg-c-g{width:10px;height:13px;background:#8fd0dd;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:.8}
+.pg-c-fl{width:16px;height:16px;background:radial-gradient(circle,#ffd770 0 22%,transparent 24%),radial-gradient(circle at 50% 12%,#f6b9c9 0 26%,transparent 28%),radial-gradient(circle at 88% 50%,#f6b9c9 0 26%,transparent 28%),radial-gradient(circle at 50% 88%,#f6b9c9 0 26%,transparent 28%),radial-gradient(circle at 12% 50%,#f6b9c9 0 26%,transparent 28%)}
+.pg-c-fr{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#e0453a 60%,#b52f27);box-shadow:inset 0 -2px 0 rgba(0,0,0,.1)}
+.pg-c-et{width:16px;height:16px;background:#ffd770;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.pg-fete-carte{position:relative}
+.pg-tampon{position:absolute;right:14px;top:-18px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;
+  font:800 13px Fredoka,Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);animation:pgTampon .5s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+.pg-tampon span{font-size:28px;line-height:1}
+.pg-tampon-or{background:#fff3cf;color:#a5521d;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #e8c25a,0 5px 0 #c99a2e}
+.pg-tampon-vert{background:#e4f4dc;color:#2f5d23;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #8cc977,0 5px 0 #4f8a3b}
+.pg-tampon-bois{background:#f6e4c4;color:#7a4c2a;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #c9a273,0 5px 0 #8a5a34}
+@keyframes pgTampon{0%{transform:scale(2.4) rotate(10deg);opacity:0}100%{transform:scale(1) rotate(-12deg);opacity:1}}
+#pgBravo{position:fixed;left:16px;bottom:72px;flex-direction:row-reverse;z-index:76;display:flex;align-items:flex-end;gap:4px;cursor:pointer;animation:pgMonte .6s cubic-bezier(.2,1.4,.4,1) both}
+#pgBravo img{width:110px;height:auto;filter:drop-shadow(0 6px 4px rgba(74,51,34,.25));animation:pgSautille 1s ease-in-out .6s 3}
+#pgBravo.pg-part{animation:pgDescend .6s ease-in forwards}
+.pg-bravo-bulle{max-width:230px;margin-bottom:70px;padding:12px 16px;border-radius:22px 22px 22px 6px;background:#fffaf0;color:#3d2e22;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #8cc977,0 8px 20px rgba(74,51,34,.25)}
+.pg-bravo-bulle b{display:block;font:700 18px Fredoka,Nunito,sans-serif;color:#4a3322}
+.pg-bravo-bulle span{font-size:14.5px}
+@keyframes pgMonte{from{transform:translateY(140%)}to{transform:none}}
+@keyframes pgDescend{to{transform:translateY(140%);opacity:0}}
+@keyframes pgSautille{0%,100%{transform:none}40%{transform:translateY(-14px) rotate(-4deg)}}
+html.pg-calme #pgBravo,html.pg-calme #pgBravo img,html.pg-calme .pg-tampon{animation:none!important}
+@media (prefers-reduced-motion:reduce){#pgBravo,#pgBravo img,.pg-tampon{animation:none!important}.pg-pluie{display:none}}
+@media (max-width:560px){#pgBravo img{width:78px}.pg-bravo-bulle{max-width:190px;margin-bottom:50px}#pgBravo{left:8px;bottom:64px}.pg-tampon{width:68px;height:68px;font-size:11px;right:8px}.pg-tampon span{font-size:22px}}

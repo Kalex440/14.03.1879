@@ -17,12 +17,13 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const calme = () => document.documentElement.classList.contains("pg-calme") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const KAME = p => `pedago/ti-kame-${p}.svg?v=1`;
+  const BASE = (document.currentScript && document.currentScript.src || "pedago/pedago.js").replace(/pedago\.js.*$/, "");
+  const KAME = p => `${BASE}ti-kame-${p}.svg?v=1`;
 
   /* =================================================================
      1. 🎒 MES AIDES (sur toutes les pages)
      ================================================================= */
-  const AIDES0 = { taille: 0, aere: false, regle: false, calme: false };
+  const AIDES0 = { taille: 0, aere: false, regle: false, calme: false, son: false };
   const aides = () => Object.assign({}, AIDES0, LS("aides", {}));
   function appliquer() {
     const a = aides(), h = document.documentElement;
@@ -145,11 +146,12 @@
         <label class="pg-ligne"><span>📖 <b>Lecture aérée</b><small>plus d'espace entre lettres, mots et lignes (aide pour la dyslexie)</small></span><input type="checkbox" class="pg-inter" data-a="aere"></label>
         <label class="pg-ligne"><span>📏 <b>Règle de lecture</b><small>une bande suit ta souris ou ton doigt pour ne pas perdre la ligne</small></span><input type="checkbox" class="pg-inter" data-a="regle"></label>
         <label class="pg-ligne"><span>🍃 <b>Mode calme</b><small>coupe les animations et les décors qui distraient</small></span><input type="checkbox" class="pg-inter" data-a="calme"></label>
+        <label class="pg-ligne"><span>🔔 <b>Petits sons de fête</b><small>une mélodie douce à la fin d'un exercice</small></span><input type="checkbox" class="pg-inter" data-a="son"></label>
         <div class="pg-ligne"><span>🔊 <b>Écouter</b><small>sélectionne un texte (ou rien pour la page), puis appuie</small></span><span><button type="button" class="btn sm" id="pgLire">🔊 Lire</button> <button type="button" class="btn alt sm" id="pgStop" aria-label="Arrêter la lecture">⏹</button></span></div>
         <div class="pg-ligne"><span>🐢 Vitesse de la voix</span><select id="pgVit" aria-label="Vitesse de la voix"><option value="0.8">lente</option><option value="1">normale</option><option value="1.2">rapide</option></select></div>
         <div class="pg-ligne"><span>⏳ <b>Minuteur</b><small>travail concentré puis 5 min de pause</small></span><span><button type="button" class="btn alt sm" data-min="15">15 min</button> <button type="button" class="btn alt sm" data-min="25">25 min</button></span></div>
         <div class="pg-ligne"><span>🫧 <b>Respirer 1 minute</b><small>contre le stress avant un contrôle</small></span><button type="button" class="btn alt sm" id="pgRespi">Go</button></div>
-        <p class="pg-liens"><a href="#methodes">🏡 La cabane des méthodes</a> · <a href="#revision">🌱 Révision du jour</a></p>
+        <p class="pg-liens"><a href="${BASE}../#methodes">🏡 La cabane des méthodes</a> · <a href="${BASE}../#revision">🌱 Révision du jour</a></p>
       </div>`;
     document.body.appendChild(w);
     const b = w.querySelector(".pg-sac-btn"), pan = w.querySelector(".pg-sac-panneau");
@@ -170,7 +172,7 @@
       const sel = getSelection(); let t = "";
       if (sel && sel.rangeCount && String(sel).trim()) { const d = document.createElement("div"); d.appendChild(sel.getRangeAt(0).cloneContents()); t = texteLisible(d); }
       else if (selection) t = selection;
-      else t = texteLisible(document.getElementById("panneau") || document.getElementById("contenu"));
+      else t = texteLisible(document.getElementById("panneau") || document.getElementById("contenu") || document.querySelector("main") || document.body);
       selection = ""; voix.lire(t);
     };
     appliquer(); suivreMinuteur();
@@ -229,7 +231,7 @@
         <p><b>Le bon réflexe maintenant :</b> se tester. Fais le QCM ou les flashcards, puis reviens demain dans la <a href="#revision">🌱 Révision du jour</a>.</p>
         <button type="button" class="btn alt" id="pgRe">Recommencer</button></div></div>`;
       zone.querySelector("#pgRe").onclick = () => pasAPas(zone, cours, c, cle, 0);
-      zone.scrollIntoView({ block: "start" }); return;
+      zone.scrollIntoView({ block: "start" }); fete(zone.querySelector(".pg-fin"), 1 - fragiles.length / Math.max(1, cours.length), "Cours terminé ! 🎉"); return;
     }
     const x = cours[i], pct = Math.round(i / cours.length * 100);
     zone.innerHTML = `<div class="pg-etape">
@@ -411,7 +413,7 @@
         ${res.fragiles.length ? `<p>🤏 <b>${res.fragiles.length}</b> réponse${res.fragiles.length > 1 ? "s" : ""} fragile${res.fragiles.length > 1 ? "s" : ""} (juste mais en hésitant) : elles reviennent vite pour se consolider.</p>` : ""}
         <p class="note">Le meilleur moment pour la prochaine séance : <b>demain</b>. Dormir entre deux révisions aide ton cerveau à ranger ce que tu as appris.</p>
         <p><a class="btn" href="#revision">🧺 Voir mon potager</a> <a class="btn alt" href="#">Accueil</a></p></div></div>`;
-      main.focus({ preventScroll: true }); scrollTo(0, 0);
+      main.focus({ preventScroll: true }); scrollTo(0, 0); fete(main.querySelector(".pg-fin"), bien);
     };
     afficher();
   }
@@ -499,10 +501,68 @@
       <a class="card pg-tuile" href="#methodes"><img src="${KAME("salut")}" alt="" class="pg-tuile-ic"><span><b>🏡 La cabane des méthodes</b><span class="note">Comment bien apprendre + ton profil d'apprenti</span></span></a></div>`);
   }
 
+
+  /* =================================================================
+     5. 🎉 FÊTE DE FIN (fin d'un QCM, d'un texte à trous, d'une étude, des exercices…)
+     r = réussite entre 0 et 1. Pluie de feuilles/fleurs/fruits selon le score,
+     tampon en bois dans la carte, Ti Kamé qui vient féliciter. Rien si mode calme
+     (sauf le tampon et Ti Kamé, sans mouvement). Son seulement si activé dans Mes aides.
+     ================================================================= */
+  const MSG = [
+    [.9, "Récolte parfaite ! 🍒", ["Tu es une vraie star du potager !", "Parfait ! Même Ti Tangue est jaloux.", "Incroyable, tout est mûr !"]],
+    [.7, "Superbe ! 🌸", ["Ça fleurit de partout !", "Très beau travail, continue comme ça.", "Encore un petit effort et c'est la récolte !"]],
+    [.5, "Bien joué ! 🌿", ["Ça pousse ! Revois tes erreurs et tu vas fleurir.", "La moitié est déjà verte, bravo !", "Tu es sur le bon chemin."]],
+    [0, "Chaque graine compte 🌱", ["Les erreurs sont de l'engrais : relis la correction et réessaie demain.", "Pas grave ! C'est en se trompant qu'on apprend le mieux.", "Courage, on arrose et ça va pousser."]]
+  ];
+  function pluie(r) {
+    const n = r >= .9 ? 46 : r >= .7 ? 34 : r >= .5 ? 22 : 10;
+    const types = r >= .9 ? ["f", "fl", "fr", "et"] : r >= .7 ? ["f", "fl", "et"] : r >= .5 ? ["f", "fl"] : ["g"];
+    const z = document.createElement("div"); z.className = "pg-pluie"; z.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < n; i++) {
+      const t = types[i % types.length], e = document.createElement("span");
+      e.className = "pg-conf pg-c-" + t;
+      e.style.left = Math.random() * 100 + "vw"; e.style.animationDelay = (Math.random() * .9).toFixed(2) + "s";
+      e.style.setProperty("--d", (2.2 + Math.random() * 1.6).toFixed(2) + "s"); e.style.setProperty("--x", (Math.random() * 120 - 60).toFixed(0) + "px"); e.style.setProperty("--r", (Math.random() * 720 - 360).toFixed(0) + "deg");
+      e.style.setProperty("--h", ["#8cc977", "#79b866", "#f6b9c9", "#ffd770", "#e0453a", "#8fd0dd"][Math.floor(Math.random() * 6)]);
+      z.appendChild(e);
+    }
+    document.body.appendChild(z); setTimeout(() => z.remove(), 4800);
+  }
+  function son(r) {
+    if (!aides().son) return;
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    const notes = r >= .7 ? [523, 659, 784, 1047] : r >= .5 ? [523, 659, 784] : [392, 523];
+    notes.forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = "triangle"; o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+      const t = audio.currentTime + i * .13; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.start(t); o.stop(t + .55); });
+  }
+  function fete(carte, r, titre) {
+    r = Math.max(0, Math.min(1, +r || 0));
+    const [, t, phrases] = MSG.find(x => r >= x[0]), phrase = phrases[Math.floor(Math.random() * phrases.length)];
+    if (carte) {
+      carte.querySelectorAll(".pg-tampon").forEach(x => x.remove());
+      carte.classList.add("pg-fete-carte");
+      carte.insertAdjacentHTML("afterbegin", `<div class="pg-tampon pg-tampon-${r >= .7 ? "or" : r >= .5 ? "vert" : "bois"}" aria-hidden="true"><span>${r >= .9 ? "🍒" : r >= .7 ? "🌸" : r >= .5 ? "🌿" : "🌱"}</span><b>${r >= .9 ? "Parfait" : r >= .7 ? "Superbe" : r >= .5 ? "Bien" : "Courage"}</b></div>`);
+    }
+    if (!calme()) pluie(r);
+    son(r);
+    let k = document.getElementById("pgBravo");
+    if (k) k.remove();
+    k = document.createElement("div"); k.id = "pgBravo"; k.setAttribute("role", "status");
+    k.innerHTML = `<div class="pg-bravo-bulle"><b>${esc(titre || t)}</b><span>${esc(phrase)}</span></div><img src="${KAME(r >= .5 ? "victoire" : "salut")}" alt="Ti Kamé">`;
+    k.onclick = () => k.remove();
+    document.body.appendChild(k); clearTimeout(fete.t); fete.t = setTimeout(() => { k.classList.add("pg-part"); setTimeout(() => k.remove(), 600); }, 5200);
+  }
+
   window.Pedago = {
     init(outils) { A = outils; sac(); },
     page(main, nom) { voix.stop(); return nom === "revision" ? pageRevision(main) : pageMethodes(main); },
-    cours: coursOutils, accueil, quitter() { voix.stop(); }
+    cours: coursOutils, accueil, fete, quitter() { voix.stop(); }
   };
   appliquer();
+  /* modules de nature-justice/ : toutes les notes passent par saveResult() */
+  if (typeof window.saveResult === "function") {
+    const sr = window.saveResult;
+    window.saveResult = async function (kind, score, max) { const r = await sr.apply(this, arguments); try { fete(null, score / (max || 20)); } catch (e) {} return r; };
+    sac();
+  }
 })();
