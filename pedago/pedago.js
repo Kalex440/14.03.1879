@@ -199,6 +199,7 @@
     art.parentNode.insertBefore(barre, art);
     const zone = document.createElement("div"); zone.className = "pg-zone"; art.parentNode.insertBefore(zone, art.nextSibling);
     const cle = `etapes:${m.id}/${c.id}`;
+    const jeu = gamifier(art, cours, parties.filter(x => BAC.test(x.titre)), m, c);
     const modes = barre.querySelectorAll("[data-mode]");
     const choisir = mode => {
       if (mode === "ecouter") {
@@ -210,7 +211,7 @@
       }
       voix.stop(); const be = barre.querySelector("[data-mode=ecouter]"); delete be.dataset.lit; be.textContent = "🔊 Écouter";
       modes.forEach(b => { if (b.dataset.mode !== "ecouter") { b.classList.toggle("on", b.dataset.mode === mode); b.setAttribute("aria-pressed", b.dataset.mode === mode); } });
-      art.hidden = mode === "pas"; zone.innerHTML = "";
+      art.hidden = mode === "pas"; zone.innerHTML = ""; if (jeu) jeu.forEach(x => { x.hidden = mode === "pas"; });
       if (mode === "plan") planCours(zone, cours, art);
       if (mode === "pas") pasAPas(zone, cours, c, cle, 0);
     };
@@ -551,6 +552,86 @@
     k.innerHTML = `<div class="pg-bravo-bulle"><b>${esc(titre || t)}</b><span>${esc(phrase)}</span></div><img src="${KAME(r >= .5 ? "victoire" : "salut")}" alt="Ti Kamé">`;
     k.onclick = () => k.remove();
     document.body.appendChild(k); clearTimeout(fete.t); fete.t = setTimeout(() => { k.classList.add("pg-part"); setTimeout(() => k.remove(), 600); }, 5200);
+  }
+
+
+  /* =================================================================
+     6. 🏝️ COURS GAMIFIÉ (« Tout le cours ») : balade, notions à ramasser,
+     cadeaux-questions, coffre et timbre du chapitre. rs:gami:<m>/<c>, rs:coquillages.
+     ================================================================= */
+  const TROUVAILLES = ["un coquillage nacré 🐚", "une feuille dorée 🍂", "une graine de letchi 🌰", "un caillou qui brille 💎", "une plume de papangue 🪶", "une étoile de mer ⭐", "une fleur de vanille 🌼", "un petit champignon 🍄", "une pomme cannelle 🍏", "un ticket de bus de Saint-Denis 🎫"];
+  const CADEAU_SVG = `<svg viewBox="0 0 64 80" aria-hidden="true"><path d="M32 40C20 34 18 10 32 6c14 4 12 28 0 34z" fill="#f6b9c9" stroke="#d9849a" stroke-width="2"/><ellipse cx="27" cy="16" rx="3" ry="6" fill="#fff" opacity=".6"/><path d="M32 40q-3 8 0 16" fill="none" stroke="#8a5a34" stroke-width="1.5"/><rect x="16" y="54" width="32" height="22" rx="4" fill="#8cc977" stroke="#4f8a3b" stroke-width="2"/><rect x="13" y="50" width="38" height="8" rx="3" fill="#a3d68f" stroke="#4f8a3b" stroke-width="2"/><rect x="29" y="50" width="6" height="26" fill="#ffd770" stroke="#d6a93a" stroke-width="1.2"/><path d="M32 50c-6-8-14-6-10 0zM32 50c6-8 14-6 10 0z" fill="#ffd770" stroke="#d6a93a" stroke-width="1.5"/></svg>`;
+  const COFFRE = ouvert => `<svg viewBox="0 0 120 100" aria-hidden="true">${ouvert ? `<path d="M20 44L28 14h64l8 30z" fill="#a56a3c" stroke="#5a3a20" stroke-width="3"/><circle cx="46" cy="40" r="7" fill="#ffd770"/><circle cx="62" cy="36" r="8" fill="#ffe9a8"/><circle cx="76" cy="41" r="6" fill="#ffd770"/><path d="M40 30l4-9 4 9" fill="#f6b9c9"/>` : `<path d="M20 44q0-26 40-26t40 26z" fill="#a56a3c" stroke="#5a3a20" stroke-width="3"/>`}<rect x="18" y="44" width="84" height="46" rx="6" fill="#8a5a34" stroke="#5a3a20" stroke-width="3"/><rect x="18" y="56" width="84" height="6" fill="#ffd770"/><rect x="52" y="50" width="16" height="18" rx="3" fill="#ffd770" stroke="#c99a2e" stroke-width="2"/><circle cx="60" cy="58" r="2.5" fill="#5a3a20"/></svg>`;
+  const nbTimbres = () => { let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("rs:gami:") && (JSON.parse(localStorage.getItem(k)) || {}).t) n++; } } catch (e) {} return n; };
+  function coquillages(n) { const t = LS("coquillages", 0) + (n || 0); if (n) LSset("coquillages", t); return t; }
+  function petitPlus(el, txt) {
+    if (calme()) return; const r = el.getBoundingClientRect(), b = document.createElement("span");
+    b.className = "pg-plus"; b.textContent = txt; b.style.left = (r.left + r.width / 2) + "px"; b.style.top = (r.top) + "px"; document.body.appendChild(b); setTimeout(() => b.remove(), 1100);
+  }
+  function gamifier(art, cours, bacs, m, c) {
+    if (cours.length < 1) return null;
+    const cle = `gami:${m.id}/${c.id}`, st = Object.assign({ n: [], g: [], s: [], t: false }, LS(cle, {})), save = () => LSset(cle, st);
+    art.classList.add("pg-gami");
+    const bacNodes = new Set(bacs.flatMap(x => x.nodes)), haut = n => { while (n && n.parentNode !== art) n = n.parentNode; return n; };
+    /* 1. notions en gras = trésors à ramasser */
+    const cles = [];
+    art.querySelectorAll("strong").forEach(b => {
+      const t = b.textContent.trim(), k = t.toLowerCase();
+      if (!t || t.length > 60 || b.closest("a") || bacNodes.has(haut(b)) || cles.includes(k) || cles.length >= 24) return;
+      cles.push(k); b.classList.add("pg-tresor"); b.dataset.k = k; b.tabIndex = 0; b.setAttribute("role", "button");
+      const maj = () => { const pris = st.n.includes(k); b.classList.toggle("pris", pris); b.setAttribute("aria-label", (pris ? "Notion ramassée : " : "Ramasser la notion : ") + t); };
+      maj();
+      const prendre = () => { if (st.n.includes(k)) return; st.n.push(k); save(); coquillages(1); maj(); petitPlus(b, "🐚 +1"); barre(); };
+      b.onclick = prendre; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); prendre(); } };
+    });
+    /* 2. un cadeau-question à la fin de chaque partie */
+    const qs = c.qcm || [], cadeaux = [], pris = new Set();
+    const mots = t => new Set((t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{5,}/g) || []));
+    /* pour chaque partie : les questions du QCM classées par mots en commun avec la partie */
+    const ordre = cours.map(x => { const w = mots(x.nodes.map(n => n.textContent).join(" "));
+      return qs.map((q, j) => [j, [...mots(q.q + " " + q.o.filter(o => o.ok).map(o => o.t).join(" "))].filter(v => w.has(v)).length]).sort((a, b) => b[1] - a[1]).map(x => x[0]); });
+    if (qs.length) cours.forEach((x, i) => {
+      const fin = x.nodes[x.nodes.length - 1], d = document.createElement("div"); d.className = "pg-cadeau pg-ne-pas-lire"; fin.after(d); cadeaux.push(d);
+      const liste = ordre[i].filter(j => !pris.has(j)).concat(ordre[i]); if (liste.length) pris.add(liste[0]); let essai = 0;
+      const dessiner = () => {
+        if (st.g.includes(i)) { d.innerHTML = `<div class="pg-cadeau-ouvert"><span aria-hidden="true">🎁</span> Cadeau de la partie ${i + 1} ouvert : tu as trouvé <b>${TROUVAILLES[(i + c.id.length) % TROUVAILLES.length]}</b></div>`; return; }
+        d.innerHTML = `<button type="button" class="pg-cadeau-btn">${CADEAU_SVG}<span><b>Un cadeau s'est posé ici !</b><span class="note">Réponds à une petite question pour l'ouvrir.</span></span></button>`;
+        d.querySelector("button").onclick = question;
+      };
+      const question = () => {
+        const q = qs[liste[essai % liste.length]], o = shuffle(q.o);
+        d.innerHTML = `<div class="pg-cadeau-q"><p class="pg-type">🎁 Question cadeau</p><p><b>${A.md(q.q, true)}</b></p><div class="opts">${o.map((x, j) => `<button type="button" class="opt" data-j="${j}">${A.md(x.t, true)}</button>`).join("")}</div><div class="pg-act" aria-live="polite"></div></div>`;
+        d.querySelectorAll(".opt").forEach(bt => bt.onclick = () => {
+          const ch = o[bt.dataset.j]; d.querySelectorAll(".opt").forEach(y => { y.disabled = true; if (o[y.dataset.j].ok) y.classList.add("ok"); else if (y === bt) y.classList.add("ko"); });
+          const act = d.querySelector(".pg-act");
+          if (ch.ok) { st.g.push(i); save(); coquillages(3); petitPlus(bt, "🐚 +3"); act.innerHTML = `<p><b>✅ Bravo ! Le cadeau s'ouvre…</b></p>`; barre(); setTimeout(dessiner, calme() ? 300 : 1100); }
+          else { essai++; if (A.erreur) A.erreur(m.id + "/" + c.id, q.q); act.innerHTML = `<p><b>❌ Pas cette fois.</b> ${q.e ? A.md(q.e, true) : ""}</p><button type="button" class="btn alt sm">🔄 Une autre question</button>`; act.querySelector("button").onclick = question; }
+        });
+      };
+      dessiner();
+    });
+    /* 3. barre de balade (collante) + coffre */
+    const bal = document.createElement("div"); bal.className = "pg-balade card" + (cours.length > 8 ? " beaucoup" : ""); art.parentNode.insertBefore(bal, art);
+    const cof = document.createElement("section"); cof.className = "card pg-coffre"; art.after(cof);
+    function barre() {
+      const ok = st.s.length >= cours.length && st.n.length >= cles.length && st.g.length >= cadeaux.length, gagne = ok && !st.t;
+      if (gagne) { st.t = true; save(); coquillages(10); }
+      const i0 = Math.min(cours.length - 1, Math.max(-1, ...st.s));
+      bal.innerHTML = `<div class="pg-chemin" role="img" aria-label="Balade du cours : ${st.s.length} partie${st.s.length > 1 ? "s" : ""} lue${st.s.length > 1 ? "s" : ""} sur ${cours.length}">${cours.map((x, i) => `<span class="pg-etap${st.s.includes(i) ? " lu" : ""}" title="${esc(x.titre)}">${i === i0 ? `<img src="${KAME("salut")}" alt="">` : i + 1}</span>`).join('<span class="pg-pas"></span>')}<span class="pg-pas"></span><span class="pg-etap coffre${ok ? " lu" : ""}" title="Le coffre">${ok ? "🔓" : "🔒"}</span></div>
+        <div class="pg-mini" role="img" aria-label="${st.s.length} parties lues sur ${cours.length}"><span style="width:${Math.round(st.s.length / cours.length * 100)}%"></span><b>📖 ${st.s.length}/${cours.length}${ok ? " 🔓" : ""}</b></div>
+        <div class="pg-compteurs"><span title="Notions ramassées">🌟 ${st.n.length}/${cles.length}</span>${cadeaux.length ? `<span title="Cadeaux ouverts">🎁 ${st.g.length}/${cadeaux.length}</span>` : ""}<span title="Mes coquillages">🐚 ${coquillages()}</span></div>`;
+      cof.innerHTML = `<div class="pg-coffre-img">${COFFRE(ok)}</div><div><h2>${ok ? "Coffre ouvert ! 🎉" : "Le coffre du chapitre"}</h2>
+        ${ok ? `<div class="pg-timbre" style="--c:${esc(m.couleur)}"><span>${esc(m.icone)}</span><b>${esc(c.titre)}</b><small>Timbre gagné</small></div><p>Tu as ${nbTimbres()} timbre${nbTimbres() > 1 ? "s" : ""} dans ton carnet. Maintenant, teste-toi : <a href="#${esc(m.id)}/${esc(c.id)}/qcm">✅ QCM</a> ou <a href="#revision">🌱 Révision du jour</a>.</p>`
+          : `<p>Pour l'ouvrir et gagner le <b>timbre</b> de ce chapitre :</p><ul class="pg-coche"><li class="${st.s.length >= cours.length ? "ok" : ""}">📖 Lire toutes les parties (${st.s.length}/${cours.length})</li><li class="${st.n.length >= cles.length ? "ok" : ""}">🌟 Ramasser les notions en gras : touche-les (${st.n.length}/${cles.length})</li>${cadeaux.length ? `<li class="${st.g.length >= cadeaux.length ? "ok" : ""}">🎁 Ouvrir les cadeaux (${st.g.length}/${cadeaux.length})</li>` : ""}</ul>`}</div>`;
+      if (gagne) fete(cof, 1, "Coffre ouvert ! Timbre gagné 🏅");
+    }
+    /* 4. parties lues : quand la fin de la partie passe à l'écran */
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.pgPartie; if (!st.s.includes(i)) { st.s.push(i); save(); barre(); } io.unobserve(e.target); }), { rootMargin: "0px 0px -30% 0px" });
+      cours.forEach((x, i) => { const f = x.nodes[x.nodes.length - 1]; f.dataset.pgPartie = i; if (!st.s.includes(i)) io.observe(f); });
+    } else { cours.forEach((x, i) => { if (!st.s.includes(i)) st.s.push(i); }); save(); }
+    barre();
+    return [bal, cof];
   }
 
   window.Pedago = {
