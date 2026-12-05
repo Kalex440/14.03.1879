@@ -76,3 +76,33 @@ Constante d'Avogadro $N_A$ :: $6{,}02 \times 10^{23}\ \text{mol}^{-1}$
 Relation entre $n$ et $N$ :: $n = \dfrac{N}{N_A}$
 Relation entre $n$ et $m$ :: $n = \dfrac{m}{M}$
 Masse molaire $M$ :: Masse d'une mole d'entités, en $\text{g}\cdot\text{mol}^{-1}$
+
+## Textes à trous
+
+### Pourquoi la mole ?
+
+Les entités chimiques ([[atomes]], molécules, [[ions]]) sont minuscules : un verre d'eau contient environ $10^{25}$ [[molécules]]. Pour compter plus facilement, on les regroupe par paquets appelés [[moles]].
+
+### La constante d'Avogadro
+
+Une mole contient $6{,}02 \times 10^{23}$ [[entités]]. Ce nombre est la constante d'[[Avogadro]], notée [[N_A]], qui s'exprime en [[mol⁻¹]].
+
+### Nombre d'entités et quantité de matière
+
+La quantité de matière se note [[n]] et s'exprime en [[mol]]. Le nombre d'entités se note [[N]] et n'a pas d'[[unité]]. On les relie par $n = \dfrac{N}{N_A}$.
+
+### La masse molaire
+
+La [[masse molaire]] $M$ est la masse d'une [[mole]] d'entités. Elle s'exprime en [[g·mol⁻¹]]. Pour une molécule, on [[additionne]] les masses molaires atomiques.
+
+### Calculer M(H₂O)
+
+$M(\text{H}_2\text{O}) = 2 \times M(\text{H}) + M(\text{O})$. Avec $M(\text{H}) = $ [[1,0]] g·mol⁻¹ et $M(\text{O}) = $ [[16,0]] g·mol⁻¹, on trouve $M(\text{H}_2\text{O}) = $ [[18,0]] g·mol⁻¹.
+
+### De la masse à la quantité de matière
+
+On calcule $n = \dfrac{m}{M}$, où $m$ est la [[masse]] de l'échantillon en [[grammes]]. Pour $m = 36{,}0$ g d'eau : $n = \dfrac{36{,}0}{18{,}0} = $ [[2,00]] mol.
+
+### De la quantité de matière au nombre de molécules
+
+Pour retrouver le nombre de molécules, on [[multiplie]] : $N = n \times N_A$. Pour $2{,}00$ mol d'eau, $N = 2{,}00 \times 6{,}02 \times 10^{23} = $ [[1,20 × 10²⁴]] [[molécules]].

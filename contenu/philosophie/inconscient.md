@@ -367,6 +367,10 @@ Pour Sartre, l'inconscient est une forme de [[mauvaise foi]]. Pour Alain, l'inco
 
 Ricœur appelle Marx, Nietzsche et Freud les maîtres du [[soupçon]]. Pour se comprendre, le sujet doit faire un détour par l'[[interprétation]].
 
+### Les deux sens du mot
+
+Comme adjectif, inconscient veut dire sans [[conscience]] : les réflexes, les [[habitudes]]. Comme nom, l'inconscient de [[Freud]] est une partie active du psychisme, faite de désirs [[refoulés]], séparée de la conscience par une [[censure]].
+
 ## QCM
 
 ? Au sens freudien, l'inconscient est :

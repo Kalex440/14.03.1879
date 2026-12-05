@@ -298,3 +298,33 @@ Dérivée de $\sqrt{x}$ :: $\dfrac{1}{2\sqrt{x}}$
 Dérivée d'un produit $uv$ :: $u'v + uv'$
 Dérivée d'un quotient $\dfrac{u}{v}$ :: $\dfrac{u'v-uv'}{v^2}$
 $f' > 0$ sur un intervalle :: $f$ est croissante sur cet intervalle
+
+## Textes à trous
+
+### Le nombre dérivé
+
+Le [[taux d'accroissement]] de $f$ entre $a$ et $a+h$ est $\dfrac{f(a+h)-f(a)}{h}$. Si ce quotient tend vers un nombre réel quand $h$ tend vers [[0]], on dit que $f$ est [[dérivable]] en $a$ : ce nombre est le [[nombre dérivé]] de $f$ en $a$, noté $f'(a)$.
+
+### Tangente et coefficient directeur
+
+$f'(a)$ est le [[coefficient directeur]] de la [[tangente]] à la courbe au point d'[[abscisse]] $a$. Cette droite a pour équation $y = f'(a)(x-a)+$ [[f(a)]].
+
+### Dérivées usuelles (1)
+
+La dérivée d'une fonction constante $k$ est [[0]]. La dérivée de $x$ est [[1]]. La dérivée de $x^2$ est [[2x]].
+
+### Dérivées usuelles (2)
+
+La dérivée de $x^n$ est [[nx^(n-1)]]. La dérivée de $\dfrac{1}{x}$ est [[-1/x²]]. La dérivée de $\sqrt{x}$ est [[1/(2√x)]].
+
+### Opérations sur les dérivées
+
+La dérivée d'une [[somme]] est la somme des dérivées : $(u+v)'=u'+v'$. Pour un nombre $k$, $(ku)' = $ [[ku']]. Pour un [[produit]], $(uv)' = u'v+uv'$. Pour un [[quotient]], on divise par $v^2$.
+
+### Dérivée et variations
+
+Si $f'(x) > 0$ sur un intervalle, $f$ est [[croissante]] sur cet intervalle. Si $f'(x) < 0$, $f$ est [[décroissante]]. Si $f'$ s'annule en changeant de [[signe]] en $a$, $f$ admet un [[extremum]] en $a$.
+
+### Méthode : étudier les variations
+
+Pour étudier les variations de $f$, on calcule d'abord sa [[dérivée]] $f'(x)$. On cherche les valeurs où $f'$ s'[[annule]], puis on étudie le [[signe]] de $f'$. On résume tout dans un [[tableau de variations]].

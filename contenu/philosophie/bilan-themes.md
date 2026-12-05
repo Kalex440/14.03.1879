@@ -130,6 +130,26 @@ Le [[hasard]] désigne des événements non prévus, selon Cournot. La [[fatalit
 
 Pour [[Épictète]], il faut distinguer ce qui dépend de nous (nos jugements, nos désirs) et ce qui n'en [[dépend]] pas. Pour Nietzsche, l'[[amor fati]] consiste à aimer son destin au lieu de le subir. Pour Sartre, l'homme est condamné à être [[libre]].
 
+### Liberté : trois réponses
+
+Pour [[Descartes]], nous sentons que nous pouvons dire oui ou non : notre volonté est infinie. Pour [[Spinoza]], la liberté est une illusion : une [[pierre]] lancée croirait voler de son plein gré. Pour Sartre, accuser les circonstances, c'est la [[mauvaise foi]].
+
+### Fatalisme ou déterminisme ?
+
+« C'était écrit, je n'y peux rien » relève du [[fatalisme]]. « Si j'étudie, j'augmente mes chances de réussir » relève du [[déterminisme]] : mes [[actes]] font partie des causes. Dans la tragédie grecque, c'est la [[fatalité]] qui écrase le héros.
+
+### Destin subi ou destin construit
+
+Selon le vers de Cléanthe cité par [[Sénèque]], les destins conduisent celui qui [[consent]] et traînent celui qui résiste. Pour Bourdieu, l'[[école]] peut modifier le destin social. Pour Sartre, l'homme n'est rien d'autre que ce qu'il se [[fait]].
+
+### Le hasard : absence de cause ou ignorance ?
+
+Pour [[Cournot]], le hasard naît de la rencontre de séries causales [[indépendantes]]. Pour Laplace, il n'est que notre [[ignorance]] des causes. Pour Épicure, les atomes dévient légèrement : c'est le [[clinamen]].
+
+### Faire quelque chose du hasard
+
+[[Mallarmé]] écrit : « Un coup de [[dés]] jamais n'abolira le hasard. » Face à l'imprévu, la liberté peut en faire une [[occasion]] et créer un [[sens]] à partir d'une rencontre ou d'un échec.
+
 ## QCM
 
 ? Qui distingue ce qui dépend de nous de ce qui n'en dépend pas ?

@@ -245,6 +245,18 @@ Le [[fatalisme]] affirme que l'avenir est fixé quoi que nous fassions. Le [[dé
 
 Pour [[Nietzsche]], il ne suffit pas de supporter ce qui arrive : il faut l'aimer. Il appelle cela l'[[amor fati]], l'amour du [[destin]].
 
+### Les trois sens du mot liberté
+
+Le [[libre arbitre]] est le pouvoir de choisir sans y être contraint. La liberté [[politique]] consiste à agir sans être empêché, dans le cadre des lois. L'autonomie vient du grec *autos*, [[soi-même]], et *nomos*, la [[loi]].
+
+### Œdipe et l'argument paresseux
+
+Dans *Œdipe roi* de [[Sophocle]], c'est en [[fuyant]] la prédiction de l'oracle qu'Œdipe l'accomplit. L'[[argument paresseux]], rapporté par [[Cicéron]], dit qu'il est inutile d'appeler le médecin. Il est faux : appeler le [[médecin]] fait partie des causes de la guérison.
+
+### Laplace, Kant et Diderot
+
+Le [[démon]] de Laplace connaîtrait toutes les forces et pourrait prévoir tout l'avenir : c'est du déterminisme. Pour [[Kant]], obéir à ses penchants, c'est l'[[hétéronomie]]. Dans *Jacques le fataliste*, [[Diderot]] met le fatalisme à l'épreuve.
+
 ## QCM
 
 ? Qui écrit que l'homme est « condamné à être libre » ?

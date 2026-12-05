@@ -365,6 +365,10 @@ La Déclaration de [[1789]] affirme que les hommes naissent et demeurent libres 
 
 Pour Hegel, la peine rétablit le [[droit]] et honore le criminel comme être [[raisonnable]]. Pour Beccaria, ce qui dissuade, c'est la [[certitude]] de la peine. Foucault étudie le passage du supplice à la [[prison]].
 
+### Foucault et la paix perpétuelle
+
+Dans *Surveiller et punir*, [[Foucault]] montre que la punition passe du corps [[torturé]] au corps [[surveillé]] : la prison invente une [[discipline]]. [[Kant]] propose une fédération d'États et un droit à l'[[hospitalité]] universelle.
+
 ## QCM
 
 ? Le droit se distingue d'une simple règle de politesse parce que :

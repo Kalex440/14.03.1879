@@ -140,6 +140,26 @@ Pour [[Bachelard]], « l'opinion pense mal » : la science se construit [[contre
 
 Pour [[Popper]], une théorie est scientifique si elle est [[réfutable]] : on peut imaginer une expérience qui la montrerait fausse. Pour [[Kuhn]], la science connaît des changements de [[paradigme]], comme le passage de Ptolémée à Copernic. Quant à [[Hume]], il montre que l'[[induction]] ne garantit pas que le futur ressemblera au passé.
 
+### L'opinion
+
+L'[[opinion]] est un avis qu'on n'a pas [[vérifié]]. Pour Bachelard, elle pense mal : une idée toute faite qui empêche de penser scientifiquement est un [[obstacle]] épistémologique. La science se construit contre les évidences du [[sens commun]].
+
+### L'induction et le problème de Hume
+
+L'[[induction]] consiste à passer de cas [[particuliers]] observés à une loi [[générale]]. Mais pour [[Hume]], aucun nombre d'observations ne garantit que le [[futur]] ressemblera au passé.
+
+### La méthode expérimentale
+
+Selon [[Claude Bernard]], la méthode expérimentale suit quatre étapes : l'[[observation]], l'[[hypothèse]], l'[[expérience]] qui la teste, puis la [[conclusion]].
+
+### Les cygnes de Popper
+
+« Tous les cygnes sont blancs » : mille cygnes blancs ne le [[prouvent]] pas, mais un seul cygne [[noir]] suffit à le [[réfuter]]. Une théorie qui explique [[tout]], quoi qu'il arrive, n'est donc pas scientifique.
+
+### Réfutable ou non ?
+
+« L'eau pure bout à 100 °C sous 1 atmosphère » est [[réfutable]] : une expérience pourrait le contredire. « Tout ce qui arrive est voulu par le destin » n'est [[pas réfutable]]. Une théorie qui résiste aux tests n'est pas prouvée : elle est seulement [[corroborée]].
+
 ## QCM
 
 ? Selon Popper, une théorie est scientifique si :

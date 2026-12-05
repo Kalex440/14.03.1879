@@ -256,6 +256,18 @@ Pour [[Cournot]], le hasard est la rencontre de deux séries [[causales]] indép
 
 Pour Jacques [[Monod]], l'évolution repose sur des [[mutations]] aléatoires de l'ADN. La [[sélection]] naturelle trie ensuite ces variations : le [[hasard]] est donc objectif.
 
+### Les sens du mot destin
+
+Le destin vient du latin *destinare*, « [[fixer]], assigner ». Dans la mythologie grecque, les trois [[Moires]] filent et coupent le fil de la vie, et même [[Zeus]] ne peut défaire leur décision. Pour [[Leibniz]], Dieu a créé « le meilleur des mondes possibles » : c'est l'idée de [[Providence]].
+
+### Sartre et Nietzsche face au destin
+
+Pour [[Sartre]], il n'y a pas de destin écrit d'avance : ce qu'on appelle destin est un [[projet]] ou une excuse. Il reconnaît pourtant des limites de fait, la [[facticité]]. Pour [[Nietzsche]], il s'agit de « devenir ce que l'on [[est]] ».
+
+### Aristote, Poincaré, Pascal
+
+Pour [[Aristote]], un homme qui va au marché et y rencontre son [[débiteur]] par hasard vit une coïncidence non visée. [[Poincaré]] montre que de minuscules différences au départ rendent un phénomène [[imprévisible]]. Avec Fermat, [[Pascal]] fonde le calcul des [[probabilités]].
+
 ## QCM
 
 ? Les Moires, dans la mythologie grecque, sont :

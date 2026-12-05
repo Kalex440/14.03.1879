@@ -368,6 +368,10 @@ Tocqueville craint un pouvoir immense et [[tutélaire]] qui ne brise pas les vol
 
 Pour Marx, l'État est l'instrument de domination d'une [[classe]] sur une autre. Pour Nietzsche, l'État est le plus froid des [[monstres]] froids. Pour Arendt, le [[totalitarisme]] veut dominer toute la vie par l'idéologie et la [[terreur]].
 
+### Totalitarisme et État de droit
+
+Pour Hannah [[Arendt]], le [[totalitarisme]] écrase tout l'espace privé par la [[terreur]] et l'idéologie. Pour s'en protéger, l'État de [[droit]] soumet les gouvernants eux-mêmes aux [[lois]].
+
 ## QCM
 
 ? Selon Weber, l'État se définit par :

@@ -155,6 +155,26 @@ Pour étudier une fonction, on commence par son [[domaine]] de définition, puis
 
 La dérivée seconde $f''$ donne la convexité : si $f''\ge 0$ la fonction est [[convexe]] et la courbe est au-dessus de ses [[tangentes]]. Quand $f''$ change de signe, on a un point d'[[inflexion]]. Si $\lim_{x\to+\infty}f(x)=\ell$, la droite $y=\ell$ est une [[asymptote]] horizontale.
 
+### Parité
+
+$f$ est [[paire]] si $f(-x)=f(x)$ : sa courbe est symétrique par rapport à l'axe des [[ordonnées]]. $f$ est [[impaire]] si $f(-x)=-f(x)$ : sa courbe est symétrique par rapport à l'[[origine]].
+
+### Limites de l'exponentielle
+
+$\lim_{x\to+\infty}e^{x}=$ [[+∞]] et $\lim_{x\to-\infty}e^{x}=$ [[0]]. Par [[croissances comparées]], l'exponentielle l'emporte sur toute [[puissance]] de $x$ : $\lim_{x\to+\infty}x^{n}e^{-x}=0$.
+
+### Les trois asymptotes
+
+Si $\lim_{x\to a}f(x)=\pm\infty$, la droite $x=a$ est une asymptote [[verticale]]. Si $\lim_{x\to\pm\infty}f(x)=\ell$, la droite $y=\ell$ est une asymptote [[horizontale]]. Si $f(x)-(mx+p)$ tend vers $0$ en $+\infty$, la droite $y=mx+p$ est une asymptote [[oblique]].
+
+### Maximum, minimum, concavité
+
+Si $f'$ passe de $+$ à $-$ en $a$, $f(a)$ est un [[maximum]] local ; si elle passe de $-$ à $+$, c'est un [[minimum]] local. Si $f''\le 0$, $f$ est [[concave]] : la courbe est en [[dessous]] de ses tangentes.
+
+### Une unique solution
+
+Pour montrer que $f(x)=k$ a une unique solution sur $I$ : $f$ est [[continue]] et [[strictement]] croissante sur $I$, $f(a)<k<f(b)$, donc d'après le théorème des [[valeurs intermédiaires]], l'équation admet une unique [[solution]] sur $I$.
+
 ## Réponse libre
 
 ### Théorème des valeurs intermédiaires

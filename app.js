@@ -353,29 +353,58 @@
   }
 
   /* ---------- Textes à trous ---------- */
+  /* Règle de Kendji : 5 fautes (erreur ou case vide) sur l'ensemble des textes du chapitre → on recommence TOUT. */
+  const MAX_FAUTES = 5;
   function trous(p, m, c) {
-    p.innerHTML = `<p class="mut">Complète chaque texte avec les mots de la banque. Bonne réponse : <b>+1</b>, erreur : <b>−0,5</b>, case vide : 0.</p>` + c.trous.map((x, i) => {
+    let fautes = 0;
+    const carte = (x, i) => {
       const banque = shuffle(x.mots); let n = 0;
       const html = md(x.texte.replace(/\[\[(.+?)\]\]/g, () => `@@T${n++}@@`));
-      let k = 0;
-      return `<section class="card trou" data-i="${i}"><h2>${md(x.titre, true)}</h2>
+      return `<section class="card trou" data-i="${i}"><h2>${i + 1}. ${md(x.titre, true)}</h2>
         <p class="banque" aria-label="Banque de mots">${banque.map(w => `<span class="mot">${esc(w)}</span>`).join(" ")}</p>
-        <div class="tt">${html.replace(/@@T(\d+)@@/g, (mm, j) => `<select data-j="${j}" aria-label="Trou ${+j + 1}"><option value="">…</option>${banque.slice().sort().map(w => `<option>${esc(w)}</option>`).join("")}</select>`)}</div>
-        <button class="btn sm verif">Corriger</button> <button class="btn alt sm refaire">Recommencer</button><p class="res" aria-live="polite"></p></section>`;
-    }).join("");
+        <div class="tt">${html.replace(/@@T(\d+)@@/g, (mm, j) => `<select data-j="${j}" aria-label="Trou ${+j + 1}"><option value="">…</option>${[...new Set(banque)].sort().map(w => `<option>${esc(w)}</option>`).join("")}</select>`)}</div>
+        <button class="btn sm verif">Corriger</button><p class="res" aria-live="polite"></p></section>`;
+    };
+    p.innerHTML = `<p class="mut">Complète chaque texte avec les mots de la banque. Bonne réponse : <b>+1</b>, erreur : <b>−0,5</b>, case vide : 0.</p>
+      <div class="card trou-regle" role="status" aria-live="polite"><span>⚠️ <b>Règle</b> : ${MAX_FAUTES} fautes sur l'ensemble des ${c.trous.length} textes (erreur ou case vide) et tu recommences <b>tout</b>.</span>
+      <span class="trou-cpt"><b id="trFautes">0</b> / ${MAX_FAUTES} fautes <span class="trou-coeurs" aria-hidden="true"></span> · <b id="trFaits">0</b> / ${c.trous.length} textes</span></div>
+      <div id="trListe">${c.trous.map(carte).join("")}</div>`;
+    const maj = () => {
+      p.querySelector("#trFautes").textContent = Math.min(fautes, MAX_FAUTES);
+      p.querySelector("#trFaits").textContent = p.querySelectorAll(".trou.fait").length;
+      p.querySelector(".trou-coeurs").textContent = "🍎".repeat(Math.max(0, MAX_FAUTES - fautes)) + "🍂".repeat(Math.min(MAX_FAUTES, fautes));
+    };
+    const perdu = () => {
+      p.querySelectorAll(".trou select, .trou .verif").forEach(x => x.disabled = true);
+      const d = document.createElement("div"); d.className = "card trou-perdu"; d.setAttribute("role", "alert");
+      d.innerHTML = `<h2>🍂 ${MAX_FAUTES} fautes : on recommence tout !</h2><p>Pas de panique, c'est comme ça qu'on retient. Relis le cours (ou ses notions en gras), puis refais les ${c.trous.length} textes depuis le début.</p>
+        <p><button class="btn" id="trTout">🔁 Tout recommencer</button> <a class="btn alt" href="#${m.id}/${c.id}/cours">📖 Relire le cours</a></p>`;
+      p.querySelector(".trou-regle").after(d); d.scrollIntoView({ behavior: "smooth", block: "center" });
+      d.querySelector("#trTout").onclick = () => { trous(p, m, c); scrollTo(0, 0); };
+      window.Pedago && Pedago.fete(d, 0, "On recommence tout");
+    };
     p.querySelectorAll(".trou").forEach(sec => {
       const x = c.trous[sec.dataset.i];
       sec.querySelector(".verif").onclick = () => {
-        let pts = 0; const sels = [...sec.querySelectorAll("select")];
-        sels.forEach((sl, j) => { sl.classList.remove("ok", "ko"); if (!sl.value) return;
-          const bon = norm(sl.value) === norm(x.mots[j]); sl.classList.add(bon ? "ok" : "ko"); pts += bon ? 1 : -.5; if (!bon) sl.title = "Réponse : " + x.mots[j]; });
+        let pts = 0, ici = 0; const sels = [...sec.querySelectorAll("select")];
+        sels.forEach((sl, j) => { sl.classList.remove("ok", "ko"); sl.disabled = true;
+          if (!sl.value) { ici++; sl.classList.add("ko"); sl.insertAdjacentHTML("afterend", `<span class="corrige"> (${esc(x.mots[j])})</span>`); return; }
+          const bon = norm(sl.value) === norm(x.mots[j]); sl.classList.add(bon ? "ok" : "ko"); pts += bon ? 1 : -.5;
+          if (!bon) { ici++; sl.title = "Réponse : " + x.mots[j]; sl.insertAdjacentHTML("afterend", `<span class="corrige"> (${esc(x.mots[j])})</span>`); } });
         const note = Math.max(0, pts) / sels.length * 20;
-        sec.querySelector(".res").innerHTML = `<b>${Math.round(note * 10) / 10} / 20</b> — ${sels.filter(s => s.classList.contains("ok")).length} bonne(s) réponse(s) sur ${sels.length}. Les erreurs sont en rouge : survole-les pour voir la réponse.`;
-        sels.forEach((sl, j) => { if (sl.classList.contains("ko")) sl.insertAdjacentHTML("afterend", `<span class="corrige"> (${esc(x.mots[j])})</span>`); });
+        fautes += ici; sec.classList.add("fait"); sec.querySelector(".verif").disabled = true;
+        sec.querySelector(".res").innerHTML = `<b>${Math.round(note * 10) / 10} / 20</b> — ${sels.length - ici} bonne(s) réponse(s) sur ${sels.length}${ici ? `, <b>${ici} faute${ici > 1 ? "s" : ""}</b> (en rouge, la bonne réponse est en vert)` : " : aucune faute !"}.`;
+        maj();
+        if (fautes >= MAX_FAUTES) return perdu();
         window.Pedago && Pedago.fete(sec, note / 20);
+        if (p.querySelectorAll(".trou.fait").length === c.trous.length) {
+          const d = document.createElement("div"); d.className = "card trou-gagne"; d.setAttribute("role", "status");
+          d.innerHTML = `<h2>🌟 Les ${c.trous.length} textes sont faits avec ${fautes} faute${fautes > 1 ? "s" : ""} !</h2><p>Bravo, tu es resté(e) sous la barre des ${MAX_FAUTES} fautes.</p><p><button class="btn alt" id="trTout">🔁 Recommencer pour faire 0 faute</button></p>`;
+          p.querySelector("#trListe").after(d); d.querySelector("#trTout").onclick = () => { trous(p, m, c); scrollTo(0, 0); };
+        }
       };
-      sec.querySelector(".refaire").onclick = () => trous(p, m, c);
     });
+    maj();
   }
   const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
