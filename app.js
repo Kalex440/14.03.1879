@@ -352,6 +352,11 @@
     }));
   }
 
+  /* menus du chapitre : se ferment quand on clique (ou touche) à côté, ou avec Échap */
+  const fermerMenus = () => document.querySelectorAll(".menuchap .ngroup.open").forEach(x => { x.classList.remove("open"); x.firstElementChild.setAttribute("aria-expanded", "false"); });
+  document.addEventListener("pointerdown", e => { if (!e.target.closest(".menuchap .ngroup")) fermerMenus(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fermerMenus(); });
+
   /* ---------- Textes à trous ---------- */
   /* Règle de Kendji : 5 fautes (erreur ou case vide) sur l'ensemble des textes du chapitre → on recommence TOUT. */
   const MAX_FAUTES = 5;
