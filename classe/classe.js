@@ -118,7 +118,7 @@ window.Classe = (function () {
     const u = new SpeechSynthesisUtterance(txt.replace(/[*_$`#«»]/g, "").slice(0, 1500));
     u.lang = "fr-FR"; u.rate = 1;
     const vs = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang));
-    const v = vs.find(v => v.localService) || vs[0]; if (v) u.voice = v;
+    const v = (window.Pedago && Pedago.voix()) || vs.find(v => v.localService) || vs[0]; if (v) { u.voice = v; u.lang = v.lang; } u.rate = .95;
     u.onstart = () => animer(true); u.onend = u.onerror = () => animer(false);
     speechSynthesis.speak(u);
   }

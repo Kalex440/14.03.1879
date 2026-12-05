@@ -212,3 +212,7 @@ html.pg-calme .pg-cadeau-btn svg{animation:none}
 .pg-mini b{position:relative;display:block;text-align:center;line-height:26px;font-size:13px;color:#3d2e22}
 .pg-balade.beaucoup .pg-chemin{display:none}.pg-balade.beaucoup .pg-mini{display:block}
 @media (max-width:560px){.pg-balade .pg-chemin{display:none}.pg-balade .pg-mini{display:block}.pg-balade{flex-wrap:nowrap}}
+.pg-voix select{max-width:150px}
+.pg-astuce{font-size:13.5px;padding:4px 0 8px;border-top:2px dashed var(--cz-trait,#ead9bd)}
+.pg-astuce summary{cursor:pointer;font-weight:700;padding-top:6px}
+.pg-astuce p{margin:.4em 0}

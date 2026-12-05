@@ -194,7 +194,7 @@ window.Bac = (() => {
       <div class="chips" role="group" aria-label="Vitesse">${[0.8, 1, 1.2].map(v => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === vit}">${v === 1 ? "Normal" : v < 1 ? "Lent" : "Rapide"}</button>`).join("")}</div>
       <ol class="ec">${parts.map((x, j) => `<li><button type="button" class="btn alt sm" data-p="${j}">▶️ Écouter</button> ${H.md(x.titre, true)}</li>`).join("")}</ol>
       <p><button type="button" class="btn" data-p="tout">▶️ Tout écouter</button> <button type="button" class="btn alt" id="ecPause">⏸️ Pause</button> <button type="button" class="btn alt" id="ecStop">⏹️ Arrêter</button></p></div>`;
-    const dire = txt => { S.cancel(); const u = new SpeechSynthesisUtterance(oral(txt)); u.lang = "fr-FR"; u.rate = vit; const fr = S.getVoices().filter(v => /^fr/i.test(v.lang)), v = fr.find(v => v.localService) || fr[0]; if (v) u.voice = v; S.speak(u); };
+    const dire = txt => { S.cancel(); const u = new SpeechSynthesisUtterance(oral(txt)); u.lang = "fr-FR"; u.rate = vit; const fr = S.getVoices().filter(v => /^fr/i.test(v.lang)), v = (window.Pedago && Pedago.voix()) || fr.find(v => v.localService) || fr[0]; if (v) { u.voice = v; u.lang = v.lang; } S.speak(u); };
     z.querySelectorAll("[data-p]").forEach(b => b.onclick = () => dire(b.dataset.p === "tout" ? H.c.cours : parts[+b.dataset.p].texte));
     z.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { vit = +b.dataset.v; H.store.set("bac:vitesse", vit); z.querySelectorAll("[data-v]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
     z.querySelector("#ecPause").onclick = e => { if (S.paused) { S.resume(); e.target.textContent = "⏸️ Pause"; } else { S.pause(); e.target.textContent = "▶️ Reprendre"; } };

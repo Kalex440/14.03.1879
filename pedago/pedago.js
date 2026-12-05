@@ -48,24 +48,28 @@
   }
 
   /* ---------- lecture à voix haute (voix installées sur l'appareil seulement) ---------- */
+  /* La meilleure voix française de l'appareil : « Premium », « Améliorée », « Natural »… d'abord.
+     Une voix « en ligne » (le texte part chez Google ou Microsoft) seulement si l'élève l'a choisie lui-même. */
+  const noteVoix = v => (/premium/i.test(v.name) ? 6 : 0) + (/enhanced|am[ée]lior|natural|neural|naturelle/i.test(v.name) ? 4 : 0) + (/am[ée]lie|thomas|audrey|aur[ée]lie|denise|henri|vivienne|remy|eloise/i.test(v.name) ? 1 : 0) + (/fr-FR/i.test(v.lang) ? 1 : 0) + (/compact|eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley/i.test(v.name) ? -4 : 0);
+  const voixFr = () => ("speechSynthesis" in window ? speechSynthesis.getVoices() : []).filter(v => /^fr/i.test(v.lang)).sort((a, b) => (b.localService - a.localService) || noteVoix(b) - noteVoix(a));
   const voix = {
     v: null,
     choisir() {
       if (!("speechSynthesis" in window)) return null;
-      const fr = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang) && v.localService);
-      return (this.v = fr.find(v => /fr-FR/i.test(v.lang)) || fr[0] || null);
+      const toutes = voixFr(), nom = LS("voixNom", ""), perso = toutes.find(v => v.name === nom && (v.localService || LS("voixEnLigne", false)));
+      return (this.v = perso || toutes.find(v => v.localService) || null);
     },
     lire(texte, fin) {
       this.stop(); const v = this.choisir();
       if (!v) { alerteDouce("🔇 Aucune voix française installée sur cet appareil. Sur iPhone/iPad : Réglages › Accessibilité › Contenu énoncé › Voix. Sur Windows : Paramètres › Heure et langue › Voix."); return false; }
       const morceaux = texte.replace(/\s+/g, " ").match(/[^.!?;:]+[.!?;:]*\s*/g) || [texte];
-      const vit = LS("voixVit", 1);
-      morceaux.forEach((m, i) => { const u = new SpeechSynthesisUtterance(m.trim()); u.voice = v; u.lang = v.lang; u.rate = vit; if (i === morceaux.length - 1 && fin) u.onend = fin; speechSynthesis.speak(u); });
+      const vit = LS("voixVit", .95);
+      morceaux.forEach((m, i) => { const u = new SpeechSynthesisUtterance(m.trim()); u.voice = v; u.lang = v.lang; u.rate = vit; u.pitch = 1; if (i === morceaux.length - 1 && fin) u.onend = fin; speechSynthesis.speak(u); });
       return true;
     },
     stop() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
   };
-  if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => voix.choisir(); }
+  if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => voix.choisir()); }
   /* formules : on les lit « à la française » à partir du code LaTeX caché par KaTeX */
   function parler(t) {
     for (let i = 0; i < 4; i++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, " $1 sur $2 ").replace(/\\sqrt\{([^{}]*)\}/g, " racine de $1 ");
@@ -148,7 +152,9 @@
         <label class="pg-ligne"><span>🍃 <b>Mode calme</b><small>coupe les animations et les décors qui distraient</small></span><input type="checkbox" class="pg-inter" data-a="calme"></label>
         <label class="pg-ligne"><span>🔔 <b>Petits sons de fête</b><small>une mélodie douce à la fin d'un exercice</small></span><input type="checkbox" class="pg-inter" data-a="son"></label>
         <div class="pg-ligne"><span>🔊 <b>Écouter</b><small>sélectionne un texte (ou rien pour la page), puis appuie</small></span><span><button type="button" class="btn sm" id="pgLire">🔊 Lire</button> <button type="button" class="btn alt sm" id="pgStop" aria-label="Arrêter la lecture">⏹</button></span></div>
-        <div class="pg-ligne"><span>🐢 Vitesse de la voix</span><select id="pgVit" aria-label="Vitesse de la voix"><option value="0.8">lente</option><option value="1">normale</option><option value="1.2">rapide</option></select></div>
+        <div class="pg-ligne pg-voix"><span>🗣️ <b>Voix</b><small id="pgVoixInfo">la plus naturelle de ton appareil</small></span><span><select id="pgVoixSel" aria-label="Choisir la voix"></select> <button type="button" class="btn alt sm" id="pgTest" aria-label="Tester la voix">▶</button></span></div>
+        <details class="pg-astuce"><summary>Une voix plus naturelle ?</summary><p><b>iPhone / iPad</b> : Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis télécharge <b>Amélie</b> ou <b>Thomas</b> en version <b>Premium</b> ou <b>Améliorée</b>. Elle apparaîtra ici.</p><p><b>Windows</b> : Paramètres › Heure et langue › Voix › Ajouter des voix › Français. Avec <b>Edge</b>, tu peux aussi choisir ci-dessus une voix 🌐 <b>en ligne</b> (Denise, Henri…), très naturelle, mais le texte lu passe alors par Microsoft.</p></details>
+        <div class="pg-ligne"><span>🐢 Vitesse de la voix</span><select id="pgVit" aria-label="Vitesse de la voix"><option value="0.8">lente</option><option value="0.95">normale</option><option value="1.15">rapide</option></select></div>
         <div class="pg-ligne"><span>⏳ <b>Minuteur</b><small>travail concentré puis 5 min de pause</small></span><span><button type="button" class="btn alt sm" data-min="15">15 min</button> <button type="button" class="btn alt sm" data-min="25">25 min</button></span></div>
         <div class="pg-ligne"><span>🫧 <b>Respirer 1 minute</b><small>contre le stress avant un contrôle</small></span><button type="button" class="btn alt sm" id="pgRespi">Go</button></div>
         <p class="pg-liens"><a href="${BASE}../#methodes">🏡 La cabane des méthodes</a> · <a href="${BASE}../#revision">🌱 Révision du jour</a></p>
@@ -163,8 +169,17 @@
     pan.querySelectorAll("input[data-a]").forEach(x => x.onchange = () => reglerAides({ [x.dataset.a]: x.checked }));
     pan.querySelectorAll("[data-min]").forEach(x => x.onclick = () => { lancerMinuteur(+x.dataset.min); ouvrir(false); });
     pan.querySelector("#pgRespi").onclick = () => { ouvrir(false); respirer(); };
-    const vit = pan.querySelector("#pgVit"); vit.value = String(LS("voixVit", 1)); vit.onchange = () => LSset("voixVit", +vit.value);
+    const vit = pan.querySelector("#pgVit"); vit.value = String(LS("voixVit", .95)); if (!vit.value) vit.value = "0.95"; vit.onchange = () => LSset("voixVit", +vit.value);
     pan.querySelector("#pgStop").onclick = () => voix.stop();
+    const sel = pan.querySelector("#pgVoixSel"), info = pan.querySelector("#pgVoixInfo");
+    const remplir = () => {
+      const l = voixFr(), cur = voix.choisir();
+      sel.innerHTML = l.length ? l.map(v => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? " selected" : ""}>${v.localService ? "" : "🌐 "}${esc(v.name.replace(/^Microsoft |^Google /, "").replace(/ - French.*| Online.*/i, ""))}${v.localService ? "" : " (en ligne)"}</option>`).join("") : `<option>aucune voix française</option>`;
+      info.textContent = !cur ? "aucune voix française sur cet appareil" : cur.localService ? "installée sur ton appareil : rien n'est envoyé" : "🌐 en ligne : le texte lu passe par " + (/google/i.test(cur.name) ? "Google" : "Microsoft");
+    };
+    remplir(); if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", remplir);
+    sel.onchange = () => { const v = voixFr().find(x => x.name === sel.value); if (!v) return; if (!v.localService) LSset("voixEnLigne", true); LSset("voixNom", v.name); remplir(); };
+    pan.querySelector("#pgTest").onclick = () => voix.lire("Bonjour ! Je suis la voix qui va te lire le cours. On révise ensemble, tranquillement.");
     let selection = "";
     document.addEventListener("selectionchange", () => { const s = String(getSelection() || "").trim(); if (s && !pan.contains(getSelection().anchorNode)) selection = s; });
     pan.querySelector("#pgLire").onmousedown = e => e.preventDefault();
@@ -637,7 +652,7 @@
   window.Pedago = {
     init(outils) { A = outils; sac(); },
     page(main, nom) { voix.stop(); return nom === "revision" ? pageRevision(main) : pageMethodes(main); },
-    cours: coursOutils, accueil, fete, quitter() { voix.stop(); }
+    cours: coursOutils, accueil, fete, voix: () => voix.choisir(), quitter() { voix.stop(); }
   };
   appliquer();
   /* modules de nature-justice/ : toutes les notes passent par saveResult() */
