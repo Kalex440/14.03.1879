@@ -127,9 +127,11 @@ function hostNext(){
 }
 function hostAnswer(p, d){
   if (L.phase !== "q" || d.i !== L.qi || p.ans[L.qi]) return;
-  const ms = Math.min(L.dur * 1000, Math.max(0, +d.ms || 0)), q = L.qs[L.qi], ok = +d.k === q.a;
+  const k = +d.k; if (!(k >= 0 && k <= 3 && Number.isInteger(k))) return;
+  /* chrono mesuré par l'hôte (1,5 s de marge réseau) : un joueur ne peut plus s'inventer un temps de réponse de 0 ms */
+  const ms = Math.min(L.dur * 1000, Math.max(0, +d.ms || 0, performance.now() - L.t0 - 1500)), q = L.qs[L.qi], ok = k === q.a;
   const gain = L.mode === "solo" ? (ok ? Math.round(1000 * (1 - ms / (L.dur * 1000) / 2)) : -250) : 0;
-  p.ans[L.qi] = {k: +d.k, ok, gain}; p.score += gain; if (ok) p.good++;
+  p.ans[L.qi] = {k, ok, gain}; p.score += gain; if (ok) p.good++;
   const got = online().filter(x => x.ans[L.qi]).length;
   const votes = [0, 0, 0, 0]; online().forEach(x => { if (x.ans[L.qi]) votes[x.ans[L.qi].k]++; });
   bcast({t: "prog", got, total: online().length, votes: L.mode === "coop" ? votes : null});
@@ -194,8 +196,17 @@ function sendAnswer(d){ if (L.role === "host") hostAnswer(L.players.host, d); el
 
 /* ======================= AFFICHAGE COMMUN (hôte et invités) ======================= */
 function heartsHTML(h){ return Array.from({length: HEARTS}, (_, i) => `<span class="heart ${i < h ? "" : "lost"}">❤</span>`).join(""); }
+/* tout nombre reçu de l'hôte est forcé en vrai nombre : un hôte malveillant ne peut pas glisser du HTML à la place d'un score */
+const CHAMPS_NUM = ["n", "team", "left", "got", "total", "delay", "teamGood", "played", "nq", "dur", "score", "good", "correct", "hearts", "i"];
+function nombres(o){
+  if (Array.isArray(o)) return o.map(nombres);
+  if (!o || typeof o !== "object") return o;
+  const r = {}; for (const [k, v] of Object.entries(o)) r[k] = CHAMPS_NUM.includes(k) ? (Number(v) || 0) : (k === "votes" && Array.isArray(v)) ? v.map(x => Number(x) || 0) : (k === "code" ? String(v).replace(/[^A-Za-z0-9-]/g, "") : nombres(v));
+  return r;
+}
 function onMsg(d){
   if (!d || typeof d !== "object") return;
+  d = nombres(d);
   const host = L.role === "host";
   if (d.t === "deny"){ const m = d.why, code = L.code; try { L.peer.destroy(); } catch(e){} L = {role: null}; renderDirect(code); $("#jMsg").textContent = m; return; }
   if (d.t === "wait"){ L.phase = "wait"; lv(`<div class="stage pstage"><div class="bigemoji spin">⏳</div><h2>${esc(d.msg)}</h2></div>`); }

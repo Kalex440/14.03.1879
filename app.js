@@ -607,7 +607,17 @@
       <p class="mut">Colle ici le texte des e-mails reçus (un ou plusieurs, à la suite). Le site repère la ligne « DONNEES: » de chaque élève et calcule les erreurs les plus fréquentes et le classement par XP. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
       <textarea id="bIn" rows="8" style="width:100%" placeholder="Colle les e-mails ici…"></textarea><button class="btn" id="bGo" type="button">Calculer le bilan</button></div><div id="bOut"></div>`;
     main.querySelector("#bGo").onclick = () => {
-      const eleves = {}; [...main.querySelector("#bIn").value.matchAll(/DONNEES:([A-Za-z0-9+/=]+)/g)].forEach(x => { try { const d = JSON.parse(decodeURIComponent(escape(atob(x[1])))); eleves[d.p + "|" + d.a] = d; } catch (e) {} });
+      /* les données viennent d'élèves : on ne garde que des textes courts et de vrais nombres (pas de HTML caché, pas de niveau impossible) */
+      const num = (v, max) => Math.max(0, Math.min(max, Number(v) || 0)), txt = (v, n) => String(v == null ? "" : v).slice(0, n);
+      const propreBilan = d => {
+        if (!d || typeof d !== "object") return null;
+        const nvMax = window.Jeu ? Jeu.NIVEAUX.length : 50;
+        return { p: txt(d.p, 30), a: txt(d.a, 30),
+          x: d.x && typeof d.x === "object" ? { xp: Math.round(num(d.x.xp, 1e6)), nv: Math.max(1, Math.round(num(d.x.nv, nvMax))), b: Math.round(num(d.x.b, 999)), sr: Math.round(num(d.x.sr, 3650)) } : null,
+          n: (Array.isArray(d.n) ? d.n : []).slice(0, 500).filter(Array.isArray).map(([c, t, n]) => [txt(c, 80), txt(t, 30), num(n, 20)]),
+          e: (Array.isArray(d.e) ? d.e : []).slice(0, 30).filter(Array.isArray).map(([c, q, n]) => [txt(c, 80), txt(q, 300), Math.round(num(n, 999))]) };
+      };
+      const eleves = {}; [...main.querySelector("#bIn").value.matchAll(/DONNEES:([A-Za-z0-9+/=]+)/g)].forEach(x => { try { const d = propreBilan(JSON.parse(decodeURIComponent(escape(atob(x[1]))))); if (d) eleves[d.p + "|" + d.a] = d; } catch (e) {} });
       const L = Object.values(eleves), N = L.length, out = main.querySelector("#bOut");
       if (!N) { out.innerHTML = `<div class="card"><p class="lerr">Aucune donnée trouvée. Colle le texte complet des e-mails (la ligne « DONNEES: » doit y être).</p></div>`; return; }
       const err = {}; L.forEach(d => d.e.forEach(([c, q, n]) => { const k = c + "||" + q; (err[k] = err[k] || { c, q, n: 0, el: 0 }); err[k].n += n; err[k].el++; }));
