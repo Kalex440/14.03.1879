@@ -52,22 +52,53 @@
      Une voix « en ligne » (le texte part chez Google ou Microsoft) seulement si l'élève l'a choisie lui-même. */
   const noteVoix = v => (/premium/i.test(v.name) ? 6 : 0) + (/enhanced|am[ée]lior|natural|neural|naturelle/i.test(v.name) ? 4 : 0) + (/am[ée]lie|thomas|audrey|aur[ée]lie|denise|henri|vivienne|remy|eloise/i.test(v.name) ? 1 : 0) + (/fr-FR/i.test(v.lang) ? 1 : 0) + (/compact|eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley/i.test(v.name) ? -4 : 0);
   const voixFr = () => ("speechSynthesis" in window ? speechSynthesis.getVoices() : []).filter(v => /^fr/i.test(v.lang)).sort((a, b) => (b.localService - a.localService) || noteVoix(b) - noteVoix(a));
+  /* 🦎 Voix de Ti Kamé : chaque phrase des cours est enregistrée à l'avance (contenu/voix/<empreinte>.mp3, même voix que les podcasts).
+     Une phrase sans enregistrement (cours modifié, texte sélectionné…) est lue par la voix de l'appareil. */
+  const hache = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); };
+  const decoupe = t => (t.replace(/\s+/g, " ").match(/[^.!?;:]+[.!?;:]*\s*/g) || [t]).map(x => x.trim()).filter(Boolean);
+  const DOSV = BASE + "../contenu/voix/";
+  let kameSet = null, kameP = null;
+  const kameListe = () => kameP || (kameP = fetch(DOSV + "index.json").then(r => r.ok ? r.json() : []).catch(() => []).then(a => (kameSet = new Set(a))));
+  const voixKame = () => LS("voixMode", "kame") === "kame";
   const voix = {
-    v: null,
+    v: null, jeton: 0, el: null,
+    async kame(morceaux, fin, j) {
+      const liste = await kameListe(); const el = this.el;
+      const vit = Math.max(.6, Math.min(1.6, LS("voixVit", .95) / .95));
+      for (let i = 0; i < morceaux.length; i++) {
+        if (j !== this.jeton) return;
+        const m = morceaux[i], h = hache(m), suiv = morceaux[i + 1];
+        if (suiv && liste.has(hache(suiv))) fetch(DOSV + hache(suiv) + ".mp3").catch(() => {});
+        if (liste.has(h)) {
+          await new Promise(ok => { el.onended = el.onerror = ok; el.src = DOSV + h + ".mp3"; el.playbackRate = vit; const pr = el.play(); if (pr) pr.catch(ok); });
+        } else {
+          const v = this.choisir(); if (!v) continue;
+          await new Promise(ok => { const u = new SpeechSynthesisUtterance(m); u.voice = v; u.lang = v.lang; u.rate = LS("voixVit", .95); u.onend = u.onerror = ok; speechSynthesis.speak(u); });
+        }
+      }
+      if (j === this.jeton && fin) fin();
+    },
     choisir() {
       if (!("speechSynthesis" in window)) return null;
       const toutes = voixFr(), nom = LS("voixNom", ""), perso = toutes.find(v => v.name === nom && (v.localService || LS("voixEnLigne", false)));
       return (this.v = perso || toutes.find(v => v.localService) || null);
     },
     lire(texte, fin) {
-      this.stop(); const v = this.choisir();
+      this.stop();
+      if (voixKame() && "Audio" in window) {
+        /* on « débloque » le lecteur pendant le clic (obligatoire sur iPhone), puis on enchaîne les phrases */
+        if (!this.el) this.el = new Audio();
+        this.el.src = DOSV + "silence.mp3"; const pr = this.el.play(); if (pr) pr.catch(() => {});
+        this.kame(decoupe(texte), fin, this.jeton); return true;
+      }
+      const v = this.choisir();
       if (!v) { alerteDouce("🔇 Aucune voix française installée sur cet appareil. Sur iPhone/iPad : Réglages › Accessibilité › Contenu énoncé › Voix. Sur Windows : Paramètres › Heure et langue › Voix."); return false; }
       const morceaux = texte.replace(/\s+/g, " ").match(/[^.!?;:]+[.!?;:]*\s*/g) || [texte];
       const vit = LS("voixVit", .95);
       morceaux.forEach((m, i) => { const u = new SpeechSynthesisUtterance(m.trim()); u.voice = v; u.lang = v.lang; u.rate = vit; u.pitch = 1; if (i === morceaux.length - 1 && fin) u.onend = fin; speechSynthesis.speak(u); });
       return true;
     },
-    stop() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+    stop() { this.jeton++; if (this.el) { this.el.onended = this.el.onerror = null; this.el.pause(); } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
   };
   if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => voix.choisir()); }
   /* formules : on les lit « à la française » à partir du code LaTeX caché par KaTeX */
@@ -173,13 +204,13 @@
     pan.querySelector("#pgStop").onclick = () => voix.stop();
     const sel = pan.querySelector("#pgVoixSel"), info = pan.querySelector("#pgVoixInfo");
     const remplir = () => {
-      const l = voixFr(), cur = voix.choisir();
-      sel.innerHTML = l.length ? l.map(v => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? " selected" : ""}>${v.localService ? "" : "🌐 "}${esc(v.name.replace(/^Microsoft |^Google /, "").replace(/ - French.*| Online.*/i, ""))}${v.localService ? "" : " (en ligne)"}</option>`).join("") : `<option>aucune voix française</option>`;
-      info.textContent = !cur ? "aucune voix française sur cet appareil" : cur.localService ? "installée sur ton appareil : rien n'est envoyé" : "🌐 en ligne : le texte lu passe par " + (/google/i.test(cur.name) ? "Google" : "Microsoft");
+      const l = voixFr(), cur = voix.choisir(), k = voixKame();
+      sel.innerHTML = `<option value="__kame"${k ? " selected" : ""}>🦎 Ti Kamé (la voix des podcasts)</option>` + (l.length ? l.map(v => `<option value="${esc(v.name)}"${!k && cur && v.name === cur.name ? " selected" : ""}>${v.localService ? "" : "🌐 "}${esc(v.name.replace(/^Microsoft |^Google /, "").replace(/ - French.*| Online.*/i, ""))}${v.localService ? "" : " (en ligne)"}</option>`).join("") : "");
+      info.textContent = k ? "enregistrée sur ce site : rien n'est envoyé" : !cur ? "aucune voix française sur cet appareil" : cur.localService ? "installée sur ton appareil : rien n'est envoyé" : "🌐 en ligne : le texte lu passe par " + (/google/i.test(cur.name) ? "Google" : "Microsoft");
     };
     remplir(); if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", remplir);
-    sel.onchange = () => { const v = voixFr().find(x => x.name === sel.value); if (!v) return; if (!v.localService) LSset("voixEnLigne", true); LSset("voixNom", v.name); remplir(); };
-    pan.querySelector("#pgTest").onclick = () => voix.lire("Bonjour ! Je suis la voix qui va te lire le cours. On révise ensemble, tranquillement.");
+    sel.onchange = () => { if (sel.value === "__kame") { LSset("voixMode", "kame"); remplir(); return; } LSset("voixMode", "appareil"); const v = voixFr().find(x => x.name === sel.value); if (!v) return; if (!v.localService) LSset("voixEnLigne", true); LSset("voixNom", v.name); remplir(); };
+    pan.querySelector("#pgTest").onclick = () => voix.lire(voixKame() ? "Bonjour ! Je suis Ti Kamé, et je vais te lire le cours. On révise ensemble, tranquillement." : "Bonjour ! Je suis la voix qui va te lire le cours. On révise ensemble, tranquillement.");
     let selection = "";
     document.addEventListener("selectionchange", () => { const s = String(getSelection() || "").trim(); if (s && !pan.contains(getSelection().anchorNode)) selection = s; });
     pan.querySelector("#pgLire").onmousedown = e => e.preventDefault();
@@ -681,7 +712,8 @@
   }
 
   window.Pedago = {
-    init(outils) { A = outils; sac(); },
+    init(outils) { A = outils; sac(); if (voixKame()) setTimeout(kameListe, 1500); },
+    _phrases: el => decoupe(texteLisible(el)).map(t => [hache(t), t]),
     page(main, nom) { voix.stop(); return nom === "revision" ? pageRevision(main) : pageMethodes(main); },
     cours: coursOutils, accueil, fete, voix: () => voix.choisir(), quitter() { voix.stop(); document.querySelectorAll(".pg-pod audio").forEach(x => x.pause()); }
   };

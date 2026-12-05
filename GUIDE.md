@@ -268,3 +268,9 @@ Les navigateurs gardent le site en mémoire jusqu'à 10 minutes. Le contenu (`co
 ## 10. La partie « La nature et la justice » (philo)
 
 Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle garde son propre fonctionnement (ses données sont dans `data.js`, `data2.js`, `data3.js`, `cours.js`…) : pour la modifier, demande-moi. Ta progression et tes notes y sont partagées avec le site 25.05.1976 sur le même appareil. L'envoi du récapitulatif à Kendji se fait seulement si l'élève clique sur « Envoyer à Kendji ».
+
+## Voix de Ti Kamé (« Écouter » et podcasts)
+
+- « Écouter » lit chaque phrase du cours avec un enregistrement de `contenu/voix/` (un fichier par phrase, liste dans `contenu/voix/index.json`).
+- Si tu modifies ou ajoutes un cours, les phrases nouvelles sont lues par la voix de l'appareil, en attendant : demande à Claude de « réenregistrer la voix de Ti Kamé » (outils dans le dossier du projet `sites/outils-voix/`).
+- Podcast d'un chapitre : `contenu/<matière>/podcasts/<chapitre>.mp3` + `.txt` (texte). La carte 🎧 n'apparaît que si le fichier existe.
