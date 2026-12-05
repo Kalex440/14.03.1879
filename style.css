@@ -243,7 +243,7 @@ body[data-matiere=philosophie] .card,body[data-matiere=philosophie] .tile{backgr
 .res{margin:10px 0 0}
 
 /* menu chapitre philo (style nature-justice) */
-.menuchap{display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:linear-gradient(90deg,#1f4fb8,#1b3f9a);border-radius:16px;padding:8px 10px;margin:6px 0 10px;position:relative;z-index:5}
+.menuchap{display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:linear-gradient(90deg,#1f4fb8,#1b3f9a);border-radius:16px;padding:8px 10px;margin:6px 0 10px;position:relative;z-index:30}
 .menuchap>a,.menuchap .nbtn{font:700 15px "Nunito";color:#fff;background:none;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;text-decoration:none}
 .menuchap>a:first-child{background:#fff;color:#1b3f9a}
 .menuchap>a:hover,.menuchap .nbtn:hover{background:rgba(255,255,255,.2)}
@@ -289,7 +289,7 @@ table.bilan td{padding:8px;border-bottom:1px solid #d9e2f5;vertical-align:top}
 .opt.passe{border-style:dashed;background:transparent;color:var(--ink);opacity:.9}
 .opt.passe .note{font-size:13px}
 .bareme{margin:0 0 14px;padding:10px 14px}
-.trou-regle{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:center;padding:10px 16px;border:2px solid #e8c88a;background:#fff8e8}
+.trou-regle{position:sticky;top:8px;z-index:4;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:center;padding:10px 16px;border:2px solid #e8c88a;background:#fff8e8}
 .trou-cpt{font-size:15px}.trou-coeurs{letter-spacing:2px;margin-left:4px}
 .trou.fait{opacity:.92}.tt select:disabled{opacity:1;color:inherit}
 .trou-perdu{border:2px solid var(--ko);background:var(--ko-l)}.trou-gagne{border:2px solid var(--ok);background:var(--ok-l)}
