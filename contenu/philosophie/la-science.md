@@ -96,17 +96,185 @@ Pour **Thomas Kuhn** (*La Structure des révolutions scientifiques*, 1962), la s
 
 ## Exercices
 
-### Exercice 1 — Réfutable ou non ?
+### Exercice 1 — Opinion ou connaissance scientifique ?
+
+Durée : 5 min
+
+Classe chaque phrase : opinion ou connaissance scientifique ?
+
+(a) « Le Soleil tourne autour de la Terre, ça se voit bien. »
+(b) « L'eau pure bout à 100 °C sous 1 atmosphère. »
+(c) « Les objets lourds tombent plus vite, c'est évident. »
+(d) « L'ADN est formé de quatre bases. »
+
+Indice : L'opinion est un avis qu'on n'a pas vérifié.
+Indice : Une connaissance scientifique a été testée par une méthode (observation, hypothèse, expérience).
+
+Correction :
+
+(a) **Opinion** : une évidence du sens commun, démentie par la science (Copernic).
+(b) **Connaissance scientifique** : testée par l'expérience.
+(c) **Opinion** : une évidence trompeuse ; dans le vide, tous les objets tombent de la même façon.
+(d) **Connaissance scientifique**.
+(a) et (c) sont des exemples d'**obstacles épistémologiques** (Bachelard).
+
+### Exercice 2 — Les étapes de la méthode expérimentale
+
+Durée : 10 min
+
+Remets dans l'ordre les étapes suivies par une élève, puis nomme chacune :
+
+(a) Elle conclut que la lumière est nécessaire à la croissance de la plante.
+(b) Elle remarque que les plantes près de la fenêtre poussent mieux.
+(c) Elle place une plante au soleil et une identique dans le noir, avec la même eau.
+(d) Elle suppose que la lumière favorise la croissance.
+
+Indice : Claude Bernard : observation, hypothèse, expérience, conclusion.
+Indice : Une hypothèse est une réponse possible, encore à tester.
+
+Correction :
+
+Ordre : (b) **observation** → (d) **hypothèse** → (c) **expérience** qui teste l'hypothèse → (a) **conclusion**.
+
+### Exercice 3 — L'induction et la dinde
+
+Durée : 10 min
+
+Une dinde est nourrie chaque matin à 9 h pendant des mois. Elle en conclut : « Je serai toujours nourrie à 9 h. » Le matin de Noël, ce n'est pas ce qui arrive.
+
+1. Quel raisonnement la dinde a-t-elle fait ?
+2. Quel philosophe a montré la faiblesse de ce raisonnement ? Que dit-il ?
+
+Indice : L'induction : passer de cas particuliers observés à une loi générale.
+Indice : Hume : rien ne garantit que le futur ressemblera au passé.
+
+Correction :
+
+1. Une **induction** : elle passe de nombreux cas particuliers observés à une loi générale.
+2. **Hume** : aucun nombre d'observations ne **garantit** que le futur ressemblera au passé. L'induction n'est jamais une preuve absolue.
+
+### Exercice 4 — Réfutable ou non ?
+
+Durée : 10 min
 
 Ces énoncés sont-ils réfutables au sens de Popper ? Justifie.
 
 1. « L'eau pure bout à 100 °C sous une pression de 1 atmosphère. »
 2. « Tout ce qui arrive est voulu par le destin. »
 
+Indice : Un énoncé réfutable dit quelque chose de précis que l'expérience pourrait contredire.
+Indice : « Tout ce qui arrive est voulu par le destin » : quelle expérience pourrait le montrer faux ?
+
 Correction :
 
 1. **Réfutable** : une expérience pourrait montrer que l'eau bout à une autre température. Elle ne l'a jamais montré : l'énoncé est pour l'instant corroboré.
 2. **Non réfutable** : quoi qu'il arrive, on peut dire que c'était « le destin ». Aucune expérience ne peut le contredire, donc ce n'est pas un énoncé scientifique.
+
+### Exercice 5 — Le cygne noir
+
+Durée : 10 min
+
+« Tous les cygnes sont blancs. »
+
+1. Combien d'observations faut-il pour prouver cette phrase ? Pour la réfuter ?
+2. Quel lien fais-tu avec le problème de l'induction ?
+3. Comment Popper transforme-t-il ce problème en critère de scientificité ?
+
+Indice : Mille confirmations ne prouvent pas une loi générale ; une seule exception suffit à la réfuter.
+Indice : C'est l'asymétrie entre vérifier et réfuter, au cœur de la pensée de Popper.
+
+Correction :
+
+1. Aucun nombre d'observations ne la **prouve** ; **un seul** cygne noir suffit à la **réfuter**.
+2. C'est le problème de Hume : l'induction ne garantit jamais une loi générale.
+3. Popper renonce à **vérifier** : une théorie est scientifique si elle est **réfutable**, c'est-à-dire si l'on peut imaginer une expérience qui la montrerait fausse.
+
+### Exercice 6 — Réfutable ou non : trois nouveaux cas
+
+Durée : 15 min
+
+Dis si chaque énoncé est réfutable au sens de Popper, et justifie :
+
+(a) « Demain, il pleuvra ou il ne pleuvra pas. »
+(b) « Tous les métaux se dilatent quand on les chauffe. »
+(c) « Des esprits invisibles influencent nos vies sans laisser de traces. »
+
+Indice : Demande-toi pour chaque phrase : quelle observation pourrait la montrer fausse ?
+Indice : Une phrase vraie dans tous les cas ne nous apprend rien sur le monde.
+
+Correction :
+
+(a) **Non réfutable** : vraie quoi qu'il arrive, elle ne dit rien de précis sur le monde.
+(b) **Réfutable** : un seul métal qui ne se dilaterait pas en étant chauffé suffirait à la réfuter. Elle est donc scientifique (et, à ce jour, corroborée).
+(c) **Non réfutable** : aucune observation ne peut la contredire, puisque les esprits ne laissent « pas de traces ».
+
+### Exercice 7 — Bachelard et les obstacles
+
+Durée : 15 min
+
+1. Explique la phrase de Bachelard : « l'opinion pense mal ; elle ne pense pas ».
+2. Qu'est-ce qu'un obstacle épistémologique ? Donne un exemple.
+3. Pourquoi peut-on dire que la science se construit **contre** l'opinion ?
+
+Indice : Pour Bachelard, « l'opinion pense mal ; elle ne pense pas ».
+Indice : Un obstacle épistémologique est une idée toute faite qui empêche de penser scientifiquement.
+
+Correction :
+
+1. L'opinion ne fait pas l'effort de vérifier : elle répond à des besoins ou à des habitudes, pas à la recherche du vrai. Elle ne pense pas vraiment.
+2. Une idée toute faite qui empêche de penser scientifiquement. Exemple : « les objets lourds tombent plus vite », ou « le Soleil tourne autour de la Terre ».
+3. Parce que la science doit **rompre** avec les évidences du sens commun : elle commence par mettre en doute ce qui « se voit bien ».
+
+### Exercice 8 — Kuhn et les paradigmes
+
+Durée : 15 min
+
+1. Qu'est-ce qu'un paradigme ?
+2. Pourquoi le passage de Ptolémée à Copernic est-il une « révolution » et pas un simple ajout de connaissances ?
+3. Qu'est-ce que Kuhn change dans notre image du progrès scientifique ?
+
+Indice : Un paradigme est un cadre de pensée partagé par les scientifiques d'une époque.
+Indice : L'exemple du cours : de Ptolémée (Terre au centre) à Copernic (Soleil au centre).
+
+Correction :
+
+1. Un **cadre de pensée** partagé par les scientifiques d'une époque, qui détermine les questions et les méthodes.
+2. On ne rajoute pas une connaissance : on **change de cadre**. Le centre du monde passe de la Terre au Soleil ; toute la vision de l'univers est réorganisée.
+3. La science ne progresse pas seulement par **accumulation** ; elle connaît des **ruptures** (changements de paradigme).
+
+### Exercice 9 — Une théorie qui explique tout ⭐
+
+Durée : 20 min
+
+1. Pourquoi, pour Popper, une théorie qui « explique tout » est-elle suspecte ?
+2. Montre-le sur l'exemple de l'horoscope.
+3. Une théorie réfutable, non encore réfutée, est-elle **vraie** ? Explique le mot « corroborée ».
+
+Indice : Pour Popper, le fait qu'une théorie explique tout n'est pas une qualité, c'est un défaut.
+Indice : Une prédiction astrologique vague (« vous vivrez un changement cette année ») peut-elle être démentie ?
+
+Correction :
+
+1. Si aucun fait ne peut la contredire, elle ne dit **rien de précis** sur le monde : on ne peut jamais la tester.
+2. « Vous vivrez un changement cette année » : quoi qu'il arrive, on trouvera un changement. Aucun fait ne peut la démentir : elle n'est **pas réfutable**, donc pas scientifique.
+3. Non. Elle est seulement **corroborée** : elle a résisté aux tests **jusqu'ici**. Être réfutable est une condition pour être scientifique, pas une preuve de vérité.
+
+### Exercice 10 — Dissertation : « La science peut-elle tout expliquer ? » ⭐
+
+Durée : 25 min
+
+Propose une problématique et un plan détaillé en trois parties, avec un auteur et un exemple par partie.
+
+Indice : Problématique : la science est notre connaissance la plus sûre ; mais sa méthode même (réfutabilité, induction) ne l'empêche-t-elle pas d'atteindre une vérité définitive ?
+Indice : Mobilise Bachelard, Hume, Claude Bernard, Popper et Kuhn.
+
+Correction :
+
+**Problématique** : la science dépasse l'opinion et explique toujours plus de phénomènes ; mais peut-elle donner des explications définitives et complètes ?
+
+**I. La science explique mieux que l'opinion** : elle rompt avec les évidences (Bachelard) et teste ses hypothèses (Claude Bernard). Exemple : la chute des corps.
+**II. Mais ses explications ne sont jamais définitives** : l'induction ne garantit rien (Hume) ; une théorie n'est que corroborée (Popper) ; les paradigmes changent (Kuhn). Exemple : de Ptolémée à Copernic.
+**III. Une explication qui voudrait tout expliquer ne serait plus scientifique** (Popper) : la force de la science est de savoir ce qu'elle ignore et de se corriger. Exemple : l'horoscope, qui « explique tout ».
 
 ## Études de texte
 

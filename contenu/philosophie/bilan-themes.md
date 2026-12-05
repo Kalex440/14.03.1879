@@ -90,13 +90,169 @@ résumé: Un QCM mixte et des sujets de bac pour relier les quatre thèmes.
 
 ## Exercices
 
-### Exercice 1 — Plan sur « Le hasard est-il l'ennemi de la liberté ? »
+### Exercice 1 — Quelle notion ?
+
+Durée : 5 min
+
+Associe chaque phrase à la notion qu'elle illustre (hasard, fatalité, destin, liberté) :
+
+(a) « J'ai croisé mon ancien professeur à l'aéroport. »
+(b) « Quoi que je fasse, ça finira mal. »
+(c) « Ce stage a donné une direction à toute ma vie. »
+(d) « J'ai décidé de reprendre mes études, et j'en assume les risques. »
+
+Indice : Hasard : non prévu. Fatalité : inévitable. Destin : direction d'une vie. Liberté : ce que je fais de tout cela.
+Indice : Cherche le mot clé de chaque phrase : « par hasard », « c'était écrit », « ma vie », « j'ai choisi ».
+
+Correction :
+
+(a) **Hasard** : une rencontre non prévue (Cournot).
+(b) **Fatalité** : l'idée que l'issue est inévitable (fatalisme).
+(c) **Destin** (destinée) : la direction que prend une vie.
+(d) **Liberté** : choisir et assumer.
+
+### Exercice 2 — Ce qui dépend de moi
+
+Durée : 10 min
+
+Le jour du bac approche. Classe en deux colonnes, avec Épictète, ce qui dépend de toi et ce qui n'en dépend pas : le sujet tiré ; ton temps de révision ; l'humeur du correcteur ; ta façon de réagir au stress ; la météo ; ton sommeil la veille.
+
+Indice : Épictète distingue ce qui dépend de nous (jugements, désirs, actes) et ce qui n'en dépend pas (le corps, la fortune, l'opinion des autres).
+Indice : Le résultat d'un examen dépend-il entièrement de toi ? Et ta façon de te préparer ?
+
+Correction :
+
+**Dépend de moi** : mon temps de révision, ma façon de réagir au stress, mon sommeil la veille (en grande partie).
+**Ne dépend pas de moi** : le sujet tiré, l'humeur du correcteur, la météo.
+Le stoïcien concentre ses efforts sur la première colonne et accepte la seconde avec calme.
+
+### Exercice 3 — Un mot pour chaque auteur
+
+Durée : 10 min
+
+Associe chaque auteur à son idée clé : Cournot, Spinoza, Sénèque, Nietzsche, Sartre, Bourdieu.
+
+Idées : (a) l'amour du destin ; (b) la rencontre de séries causales indépendantes ; (c) l'homme est condamné à être libre ; (d) l'illusion du libre arbitre ; (e) l'habitus ; (f) consentir au destin.
+
+Indice : Pense aux mots clés du fil rouge : rencontre, nécessité, consentement, amour, projet, habitus.
+Indice : Relis les deux cours si un nom ne te dit rien.
+
+Correction :
+
+Cournot → (b) ; Spinoza → (d) ; Sénèque → (f) ; Nietzsche → (a) ; Sartre → (c) ; Bourdieu → (e).
+
+### Exercice 4 — Fatalisme ou déterminisme : le cas d'Œdipe
+
+Durée : 10 min
+
+1. Résume l'histoire d'Œdipe en trois phrases.
+2. Est-ce une illustration du fatalisme ou du déterminisme ? Justifie.
+3. Pourquoi un élève qui pense « c'est écrit, je raterai mon bac » se trompe-t-il de modèle ?
+
+Indice : Fatalisme : l'issue est fixée quoi qu'on fasse. Déterminisme : tout a des causes, et nos actes en font partie.
+Indice : Dans Œdipe roi, c'est en fuyant qu'Œdipe accomplit la prédiction.
+
+Correction :
+
+1. Un oracle prédit qu'Œdipe tuera son père et épousera sa mère. Ses parents tentent de l'éviter et lui-même fuit. C'est en fuyant qu'il accomplit la prédiction.
+2. **Fatalisme** : l'issue arrive **quoi qu'il fasse**, malgré ses efforts ; c'est le ressort de la tragédie.
+3. La vie réelle relève plutôt du **déterminisme** : ses actes (réviser ou non) font **partie des causes** du résultat. Penser « c'est écrit », c'est l'argument paresseux.
+
+### Exercice 5 — Le démon de Laplace
+
+Durée : 15 min
+
+1. Décris l'expérience de pensée du « démon de Laplace ».
+2. Pourquoi est-ce du déterminisme et non du fatalisme ?
+3. Que deviendrait le hasard pour ce démon ?
+
+Indice : Laplace imagine une intelligence qui connaîtrait toutes les forces et la position de tout.
+Indice : Déterminisme : tout a des causes, et mes actes en font partie. Fatalisme : l'issue est fixée quoi que je fasse.
+
+Correction :
+
+1. Une intelligence qui connaîtrait **toutes les forces** et **la position de tout** pourrait **prévoir tout l'avenir**.
+2. L'avenir y est prévisible **parce qu'il a des causes**, et nos actes font partie de ces causes : il n'est pas fixé « quoi que nous fassions ». C'est du **déterminisme**.
+3. Il n'y aurait **aucun hasard** : pour Laplace, le hasard n'est que le nom de notre **ignorance** des causes.
+
+### Exercice 6 — Plan sur « Le hasard est-il l'ennemi de la liberté ? »
+
+Durée : 15 min
+
+Indice : Le hasard semble s'opposer à la liberté, car il échappe à ma volonté.
+Indice : Mais sans imprévu, aurais-je encore des choix à faire ?
+Indice : Dépassement : la liberté n'est pas de supprimer le hasard, mais de choisir ce que j'en fais.
 
 Correction :
 
 1. **Oui** : le hasard échappe à ma volonté et peut ruiner mes projets (maladie, accident).
 2. **Non** : le hasard offre des occasions ; sans imprévu, la vie serait un mécanisme et la liberté inutile (Cournot, Sartre).
 3. **Dépassement** : la liberté n'est pas de supprimer le hasard mais de **choisir ce que j'en fais** (amor fati, Nietzsche ; consentement stoïcien).
+
+### Exercice 7 — Le hasard, une occasion
+
+Durée : 15 min
+
+Raconte (ou invente) un événement dû au hasard qui a changé la vie de quelqu'un. Puis explique, avec le cours, comment cette personne a pu en faire une occasion plutôt que le subir.
+
+Indice : Mallarmé : « Un coup de dés jamais n'abolira le hasard. »
+Indice : Le cours dit que la liberté peut utiliser le hasard (une rencontre, un échec) pour créer un sens.
+
+Correction :
+
+Exemple : une élève rate le concours visé, découvre par hasard un autre métier lors d'un stage et s'y épanouit.
+Le hasard (Cournot : la rencontre de deux séries indépendantes) n'a pas été choisi. Mais la **liberté** a consisté à **s'en saisir** : donner un sens à l'imprévu au lieu de le subir. On peut y voir une forme d'**amor fati** (Nietzsche) : dire oui à ce qui arrive et en faire quelque chose.
+
+### Exercice 8 — Bourdieu et Sartre face au destin social
+
+Durée : 15 min
+
+1. Sur quel point Bourdieu et Sartre s'opposent-ils ?
+2. Sur quel point peuvent-ils se rejoindre ?
+
+Indice : Bourdieu : l'habitus façonne nos ambitions ; le destin social est fabriqué, donc modifiable.
+Indice : Sartre : l'homme est ce qu'il se fait, mais il reconnaît la facticité.
+
+Correction :
+
+1. **Bourdieu** insiste sur ce que le **milieu** fait de nous (l'habitus) ; **Sartre** insiste sur ce que **nous faisons** de nous (le projet, la liberté).
+2. Tous deux refusent un destin **naturel** et inévitable : pour Bourdieu, le destin social est fabriqué donc **modifiable** ; pour Sartre, la **facticité** (naître dans tel milieu) est une limite de fait, mais c'est à partir d'elle que chacun fait son projet.
+
+### Exercice 9 — Construire une problématique ⭐
+
+Durée : 20 min
+
+Sujet : « Croire au destin, est-ce renoncer à sa liberté ? »
+
+1. Définis les termes du sujet.
+2. Formule le problème sous forme de deux thèses qui s'opposent.
+3. Rédige une problématique en une ou deux phrases.
+
+Indice : Une problématique fait apparaître une tension entre deux réponses possibles, chacune appuyée sur des arguments.
+Indice : Repère les deux notions du sujet : destin et liberté. S'excluent-elles forcément ?
+
+Correction :
+
+1. **Destin** : puissance ou direction qui fixerait d'avance le cours d'une vie. **Liberté** : pouvoir de choisir et de se donner sa loi. **Renoncer** : abandonner volontairement.
+2. Thèse A : si tout est écrit, mes choix ne servent à rien ; croire au destin, c'est se résigner (argument paresseux, mauvaise foi chez Sartre). Thèse B : croire au destin peut être une sagesse : consentir à ce qui ne dépend pas de moi (stoïciens) ou aimer sa vie (Nietzsche), ce qui n'empêche pas d'agir.
+3. Problématique : « Si tout est fixé d'avance, que reste-t-il à choisir ? Mais la liberté ne consiste-t-elle pas justement à choisir son attitude face à ce qui ne dépend pas de nous ? »
+
+### Exercice 10 — Dissertation : « Sommes-nous libres face au hasard ? » ⭐
+
+Durée : 25 min
+
+Propose une problématique et un plan détaillé en trois parties, avec au moins un auteur et un exemple par partie.
+
+Indice : Problématique : le hasard échappe à notre volonté ; limite-t-il notre liberté, ou lui offre-t-il au contraire de quoi s'exercer ?
+Indice : Mobilise au moins quatre auteurs des deux chapitres : Cournot, Laplace, Épictète, Nietzsche, Sartre, Mallarmé…
+
+Correction :
+
+**Problématique** : le hasard échappe à notre volonté et peut ruiner nos projets ; mais une vie sans imprévu laisserait-elle encore place au choix ?
+
+**I. Le hasard limite notre liberté** : il ne dépend pas de nous (Épictète) ; une rencontre de séries causales indépendantes (Cournot) peut tout bouleverser. Exemple : un accident.
+**II. Mais le hasard n'est peut-être que notre ignorance** (Laplace), et nous pouvons le mesurer et le prévoir en partie (Pascal, les probabilités). Exemple : l'assurance.
+**III. La liberté consiste à choisir ce que l'on fait du hasard** : en faire une occasion (Mallarmé), l'aimer (amor fati, Nietzsche), en assumer la responsabilité (Sartre). Exemple : une rencontre imprévue qui change une orientation.
 
 ## Études de texte
 

@@ -91,7 +91,62 @@ $$y=f'(a)\,(x-a)+f(a)$$
 
 ## Exercices
 
-### Exercice 1 — Variations d'un polynôme
+### Exercice 1 — Paire, impaire ou aucune des deux ?
+
+Durée : 5 min
+
+Pour chaque fonction, dis si elle est paire, impaire ou ni l'une ni l'autre :
+
+1. $f(x) = x^3 - x$ sur $\mathbb{R}$
+2. $g(x) = x^2 + \dfrac{1}{x^2}$ sur $\mathbb{R}\setminus\{0\}$
+3. $h(x) = x^2 + x$ sur $\mathbb{R}$
+
+Indice : Calcule $f(-x)$ et compare-le à $f(x)$ et à $-f(x)$.
+Indice : Pour montrer qu'une fonction n'est ni paire ni impaire, un seul contre-exemple suffit, par exemple avec $x = 1$.
+
+Correction :
+
+1. $f(-x) = -x^3 + x = -f(x)$ : $f$ est **impaire**.
+2. $g(-x) = x^2 + \dfrac{1}{x^2} = g(x)$ : $g$ est **paire**.
+3. $h(1) = 2$ et $h(-1) = 0$ : $h(-1) \neq h(1)$ et $h(-1) \neq -h(1)$, donc $h$ n'est **ni paire ni impaire**.
+
+### Exercice 2 — Limites avec l'exponentielle
+
+Durée : 10 min
+
+Calcule les limites suivantes :
+
+1. $\lim_{x\to+\infty} \dfrac{e^x}{x^2}$
+2. $\lim_{x\to-\infty} x\,e^x$
+3. $\lim_{x\to+\infty} (x - e^x)$
+
+Indice : Pense aux croissances comparées : l'exponentielle l'emporte sur toute puissance de $x$.
+Indice : Pour la 2, pose $X = -x$ : $x\,e^x = -X\,e^{-X}$ avec $X \to +\infty$.
+Indice : Pour la 3, factorise par $e^x$ : $x - e^x = e^x\left(x\,e^{-x} - 1\right)$.
+
+Correction :
+
+1. Par croissances comparées, $\lim_{x\to+\infty} \dfrac{e^x}{x^2} = +\infty$.
+2. Avec $X = -x \to +\infty$ : $x\,e^x = -X\,e^{-X} \to 0$. Donc $\lim_{x\to-\infty} x\,e^x = 0$.
+3. $x - e^x = e^x\left(x\,e^{-x} - 1\right)$. Or $x\,e^{-x} \to 0$, donc la parenthèse tend vers $-1$, et $e^x \to +\infty$ : la limite est $-\infty$.
+
+### Exercice 3 — Tangente en 0
+
+Durée : 10 min
+
+Soit $f(x) = x\,e^{x}$. Détermine l'équation de la tangente à la courbe au point d'abscisse $0$.
+
+Indice : $f$ est un produit : $(uv)' = u'v + uv'$ avec $u = x$ et $v = e^x$.
+Indice : Puis applique $y = f'(0)(x - 0) + f(0)$.
+
+Correction :
+
+$f'(x) = e^x + x\,e^x = (1 + x)\,e^x$. Donc $f(0) = 0$ et $f'(0) = 1$.
+Tangente : $y = 1 \times (x - 0) + 0$, soit $y = x$.
+
+### Exercice 4 — Variations d'un polynôme
+
+Durée : 15 min
 
 Soit $f(x)=x^{3}-3x+1$ sur $\mathbb{R}$.
 
@@ -99,13 +154,18 @@ Soit $f(x)=x^{3}-3x+1$ sur $\mathbb{R}$.
 2. Dresser le tableau de variations de $f$.
 3. Combien l'équation $f(x)=0$ a-t-elle de solutions ?
 
+Indice : $f'(x) = 3x^2 - 3 = 3(x-1)(x+1)$.
+Indice : Pour la question 3, applique le théorème des valeurs intermédiaires sur chacun des trois intervalles de monotonie.
+
 Correction :
 
 1. $f'(x)=3x^{2}-3=3(x-1)(x+1)$. Cette expression est positive pour $x<-1$ ou $x>1$, négative pour $-1<x<1$.
 2. $f$ est croissante sur $]-\infty\,;-1]$, décroissante sur $[-1\,;1]$, croissante sur $[1\,;+\infty[$. On a $f(-1)=3$ (maximum local) et $f(1)=-1$ (minimum local). Les limites sont $-\infty$ en $-\infty$ et $+\infty$ en $+\infty$.
 3. Sur $]-\infty\,;-1]$, $f$ va de $-\infty$ à $3$ : une solution. Sur $[-1\,;1]$, $f$ décroît de $3$ à $-1$ : une solution. Sur $[1\,;+\infty[$, $f$ croît de $-1$ à $+\infty$ : une solution. **L'équation a 3 solutions** (théorème des valeurs intermédiaires sur chaque intervalle, $f$ étant continue et strictement monotone).
 
-### Exercice 2 — Fonction rationnelle et asymptotes
+### Exercice 5 — Fonction rationnelle et asymptotes
+
+Durée : 15 min
 
 Soit $g(x)=\dfrac{2x+1}{x-1}$.
 
@@ -113,13 +173,19 @@ Soit $g(x)=\dfrac{2x+1}{x-1}$.
 2. Calculer les limites de $g$ en $+\infty$, en $-\infty$ et en $1$. Quelles asymptotes ?
 3. Calculer $g'(x)$ et en déduire le sens de variation.
 
+Indice : Le dénominateur ne doit pas s'annuler.
+Indice : En $\pm\infty$, divise le numérateur et le dénominateur par $x$. En $1$, regarde le signe du dénominateur à gauche et à droite.
+Indice : Formule du quotient : $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$.
+
 Correction :
 
 1. $g$ est définie pour $x\neq 1$ : $\mathbb{R}\setminus\{1\}$.
 2. En $\pm\infty$, $g(x)=\dfrac{2+1/x}{1-1/x}\to 2$ : asymptote horizontale $y=2$. En $1^{-}$, le numérateur tend vers $3$ et le dénominateur vers $0^{-}$ : $\lim g=-\infty$. En $1^{+}$ : $\lim g=+\infty$. Asymptote verticale $x=1$.
 3. $g'(x)=\dfrac{2(x-1)-(2x+1)}{(x-1)^{2}}=\dfrac{-3}{(x-1)^{2}}<0$. $g$ est strictement décroissante sur $]-\infty\,;1[$ et sur $]1\,;+\infty[$.
 
-### Exercice 3 — Avec l'exponentielle
+### Exercice 6 — Avec l'exponentielle
+
+Durée : 15 min
 
 Soit $h(x)=(x+1)\,e^{-x}$ sur $\mathbb{R}$.
 
@@ -127,23 +193,89 @@ Soit $h(x)=(x+1)\,e^{-x}$ sur $\mathbb{R}$.
 2. En déduire les variations de $h$ et son extremum.
 3. Étudier la limite de $h$ en $+\infty$.
 
+Indice : $(e^{-x})' = -e^{-x}$ (formule $(e^u)' = u'e^u$ avec $u = -x$).
+Indice : $e^{-x} > 0$ toujours : le signe de $h'$ est celui de $-x$.
+
 Correction :
 
 1. $h'(x)=e^{-x}+(x+1)(-e^{-x})=e^{-x}(1-x-1)=-x\,e^{-x}$.
 2. Comme $e^{-x}>0$, $h'(x)$ a le signe de $-x$ : $h$ est croissante sur $]-\infty\,;0]$, décroissante sur $[0\,;+\infty[$. **Maximum** : $h(0)=1$.
 3. $h(x)=x\,e^{-x}+e^{-x}$. Par croissances comparées, $x\,e^{-x}\to 0$, et $e^{-x}\to 0$. Donc $\lim_{x\to+\infty}h(x)=0$ : asymptote $y=0$.
 
-### Exercice 4 — Convexité
+### Exercice 7 — Convexité
+
+Durée : 15 min
 
 Soit $k(x)=x^{4}-2x^{2}$.
 
 1. Calculer $k''(x)$.
 2. Étudier la convexité de $k$ et donner ses points d'inflexion.
 
+Indice : Dérive deux fois : $k'(x) = 4x^3 - 4x$.
+Indice : $k''(x) = 12x^2 - 4$ s'annule quand $x^2 = \dfrac{1}{3}$.
+
 Correction :
 
 1. $k'(x)=4x^{3}-4x$ et $k''(x)=12x^{2}-4$.
 2. $k''(x)=0\iff x^{2}=\dfrac13\iff x=\pm\dfrac{1}{\sqrt3}$. $k''>0$ pour $|x|>\dfrac1{\sqrt3}$ : $k$ est convexe sur $]-\infty\,;-\tfrac1{\sqrt3}]$ et sur $[\tfrac1{\sqrt3}\,;+\infty[$, concave entre les deux. $k''$ change de signe en $\pm\dfrac1{\sqrt3}$ : **deux points d'inflexion**.
+
+### Exercice 8 — Une unique solution
+
+Durée : 15 min
+
+Soit $f(x) = x^3 + x - 1$ sur $[0\,;1]$.
+
+1. Montre que l'équation $f(x) = 0$ admet une unique solution $\alpha$ dans $[0\,;1]$.
+2. Donne un encadrement de $\alpha$ d'amplitude $0{,}1$.
+
+Indice : Calcule $f'(x)$ : est-elle toujours positive ?
+Indice : Calcule $f(0)$ et $f(1)$, puis utilise la rédaction type du théorème des valeurs intermédiaires.
+Indice : Pour l'encadrement, calcule $f(0{,}6)$ et $f(0{,}7)$.
+
+Correction :
+
+1. $f'(x) = 3x^2 + 1 > 0$ : $f$ est continue et strictement croissante sur $[0\,;1]$. $f(0) = -1 < 0$ et $f(1) = 1 > 0$. D'après le théorème des valeurs intermédiaires, l'équation $f(x) = 0$ admet une **unique** solution $\alpha$ dans $[0\,;1]$.
+2. $f(0{,}6) = 0{,}216 + 0{,}6 - 1 = -0{,}184 < 0$ et $f(0{,}7) = 0{,}343 + 0{,}7 - 1 = 0{,}043 > 0$. Donc $0{,}6 < \alpha < 0{,}7$.
+
+### Exercice 9 — Asymptote oblique ⭐
+
+Durée : 20 min
+
+Soit $f(x) = \dfrac{x^2 + 1}{x}$ sur $]0\,;+\infty[$.
+
+1. Montre que $f(x) = x + \dfrac{1}{x}$.
+2. Montre que la droite $\Delta : y = x$ est asymptote à la courbe en $+\infty$, et donne la position de la courbe par rapport à $\Delta$.
+3. Étudie les variations de $f$ et donne son minimum.
+
+Indice : Sépare la fraction : $\dfrac{x^2}{x} + \dfrac{1}{x}$.
+Indice : Calcule $f(x) - x$ : sa limite et son signe répondent à la question 2.
+Indice : $f'(x) = 1 - \dfrac{1}{x^2} = \dfrac{x^2 - 1}{x^2}$.
+
+Correction :
+
+1. $f(x) = \dfrac{x^2}{x} + \dfrac{1}{x} = x + \dfrac{1}{x}$.
+2. $f(x) - x = \dfrac{1}{x} \to 0$ en $+\infty$ : la droite $y = x$ est une **asymptote oblique**. Comme $\dfrac{1}{x} > 0$ sur $]0\,;+\infty[$, la courbe est **au-dessus** de $\Delta$.
+3. $f'(x) = \dfrac{x^2 - 1}{x^2} = \dfrac{(x-1)(x+1)}{x^2}$, du signe de $x - 1$ sur $]0\,;+\infty[$. $f$ est décroissante sur $]0\,;1]$, croissante sur $[1\,;+\infty[$. **Minimum** : $f(1) = 2$.
+
+### Exercice 10 — L'inégalité $e^x \geq 1 + x$ ⭐
+
+Durée : 25 min
+
+Soit $f(x) = e^x - x$ sur $\mathbb{R}$.
+
+1. Étudie les variations de $f$ et montre que $f(x) \geq 1$ pour tout réel $x$.
+2. En déduire que pour tout réel $x$, $e^x \geq 1 + x$.
+3. Interprète ce résultat avec la tangente à la courbe de l'exponentielle en $0$, puis relie-le à la convexité.
+
+Indice : $f'(x) = e^x - 1$ est positive quand $x \geq 0$.
+Indice : Le minimum de $f$ est atteint en $0$ : calcule $f(0)$.
+Indice : La tangente à la courbe de $e^x$ en $0$ a pour équation $y = x + 1$, et $(e^x)'' = e^x > 0$.
+
+Correction :
+
+1. $f'(x) = e^x - 1$. $f'(x) \geq 0 \iff e^x \geq 1 \iff x \geq 0$. $f$ est décroissante sur $]-\infty\,;0]$, croissante sur $[0\,;+\infty[$ : son minimum est $f(0) = 1$. Donc $f(x) \geq 1$ pour tout $x$.
+2. $e^x - x \geq 1$, donc $e^x \geq 1 + x$ pour tout réel $x$.
+3. La tangente en $0$ à la courbe de l'exponentielle a pour équation $y = e^0(x - 0) + e^0 = x + 1$. L'inégalité dit que la courbe est **au-dessus de cette tangente**. C'est logique : $(e^x)'' = e^x > 0$, donc l'exponentielle est **convexe**, et une courbe convexe est au-dessus de toutes ses tangentes.
 
 ## Textes à trous
 

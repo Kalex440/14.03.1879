@@ -191,7 +191,12 @@ Dans « Une difficulté de la psychanalyse » (1917), Freud dit que l'humanité 
 
 ### Exercice 1 — Inconscient au sens faible ou au sens freudien ?
 
+Durée : 5 min
+
 Classe : (a) Je change de vitesse en voiture sans y penser. (b) J'appelle mon nouveau compagnon par le prénom de mon ex. (c) Je n'entends plus le tic-tac de l'horloge. (d) Je rêve que je rate mon train avant un examen important.
+
+Indice : Sens faible : automatismes, habitudes, ce qui se fait sans y penser. Sens freudien : un désir caché qui se manifeste.
+Indice : Le lapsus et le rêve sont des manifestations de l'inconscient freudien.
 
 Correction :
 
@@ -199,39 +204,81 @@ Correction :
 
 ### Exercice 2 — Le bruit de la mer
 
+Durée : 10 min
+
 Explique l'exemple du bruit de la mer chez Leibniz. Que prouve-t-il ?
+
+Indice : J'entends le bruit de la mer, mais pas le bruit de chaque vague séparément.
+Indice : Ces petites perceptions sont insensibles une à une, mais elles agissent ensemble.
 
 Correction :
 
 Quand j'entends la mer, j'entends le bruit de **chaque vague**, sinon je n'entendrais pas l'ensemble. Pourtant, je ne remarque aucune vague en particulier. J'ai donc des **perceptions sans en avoir conscience**. Cela prouve que tout ce qui se passe dans l'esprit n'est pas conscient, contre Descartes.
 
-### Exercice 3 — Contenu manifeste et contenu latent
+### Exercice 3 — Ça, moi ou surmoi ?
 
-Un élève rêve qu'il est en vacances à la plage la veille d'un contrôle. Distingue le contenu manifeste et un contenu latent possible.
-
-Correction :
-
-**Manifeste** : ce qu'il se rappelle, les vacances, la plage. **Latent** (une interprétation possible) : le désir d'**échapper** au contrôle ; le rêve réalise ce désir de manière **déguisée**.
-
-### Exercice 4 — Ça, moi ou surmoi ?
+Durée : 10 min
 
 À quelle instance attribuer : (a) « J'ai envie de manger tout le gâteau maintenant. » (b) « Ce n'est pas bien, on t'a appris à partager. » (c) « Je vais en prendre une part et garder le reste pour demain. »
+
+Indice : Le ça suit le principe de plaisir ; le surmoi contient les interdits intériorisés.
+Indice : Le moi cherche à concilier les deux avec la réalité.
 
 Correction :
 
 (a) Le **ça** : la pulsion, le principe de plaisir. (b) Le **surmoi** : l'interdit intériorisé. (c) Le **moi** : le compromis qui tient compte de la réalité.
 
-### Exercice 5 — Expliquer une citation
+### Exercice 4 — Contenu manifeste et contenu latent
+
+Durée : 10 min
+
+Un élève rêve qu'il est en vacances à la plage la veille d'un contrôle. Distingue le contenu manifeste et un contenu latent possible.
+
+Indice : Le contenu manifeste est ce dont on se souvient ; le contenu latent est le sens caché.
+Indice : Pour Freud, le rêve est la réalisation déguisée d'un désir.
+
+Correction :
+
+**Manifeste** : ce qu'il se rappelle, les vacances, la plage. **Latent** (une interprétation possible) : le désir d'**échapper** au contrôle ; le rêve réalise ce désir de manière **déguisée**.
+
+### Exercice 5 — Descartes contre Leibniz
+
+Durée : 15 min
+
+1. Pourquoi, pour Descartes, une pensée inconsciente est-elle impossible ?
+2. Quel argument Leibniz lui oppose-t-il ?
+3. L'inconscient de Leibniz est-il le même que celui de Freud ? Justifie.
+
+Indice : Pour Descartes, penser, c'est savoir qu'on pense.
+Indice : Pour Leibniz, nous avons sans cesse des perceptions dont nous ne nous apercevons pas.
+
+Correction :
+
+1. Pour Descartes, la **conscience** est la marque de l'esprit : penser, c'est savoir qu'on pense. Une pensée dont on n'aurait pas conscience serait contradictoire.
+2. Les **petites perceptions** : j'entends le bruit de la mer, donc chaque vague, sans pouvoir remarquer le bruit d'une seule. Ces perceptions insensibles influencent pourtant nos humeurs et nos choix.
+3. Non. Chez Leibniz, l'inconscient est une question de **degré** : des perceptions trop faibles. Chez Freud, c'est une partie **active** du psychisme, faite de désirs **refoulés**, séparée de la conscience par une **censure**.
+
+### Exercice 6 — Expliquer une citation
+
+Durée : 15 min
 
 Explique : « Le moi n'est pas maître dans sa propre maison » (Freud).
+
+Indice : Freud parle de trois blessures d'amour-propre : Copernic, Darwin, puis lui-même.
+Indice : Qui commande vraiment nos actes, si une partie de notre psychisme nous échappe ?
 
 Correction :
 
 La « maison » est le **psychisme**. Le moi croit tout diriger, mais une grande partie de ce qui s'y passe lui échappe : des désirs **refoulés** agissent à son insu (lapsus, rêves, symptômes). C'est une **blessure** pour l'amour-propre humain, après Copernic et Darwin : l'homme n'est plus au centre ni de l'univers, ni du vivant, ni de lui-même.
 
-### Exercice 6 — L'objection de Sartre
+### Exercice 7 — L'objection de Sartre
+
+Durée : 15 min
 
 Reformule l'objection de Sartre à Freud en trois étapes.
+
+Indice : Pour refouler une idée, la censure doit savoir ce qu'elle refoule.
+Indice : Sartre en conclut que l'inconscient est une forme de mauvaise foi.
 
 Correction :
 
@@ -239,9 +286,51 @@ Correction :
 2. Elle doit donc **savoir** ce qu'elle refoule : elle est **consciente**.
 3. L'inconscient n'est alors qu'une manière de se **mentir à soi-même** : c'est de la **mauvaise foi**, et je reste responsable.
 
-### Exercice 7 — Sujet de dissertation
+### Exercice 8 — Un lapsus au tribunal
+
+Durée : 15 min
+
+Un accusé déclare : « Ce n'est pas moi, c'est mon inconscient. »
+
+1. Que répondrait Sartre ?
+2. Que dit le droit sur l'irresponsabilité pénale ?
+3. Quelle phrase de Freud montre que connaître son inconscient n'est pas une excuse ?
+
+Indice : Le Code pénal (article 122-1) parle d'un trouble psychique qui abolit le discernement.
+Indice : Tout le monde a un inconscient : cela suffit-il à être irresponsable ?
+
+Correction :
+
+1. Sartre y verrait de la **mauvaise foi** : un moyen de fuir sa liberté et sa responsabilité.
+2. Une personne n'est pas pénalement responsable seulement si un **trouble psychique a aboli son discernement** (article 122-1). Avoir un inconscient ne suffit pas : tout le monde en a un.
+3. « **Là où était du ça, du moi doit advenir.** » Le but est de reprendre le contrôle, pas de s'excuser.
+
+### Exercice 9 — La psychanalyse est-elle une science ? ⭐
+
+Durée : 20 min
+
+1. Explique pourquoi, selon Popper, la psychanalyse n'est pas une science au sens strict.
+2. Donne un exemple où une interprétation psychanalytique semble pouvoir tout expliquer.
+3. Cela signifie-t-il que la psychanalyse n'a aucune valeur ? Réponds avec Freud (la cure) et Ricœur.
+
+Indice : Relis le critère de Popper dans le chapitre « La science » : la réfutabilité.
+Indice : Une théorie qui explique un comportement et aussi son contraire peut-elle être démentie ?
+Indice : Ricœur propose de voir la psychanalyse comme une interprétation plutôt qu'une science expérimentale.
+
+Correction :
+
+1. Pour Popper, une théorie est scientifique si elle est **réfutable**. Or la psychanalyse explique tout et ne peut jamais être démentie : elle n'est **pas réfutable**.
+2. Si un patient accepte une interprétation, elle est confirmée ; s'il la refuse, on parle de « résistance », ce qui la confirme aussi : aucun fait ne peut la contredire.
+3. Non. Freud montre que l'hypothèse est **légitime** : elle explique les lacunes de la conscience et permet de **soigner** (la cure par la parole). **Ricœur** y voit une **interprétation** : comprendre ses rêves, ses actes et ses symptômes par un détour. Sa valeur n'est pas celle d'une science expérimentale, mais celle d'une méthode pour se comprendre.
+
+### Exercice 10 — Sujet de dissertation ⭐
+
+Durée : 25 min
 
 « L'hypothèse de l'inconscient nous rend-elle irresponsables ? » Propose une problématique et un plan.
+
+Indice : Problématique : si une partie de nous agit à notre insu, pouvons-nous encore répondre de nos actes ?
+Indice : Plan possible : I. L'inconscient semble limiter notre maîtrise (Freud, Spinoza) ; II. Mais en faire une excuse est de la mauvaise foi (Sartre, Alain) ; III. Connaître son inconscient rend plus responsable (« là où était du ça… », Ricœur, le droit).
 
 Correction :
 

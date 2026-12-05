@@ -190,56 +190,147 @@ Trois grandes réponses :
 
 ### Exercice 1 — Droit ou morale ?
 
+Durée : 5 min
+
 Classe chaque règle : (a) « Il est interdit de voler. » (b) « Il faut être reconnaissant envers ses parents. » (c) « Il faut payer ses impôts. » (d) « Il ne faut pas mentir à un ami. »
+
+Indice : Le droit est garanti par une autorité publique avec une sanction ; la morale relève de la conscience.
+Indice : Demande-toi : y a-t-il un juge ou une amende si on ne respecte pas cette règle ?
 
 Correction :
 
 (a) **Droit et morale** : le vol est puni par le Code pénal et condamné moralement. (b) **Morale** : aucun juge ne sanctionne l'ingratitude. (c) **Droit** : sanction par l'administration fiscale. (d) **Morale** : le mensonge entre amis n'est pas puni par la loi.
 
-### Exercice 2 — Légalité ou moralité ?
+### Exercice 2 — La vengeance
 
-Sami respecte les limitations de vitesse uniquement quand il voit un radar. Est-il moral au sens de Kant ? Le droit lui demande-t-il davantage ?
-
-Correction :
-
-Sami agit **conformément** au devoir, mais **par peur** de l'amende, pas **par** devoir : c'est de la **légalité**, pas de la moralité. Le droit ne lui demande rien de plus : il juge les **actes**, pas les intentions. Seule la morale exige qu'il respecte la règle parce qu'elle protège la vie des autres.
-
-### Exercice 3 — La vengeance
+Durée : 10 min
 
 Pourquoi la vengeance n'est-elle pas une forme de justice ? Donne deux raisons.
+
+Indice : Dans la vengeance, qui juge ? La victime est « juge et partie ».
+Indice : Pense à la suite de vengeances sans fin (Hegel, Eschyle).
 
 Correction :
 
 1. La victime est **juge et partie** : elle n'est pas impartiale, sa colère peut lui faire dépasser la mesure.
 2. Chaque vengeance est vécue comme une **nouvelle offense** : elle appelle une contre-vengeance, à l'infini (Hegel). Le procès confie la décision à un **tiers** impartial et met fin au cycle.
 
-### Exercice 4 — Expliquer une citation
+### Exercice 3 — Légalité ou moralité ?
 
-Explique : « Un peuple libre obéit, mais il ne sert pas ; il a des chefs et non pas des maîtres » (Rousseau).
+Durée : 10 min
 
-Correction :
+Sami respecte les limitations de vitesse uniquement quand il voit un radar. Est-il moral au sens de Kant ? Le droit lui demande-t-il davantage ?
 
-Rousseau distingue **obéir** et **servir**. Servir, c'est dépendre de la volonté **arbitraire** d'un maître, qui peut tout exiger. Obéir à des lois, c'est suivre des règles **générales**, connues, valables pour tous, y compris les chefs. Les chefs ne sont alors que les **exécutants** de la loi. L'obéissance à la loi est donc la garantie de la liberté, et non son contraire.
-
-### Exercice 5 — Formel ou réel ?
-
-Le droit au logement est inscrit dans la loi, mais des personnes vivent dans la rue. Quelle critique des droits de l'homme cet exemple illustre-t-il ?
+Indice : Kant distingue agir **conformément** au devoir (légalité) et agir **par** devoir (moralité).
+Indice : Le droit juge les actes extérieurs, pas les intentions.
 
 Correction :
 
-La critique de **Marx** : un droit peut être **formel** (écrit dans la loi) sans être **réel** (effectivement exercé). Les droits proclamés ne suffisent pas : il faut des conditions matérielles pour en profiter. C'est l'enjeu des **droits-créances** (logement, éducation, santé).
+Sami agit **conformément** au devoir, mais **par peur** de l'amende, pas **par** devoir : c'est de la **légalité**, pas de la moralité. Le droit ne lui demande rien de plus : il juge les **actes**, pas les intentions. Seule la morale exige qu'il respecte la règle parce qu'elle protège la vie des autres.
 
-### Exercice 6 — Pourquoi punir ?
+### Exercice 4 — Pourquoi punir ?
+
+Durée : 10 min
 
 Associe chaque phrase à la justification de la peine qu'elle exprime : (a) « Il faut faire un exemple pour que personne ne recommence. » (b) « Il a commis le crime, il doit en répondre. » (c) « La prison doit l'aider à trouver un métier. »
+
+Indice : Trois justifications : rétablir le droit (Hegel), prévenir (Beccaria), corriger et réinsérer.
+Indice : « Faire un exemple » regarde vers l'avenir ; « en répondre » regarde vers le crime passé.
 
 Correction :
 
 (a) **Prévenir** (dissuasion, Beccaria). (b) **Rétablir le droit** : le coupable répond de son acte comme être responsable (Hegel). (c) **Corriger** : réinsérer le condamné.
 
-### Exercice 7 — Sujet de dissertation
+### Exercice 5 — Formel ou réel ?
+
+Durée : 10 min
+
+Le droit au logement est inscrit dans la loi, mais des personnes vivent dans la rue. Quelle critique des droits de l'homme cet exemple illustre-t-il ?
+
+Indice : Rappelle le repère formel / matériel (réel).
+Indice : Quel auteur critique des droits « sur le papier » ?
+
+Correction :
+
+La critique de **Marx** : un droit peut être **formel** (écrit dans la loi) sans être **réel** (effectivement exercé). Les droits proclamés ne suffisent pas : il faut des conditions matérielles pour en profiter. C'est l'enjeu des **droits-créances** (logement, éducation, santé).
+
+### Exercice 6 — Expliquer une citation
+
+Durée : 15 min
+
+Explique : « Un peuple libre obéit, mais il ne sert pas ; il a des chefs et non pas des maîtres » (Rousseau).
+
+Indice : Distingue obéir à des **lois** et servir un **maître**.
+Indice : Obéir à la loi, c'est échapper à la volonté arbitraire d'un homme.
+
+Correction :
+
+Rousseau distingue **obéir** et **servir**. Servir, c'est dépendre de la volonté **arbitraire** d'un maître, qui peut tout exiger. Obéir à des lois, c'est suivre des règles **générales**, connues, valables pour tous, y compris les chefs. Les chefs ne sont alors que les **exécutants** de la loi. L'obéissance à la loi est donc la garantie de la liberté, et non son contraire.
+
+### Exercice 7 — Le droit d'avoir des droits
+
+Durée : 15 min
+
+Hannah Arendt parle d'un « droit d'avoir des droits ».
+
+1. Quelle situation historique l'a conduite à cette idée ?
+2. Explique l'expression.
+3. Quelle limite des droits de l'homme cette idée montre-t-elle ?
+
+Indice : Pense aux apatrides du XXe siècle observés par Arendt.
+Indice : Des droits proclamés « naturels » sont-ils protégés quand personne ne les garantit ?
+
+Correction :
+
+1. Le sort des **apatrides** au XXe siècle : en perdant leur nationalité, ils perdaient en fait tous leurs droits.
+2. Le premier droit est d'**appartenir à une communauté politique** qui garantit les autres droits.
+3. Les droits « de l'homme » ne valent **que s'ils sont garantis** par une communauté politique : sans État ni droit qui les protège, ils restent des mots.
+
+### Exercice 8 — Du supplice à la prison
+
+Durée : 15 min
+
+1. Selon Foucault, comment la façon de punir change-t-elle entre le supplice de Damiens et la prison ?
+2. Qu'est-ce que la « discipline » ? Donne un exemple tiré de la vie au lycée.
+3. Pourquoi Foucault dit-il que le pouvoir de punir devient plus discret, mais plus étendu ?
+
+Indice : Foucault compare le supplice public de Damiens (1757) à l'emploi du temps d'une prison quelques décennies plus tard.
+Indice : Où retrouve-t-on ensuite la « discipline » inventée par la prison ?
+
+Correction :
+
+1. On passe du corps **torturé** en public au corps **surveillé** et **dressé** dans la prison.
+2. La discipline consiste à **surveiller, classer, normaliser**. Au lycée : emploi du temps, appel, notes et classements, règlement intérieur.
+3. On ne voit plus de supplices spectaculaires, mais la surveillance et la normalisation s'étendent à toute la société : école, usine, armée.
+
+### Exercice 9 — Entre les États, une paix possible ? ⭐
+
+Durée : 20 min
+
+Kant propose, dans *Projet de paix perpétuelle* (1795), une fédération d'États libres et un droit cosmopolitique.
+
+1. Pourquoi les relations entre États ressemblent-elles à un état de nature ?
+2. Qu'est-ce que le droit cosmopolitique ?
+3. Le droit international est-il un vrai droit ? Discute avec la définition du droit vue au début du chapitre.
+
+Indice : Pour Kant, entre États, c'est encore l'état de nature.
+Indice : Quelles institutions actuelles héritent de son projet ?
+Indice : Une institution sans force propre peut-elle empêcher une guerre ? Pense à la définition du droit (règle + sanction).
+
+Correction :
+
+1. Il n'existe pas d'autorité au-dessus des États pour juger leurs conflits : chacun se fait justice lui-même, d'où la **guerre**.
+2. Le droit de tout homme d'être accueilli sans hostilité : l'**hospitalité universelle**.
+3. Oui, en partie : il y a des **règles** (traités, chartes) et des **juges** (Cour pénale internationale, 2002). Mais la **sanction** dépend de la bonne volonté des États, qui gardent la force : c'est un droit fragile, qui tend vers l'idéal de Kant sans l'atteindre.
+
+### Exercice 10 — Sujet de dissertation ⭐
+
+Durée : 25 min
 
 « Le droit peut-il se passer de la morale ? » Propose une problématique et un plan.
+
+Indice : Problématique : le droit se suffit-il de la légalité, ou doit-il, pour être juste, s'appuyer sur des valeurs morales ?
+Indice : Plan possible : I. Le droit se distingue de la morale (Kant : légalité/moralité) ; II. Mais un droit sans morale peut être injuste (droits de l'homme, résistance à l'oppression) ; III. Le droit ne force pas la vertu mais protège la liberté de chacun (Kant, Locke).
 
 Correction :
 

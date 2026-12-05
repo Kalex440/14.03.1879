@@ -166,23 +166,139 @@ Pour **Laplace** (1814), un esprit qui connaîtrait toutes les causes ne verrait
 
 ### Exercice 1 — Distinguer fatalité, destin, destinée
 
+Durée : 5 min
+
 Place le bon mot : (a) « Il a eu un grand ___ : il est devenu ministre. » (b) « Quelle ___ ! Toujours la même panne au pire moment. » (c) « Les Moires filent le ___ de chacun. »
+
+Indice : La destinée est ce que devient une vie ; la fatalité est ce qui semble arriver quoi qu'on fasse.
+Indice : Dans la mythologie, les Moires filent le fil de la vie.
 
 Correction :
 
 (a) **destin** ou **destinée** (parcours accompli). (b) **fatalité** (malchance vécue comme inévitable). (c) **destin** (puissance qui fixe le cours de la vie).
 
-### Exercice 2 — Expliquer une citation
+### Exercice 2 — Hasard ou nécessité ?
+
+Durée : 10 min
+
+Dis si c'est un hasard au sens de Cournot : (a) une pierre lâchée tombe ; (b) deux anciens amis se croisent dans une ville inconnue ; (c) un dé donne 6.
+
+Indice : Pour Cournot, le hasard est la rencontre de deux séries causales indépendantes.
+Indice : Une pierre qui tombe obéit à une seule loi ; le dé, lui, dépend de minuscules différences (Poincaré).
+
+Correction :
+
+(a) **Nécessité** : loi de la pesanteur, résultat prévisible. (b) **Hasard** : deux séries causales indépendantes (leurs trajets) qui se croisent. (c) **Hasard** pour nous : les causes (force, rebond) sont connues en principe, mais impossibles à calculer en pratique (Poincaré).
+
+### Exercice 3 — Les sens du mot destin
+
+Durée : 10 min
+
+Classe chaque phrase selon le sens du mot destin (destin-puissance, destinée, destin social) :
+
+(a) « Les dieux avaient décidé de sa mort. »
+(b) « Fils d'ouvrier, il pensait que les études longues n'étaient pas pour lui. »
+(c) « Elle a eu un destin extraordinaire : de bergère à cheffe d'entreprise. »
+
+Indice : Le cours distingue le destin-puissance, le destin-parcours (destinée) et le destin social.
+Indice : Qui ou quoi « décide » dans chaque exemple : une puissance, la vie elle-même, ou le milieu ?
+
+Correction :
+
+(a) **Destin-puissance** : une puissance (les dieux) fixe d'avance la vie.
+(b) **Destin social** : ce que le milieu semble réserver d'avance (Bourdieu, habitus).
+(c) **Destinée** (destin-parcours) : ce que devient une vie, son accomplissement.
+
+### Exercice 4 — Expliquer une citation
+
+Durée : 10 min
 
 Explique : « Les destins conduisent celui qui consent, ils traînent celui qui résiste. »
+
+Indice : La phrase est de Cléanthe, citée par Sénèque : c'est la sagesse stoïcienne.
+Indice : Le sage ne change pas le destin ; que change-t-il alors ?
 
 Correction :
 
 Le destin est le même pour tous, mais **l'attitude** change tout. Qui consent **avance de lui-même**, avec calme ; qui résiste est **entraîné de force** et souffre inutilement. C'est la leçon stoïcienne : ne pas pouvoir changer les événements ne nous empêche pas de changer **notre jugement** sur eux.
 
-### Exercice 3 — Sujet de dissertation
+### Exercice 5 — Le hasard d'Aristote
+
+Durée : 15 min
+
+1. Raconte l'exemple d'Aristote dans la *Physique*.
+2. Pourquoi est-ce un hasard, alors que chaque action a une raison ?
+3. Quel auteur précisera cette idée avec les « séries causales » ?
+
+Indice : L'exemple : un homme va au marché pour une autre raison et y rencontre son débiteur.
+Indice : Le résultat aurait pu être voulu, mais il n'a pas été visé.
+
+Correction :
+
+1. Un homme va au marché pour une autre raison et y **rencontre son débiteur**, qui le rembourse.
+2. Chaque action a sa raison, mais la **rencontre** n'a pas été **visée** : c'est la coïncidence d'actions qui ne se rapportent pas l'une à l'autre, avec un résultat qui aurait pu être voulu.
+3. **Cournot** : le hasard est la rencontre de deux séries causales indépendantes.
+
+### Exercice 6 — Expliquer une citation
+
+Durée : 15 min
+
+Explique : « Un coup de dés jamais n'abolira le hasard » (Mallarmé).
+
+Indice : Mallarmé dit qu'aucun coup de dés, aucun calcul, ne supprime totalement l'imprévu.
+Indice : Face au hasard, l'homme peut subir, ou faire de l'imprévu une occasion.
+
+Correction :
+
+Même en lançant les dés **volontairement**, le résultat échappe à notre volonté. L'acte humain ne **supprime pas** le hasard, il **s'y expose**. Mallarmé parle aussi de poésie : le poème ne supprime pas l'incertitude du sens.
+
+### Exercice 7 — Bourdieu : un destin modifiable ?
+
+Durée : 15 min
+
+Un élève brillant d'un milieu modeste dit : « Les grandes écoles, ce n'est pas pour nous. »
+
+1. Explique cette phrase avec la notion d'habitus de Bourdieu.
+2. Pourquoi ce destin n'est-il pas une fatalité ?
+3. Que pourrait répondre Sartre à cet élève ?
+
+Indice : L'habitus : goûts et ambitions façonnés par le milieu.
+Indice : Si le destin social est fabriqué par la société, peut-il être changé ? Par quoi, selon le cours ?
+
+Correction :
+
+1. Ses ambitions sont façonnées par son **milieu** : il **s'interdit** une voie sans l'avoir essayée. C'est l'**habitus**.
+2. Ce destin est **fabriqué socialement**, pas naturel : il est donc **modifiable**, notamment par l'**école**.
+3. Sartre lui dirait que l'homme n'est « rien d'autre que ce qu'il se fait » : son milieu fixe des limites de fait (la **facticité**), mais c'est à lui de faire son **projet**.
+
+### Exercice 8 — Hasard : ignorance ou réalité ? ⭐
+
+Durée : 20 min
+
+« Le hasard n'existe pas : c'est seulement le nom de notre ignorance. »
+
+1. Quel auteur défend cette thèse ? Avec quelle image ?
+2. Montre avec Poincaré que, même si tout est causé, nous ne pouvons pas toujours prévoir.
+3. Montre avec Épicure et Monod qu'on peut défendre un hasard **objectif**.
+
+Indice : Pour Laplace, le hasard n'est que le nom de notre ignorance.
+Indice : Poincaré montre qu'un phénomène déterministe peut être imprévisible pour nous.
+Indice : Pour Monod, les mutations de l'ADN sont aléatoires : le hasard est objectif.
+
+Correction :
+
+1. **Laplace** (1814) : un esprit qui connaîtrait toutes les forces et toutes les positions (le « démon de Laplace ») ne verrait aucun hasard.
+2. **Poincaré** : de **minuscules différences** au départ produisent des effets très différents ; un phénomène déterministe devient **imprévisible** pour nous (théorie du chaos). Le hasard est alors pratique, même s'il n'est pas absolu.
+3. **Épicure** : les atomes dévient légèrement au hasard (le **clinamen**). **Monod** : l'évolution repose sur des **mutations aléatoires** triées par la sélection naturelle : le hasard est **constitutif** du vivant.
+
+### Exercice 9 — Sujet de dissertation ⭐
+
+Durée : 25 min
 
 « Chacun est-il maître de son destin ? » Propose un plan.
+
+Indice : Problématique : sommes-nous les auteurs de notre vie, ou le jouet de forces (mythes, Providence, milieu social) qui la fixent d'avance ?
+Indice : Plan possible : I. Le destin semble nous dépasser (Moires, stoïciens, Bourdieu) ; II. Pourtant il n'y a pas de destin écrit (Sartre : projet) ; III. Être maître de son destin, c'est le consentir ou le transformer (stoïciens, Nietzsche, l'école contre le destin social).
 
 Correction :
 
@@ -190,25 +306,14 @@ Correction :
 2. **Non** : naissance, milieu (Bourdieu), hasard, mort ; les mythes grecs montrent un destin plus fort que l'homme.
 3. **Dépassement** : on n'est pas maître de **tout**, mais on est maître de **ce qu'on fait de ce qu'on a** (stoïciens, facticité chez Sartre).
 
-### Exercice 4 — Hasard ou nécessité ?
+### Exercice 10 — Sujet de dissertation ⭐
 
-Dis si c'est un hasard au sens de Cournot : (a) une pierre lâchée tombe ; (b) deux anciens amis se croisent dans une ville inconnue ; (c) un dé donne 6.
-
-Correction :
-
-(a) **Nécessité** : loi de la pesanteur, résultat prévisible. (b) **Hasard** : deux séries causales indépendantes (leurs trajets) qui se croisent. (c) **Hasard** pour nous : les causes (force, rebond) sont connues en principe, mais impossibles à calculer en pratique (Poincaré).
-
-### Exercice 5 — Expliquer une citation
-
-Explique : « Un coup de dés jamais n'abolira le hasard » (Mallarmé).
-
-Correction :
-
-Même en lançant les dés **volontairement**, le résultat échappe à notre volonté. L'acte humain ne **supprime pas** le hasard, il **s'y expose**. Mallarmé parle aussi de poésie : le poème ne supprime pas l'incertitude du sens.
-
-### Exercice 6 — Sujet de dissertation
+Durée : 25 min
 
 « Le hasard existe-t-il vraiment ? » Propose un plan.
+
+Indice : Problématique : le hasard est-il dans les choses, ou seulement dans notre ignorance des causes ?
+Indice : Plan possible : I. Le hasard n'est qu'ignorance (Laplace) ; II. Il est réel : rencontre de séries (Cournot), chaos (Poincaré), mutations (Monod) ; III. On peut le mesurer (Pascal) et en faire une occasion de liberté (Mallarmé).
 
 Correction :
 

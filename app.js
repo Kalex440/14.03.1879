@@ -120,8 +120,11 @@
   function lireExos(t) {
     return t.split(/^(?=### )/m).map(b => b.trim()).filter(b => b.startsWith("### ")).map(b => {
       const titre = b.match(/^### (.*)/)[1]; const reste = b.replace(/^### .*\n?/, "");
-      const [enonce, ...corr] = reste.split(/^\s*\**correction\s*:?\**\s*$/im);
-      return { titre, enonce: enonce.trim(), corr: corr.join("\n").trim() };
+      const [enonce0, ...corr] = reste.split(/^\s*\**correction\s*:?\**\s*$/im);
+      /* lignes « Indice : … » (une ou plusieurs, dévoilées une à une) et « Durée : 10 min » ; ⭐ dans le titre = exercice prépa */
+      const indices = [], dur = (enonce0.match(/^\s*Dur[ée]e\s*:\s*(\d+)/im) || [])[1];
+      const enonce = enonce0.replace(/^\s*Indice\s*:\s*(.+)$/gim, (mm, t) => { indices.push(t.trim()); return ""; }).replace(/^\s*Dur[ée]e\s*:.*$/gim, "");
+      return { titre: titre.replace(/\s*⭐\s*/g, " ").trim(), prepa: /⭐/.test(titre), indices, duree: dur ? +dur : 0, enonce: enonce.trim(), corr: corr.join("\n").trim() };
     });
   }
 
@@ -250,8 +253,9 @@
     if (onglet === "cours" && window.Pedago) Pedago.cours(p, m, c);
     if (onglet === "etudes") noter(p, m, c, cid, "etude");
     if (onglet === "exercices" && m.id === "philosophie") noter(p, m, c, cid, "exo");
-    else if (onglet === "exercices") p.innerHTML = c.exercices.map((x, i) => `<section class="card"><h2>${md(x.titre, true)}</h2>${md(x.enonce)}
+    else if (onglet === "exercices") p.innerHTML = c.exercices.map((x, i) => `<section class="card exo" data-i="${i}"><h2>${md(x.titre, true)}</h2>${md(x.enonce)}
       ${x.corr ? `<details><summary>Voir la correction</summary><div class="corr">${md(x.corr)}</div></details>` : ""}</section>`).join("") + `<section class="card pg-bilan-exos"><h2>🏁 J'ai fini les exercices</h2><p class="note">Combien en as-tu réussi <b>sans regarder la correction</b> ? Sois honnête, c'est pour toi.</p><div class="pg-choix">${Array.from({ length: c.exercices.length + 1 }, (_, n) => `<button type="button" class="btn alt sm" data-n="${n}">${n} / ${c.exercices.length}</button>`).join("")}</div></section>`;
+    if (onglet === "exercices" && window.Pedago) Pedago.exos(p, c.exercices);
     if (onglet === "exercices" && m.id !== "philosophie") p.querySelectorAll(".pg-bilan-exos [data-n]").forEach(b => b.onclick = () => window.Pedago && Pedago.fete(b.closest("section"), +b.dataset.n / c.exercices.length));
     if (onglet === "qcm") qcm(p, m, c);
     if (onglet === "flashcards") cartes(p, m, c);

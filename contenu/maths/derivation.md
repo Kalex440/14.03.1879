@@ -46,36 +46,174 @@ $$y = f'(a)(x-a)+f(a)$$
 
 ## Exercices
 
-### Exercice 1 — Calculer des dérivées
+### Exercice 1 — Dérivées usuelles
+
+Durée : 5 min
+
+Calcule la dérivée de chaque fonction :
+
+1. $f_1(x) = x^5$
+2. $f_2(x) = 7$
+3. $f_3(x) = 4x^3$
+4. $f_4(x) = \sqrt{x} + \dfrac{1}{x}$ (pour $x>0$)
+
+Indice : Utilise le tableau des dérivées usuelles : $(x^n)' = nx^{n-1}$, la dérivée d'une constante est $0$.
+Indice : Pour $f_3$, $(ku)' = ku'$ ; pour $f_4$, la dérivée d'une somme est la somme des dérivées.
+
+Correction :
+
+1. $f_1'(x) = 5x^4$
+2. $f_2'(x) = 0$ (fonction constante)
+3. $f_3'(x) = 4 \times 3x^2 = 12x^2$
+4. $f_4'(x) = \dfrac{1}{2\sqrt{x}} - \dfrac{1}{x^2}$
+
+### Exercice 2 — Calculer des dérivées
+
+Durée : 5 min
 
 Calcule la dérivée de chaque fonction :
 
 1. $f(x) = 3x^2 - 5x + 2$
 2. $g(x) = x^3 + \dfrac{1}{x}$
 
+Indice : Dérive chaque terme séparément : $(3x^2)' = 3 \times 2x$, $(-5x)' = -5$, $(2)' = 0$.
+Indice : $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$.
+
 Correction :
 
 1. $f'(x) = 3 \times 2x - 5 = 6x - 5$
 2. $g'(x) = 3x^2 - \dfrac{1}{x^2}$
 
-### Exercice 2 — Tangente
+### Exercice 3 — Le taux d'accroissement
+
+Durée : 10 min
+
+Soit $f(x) = x^2$ et $a = 3$.
+
+1. Calcule le taux d'accroissement $\dfrac{f(3+h)-f(3)}{h}$ pour $h \neq 0$.
+2. En déduire que $f$ est dérivable en $3$ et donner $f'(3)$.
+
+Indice : Développe $(3+h)^2 = 9 + 6h + h^2$.
+Indice : Simplifie par $h$, puis fais tendre $h$ vers $0$.
+
+Correction :
+
+1. $\dfrac{(3+h)^2 - 9}{h} = \dfrac{6h + h^2}{h} = 6 + h$.
+2. Quand $h$ tend vers $0$, $6 + h$ tend vers $6$ : $f$ est dérivable en $3$ et $f'(3) = 6$ (ce qu'on retrouve avec $f'(x) = 2x$).
+
+### Exercice 4 — Tangente
+
+Durée : 10 min
 
 Soit $f(x) = x^2$. Donne l'équation de la tangente à la courbe au point d'abscisse $1$.
+
+Indice : La formule est $y = f'(a)(x-a) + f(a)$ avec $a = 1$.
+Indice : Calcule d'abord $f(1)$, puis $f'(x)$ et $f'(1)$.
 
 Correction :
 
 $f(1) = 1$ et $f'(x) = 2x$ donc $f'(1) = 2$.
 Équation : $y = 2(x-1) + 1$, soit $y = 2x - 1$.
 
-### Exercice 3 — Variations
+### Exercice 5 — Dérivée d'un produit
+
+Durée : 10 min
+
+Soit $f(x) = (2x+1)(x^2-3)$. Calcule $f'(x)$ de deux façons : avec la formule du produit, puis en développant d'abord.
+
+Indice : Pose $u(x) = 2x+1$ et $v(x) = x^2-3$, puis utilise $(uv)' = u'v + uv'$.
+Indice : En développant : $f(x) = 2x^3 + x^2 - 6x - 3$.
+
+Correction :
+
+Avec la formule : $u' = 2$, $v' = 2x$, donc $f'(x) = 2(x^2-3) + (2x+1)(2x) = 2x^2 - 6 + 4x^2 + 2x = 6x^2 + 2x - 6$.
+En développant : $f(x) = 2x^3 + x^2 - 6x - 3$, donc $f'(x) = 6x^2 + 2x - 6$. Les deux méthodes donnent le même résultat.
+
+### Exercice 6 — Dérivée d'un quotient
+
+Durée : 10 min
+
+Soit $f(x) = \dfrac{3x-1}{x+2}$ pour $x \neq -2$. Calcule $f'(x)$ et donne son signe.
+
+Indice : Pose $u(x) = 3x-1$ et $v(x) = x+2$, puis utilise $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$.
+Indice : Un carré est toujours positif : regarde le signe du numérateur.
+
+Correction :
+
+$u' = 3$ et $v' = 1$, donc $f'(x) = \dfrac{3(x+2) - (3x-1)}{(x+2)^2} = \dfrac{7}{(x+2)^2}$.
+Le numérateur $7$ est positif et le dénominateur est un carré : $f'(x) > 0$. $f$ est croissante sur $]-\infty\,;-2[$ et sur $]-2\,;+\infty[$.
+
+### Exercice 7 — Variations
+
+Durée : 10 min
 
 Étudie les variations de $f(x) = x^2 - 4x + 1$ sur $\mathbb{R}$.
+
+Indice : Calcule $f'(x)$, puis cherche quand $f'(x) > 0$.
+Indice : Là où $f'$ change de signe, $f$ admet un extremum : calcule sa valeur.
 
 Correction :
 
 $f'(x) = 2x - 4$. $f'(x) > 0 \iff x > 2$.
 Donc $f$ est décroissante sur $]-\infty\,;2]$ et croissante sur $[2\,;+\infty[$.
 Minimum en $x = 2$ : $f(2) = 4 - 8 + 1 = -3$.
+
+### Exercice 8 — Variations d'une fonction de degré 3
+
+Durée : 15 min
+
+Soit $f(x) = x^3 - 12x + 5$ sur $\mathbb{R}$.
+
+1. Calcule $f'(x)$ et factorise-la.
+2. Dresse le tableau de signes de $f'$ puis le tableau de variations de $f$.
+3. Donne les extremums locaux de $f$.
+
+Indice : $f'(x) = 3x^2 - 12 = 3(x^2 - 4)$ : reconnais une identité remarquable.
+Indice : $x^2 - 4 = (x-2)(x+2)$ s'annule en $-2$ et en $2$ ; entre les racines, le signe est celui de $-3$.
+
+Correction :
+
+1. $f'(x) = 3x^2 - 12 = 3(x-2)(x+2)$.
+2. $f'(x) > 0$ sur $]-\infty\,;-2[$ et sur $]2\,;+\infty[$, $f'(x) < 0$ sur $]-2\,;2[$. Donc $f$ est croissante sur $]-\infty\,;-2]$, décroissante sur $[-2\,;2]$, croissante sur $[2\,;+\infty[$.
+3. Maximum local : $f(-2) = -8 + 24 + 5 = 21$. Minimum local : $f(2) = 8 - 24 + 5 = -11$.
+
+### Exercice 9 — Tangentes passant par un point ⭐
+
+Durée : 20 min
+
+Soit $f(x) = x^2$ et $\mathcal{C}$ sa courbe. On cherche les tangentes à $\mathcal{C}$ qui passent par le point $A(1\,;-3)$.
+
+1. Montre que la tangente au point d'abscisse $a$ a pour équation $y = 2ax - a^2$.
+2. Écris la condition « cette tangente passe par $A$ » et résous l'équation obtenue.
+3. Donne les équations des tangentes trouvées.
+
+Indice : Applique $y = f'(a)(x-a) + f(a)$ avec $f'(a) = 2a$ et $f(a) = a^2$, puis développe.
+Indice : Remplace $x$ par $1$ et $y$ par $-3$ : tu obtiens une équation du second degré en $a$.
+Indice : $a^2 - 2a - 3 = 0$ a pour discriminant $\Delta = 16$.
+
+Correction :
+
+1. $y = 2a(x - a) + a^2 = 2ax - 2a^2 + a^2 = 2ax - a^2$.
+2. $A$ est sur la tangente si $-3 = 2a \times 1 - a^2$, soit $a^2 - 2a - 3 = 0$. $\Delta = 4 + 12 = 16$, donc $a = \dfrac{2 - 4}{2} = -1$ ou $a = \dfrac{2 + 4}{2} = 3$.
+3. Pour $a = -1$ : $y = -2x - 1$. Pour $a = 3$ : $y = 6x - 9$. Il y a **deux tangentes** qui passent par $A$.
+
+### Exercice 10 — Dérivable ou pas en 0 ? ⭐
+
+Durée : 20 min
+
+1. Avec le taux d'accroissement, montre que $g(x) = \sqrt{x}$ n'est **pas** dérivable en $0$.
+2. Soit $f(x) = x\sqrt{x}$ sur $[0\,;+\infty[$. Montre que $f$ est dérivable en $0$ et donne $f'(0)$.
+3. Pour $x > 0$, calcule $f'(x)$ avec la formule du produit et simplifie.
+
+Indice : Pour $g$ : $\dfrac{\sqrt{h} - 0}{h} = \dfrac{1}{\sqrt{h}}$ ; que se passe-t-il quand $h$ tend vers $0$ ?
+Indice : Pour $f$ : $\dfrac{h\sqrt{h} - 0}{h} = \sqrt{h}$.
+Indice : Pour la question 3, $\dfrac{x}{2\sqrt{x}} = \dfrac{\sqrt{x}}{2}$.
+
+Correction :
+
+1. Pour $h > 0$, $\dfrac{g(h) - g(0)}{h} = \dfrac{\sqrt{h}}{h} = \dfrac{1}{\sqrt{h}}$, qui tend vers $+\infty$ quand $h$ tend vers $0$ : ce n'est pas un nombre réel, donc $g$ n'est pas dérivable en $0$ (la tangente est verticale).
+2. $\dfrac{f(h) - f(0)}{h} = \dfrac{h\sqrt{h}}{h} = \sqrt{h}$, qui tend vers $0$ : $f$ est dérivable en $0$ et $f'(0) = 0$.
+3. $f'(x) = 1 \times \sqrt{x} + x \times \dfrac{1}{2\sqrt{x}} = \sqrt{x} + \dfrac{\sqrt{x}}{2} = \dfrac{3}{2}\sqrt{x}$.
 
 ## QCM
 

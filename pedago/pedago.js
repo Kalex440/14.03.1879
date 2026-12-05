@@ -294,6 +294,52 @@
       });
     }).catch(() => {});
   }
+  /* ✏️ EXERCICES : niveau progressif, ⭐ prépa, 💡 indices un par un, ⏳ minuteur lancé en cliquant sur Ti Kamé */
+  let exoMinut = null;
+  function exos(p, liste) {
+    const cartes = [...p.querySelectorAll("section.exo[data-i], section.etude[data-i]")];
+    if (!cartes.length) return;
+    const n = liste.length;
+    const niveau = i => { const r = n <= 1 ? 0 : i / (n - 1); return r < .3 ? ["🌱", "Échauffement", "n1"] : r < .7 ? ["🌿", "Entraînement", "n2"] : ["🌳", "Approfondissement", "n3"]; };
+    const intro = document.createElement("div"); intro.className = "card pg-exo-intro";
+    intro.innerHTML = `<img src="${KAME("salut")}" alt=""><p>Les exercices vont du plus facile au plus difficile. Bloqué ? Ouvre un <b>💡 indice</b> avant la correction. Les exercices <b>⭐ Prépa</b> visent la classe prépa. Pour te chronométrer, <b>clique sur moi</b> dans un exercice : je retourne mon sablier !</p>`;
+    p.prepend(intro);
+    cartes.forEach(sec => {
+      const i = +sec.dataset.i, x = liste[i]; if (!x) return;
+      const [ic, nom, cl] = niveau(i), min = x.duree || (cl === "n1" ? 5 : cl === "n2" ? 10 : 20);
+      const h2 = sec.querySelector("h2");
+      h2.insertAdjacentHTML("beforebegin", `<div class="pg-exo-tete"><span class="pg-niv ${cl}">${ic} ${nom}</span>${x.prepa ? `<span class="pg-prepa" title="Exercice de niveau classe préparatoire">⭐ Prépa</span>` : ""}<span class="pg-exo-num">${i + 1} / ${n}</span>
+        <button type="button" class="pg-chrono" aria-label="Lancer le minuteur de ${min} minutes avec Ti Kamé"><img src="${KAME("salut")}" alt=""><span class="pg-sablier" aria-hidden="true">⏳</span><span class="pg-chrono-t">${min} min</span></button></div>`);
+      if (x.indices && x.indices.length) {
+        const zone = document.createElement("div"); zone.className = "pg-indices";
+        zone.innerHTML = `<button type="button" class="btn alt sm pg-ind-btn">💡 Indice 1 / ${x.indices.length}</button><ol class="pg-ind-liste"></ol>`;
+        const avant = sec.querySelector("details, .voir, label.note") ; avant ? avant.before(zone) : sec.appendChild(zone);
+        let k = 0; const bt = zone.querySelector(".pg-ind-btn"), ol = zone.querySelector("ol");
+        bt.onclick = () => { if (k >= x.indices.length) return; const li = document.createElement("li"); li.innerHTML = A.md ? A.md(x.indices[k], true) : esc(x.indices[k]); ol.appendChild(li); k++;
+          bt.textContent = k < x.indices.length ? `💡 Indice ${k + 1} / ${x.indices.length}` : "💡 Plus d'indice : à toi de jouer !"; bt.disabled = k >= x.indices.length;
+          if (window.renderMathInElement) try { renderMathInElement(li, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); } catch (e) {} };
+      }
+      const ch = sec.querySelector(".pg-chrono");
+      ch.onclick = () => chronoExo(sec, ch, min);
+    });
+  }
+  function chronoExo(sec, ch, min) {
+    const t = ch.querySelector(".pg-chrono-t");
+    if (exoMinut && exoMinut.ch === ch) { /* 2e clic : arrêter */
+      clearInterval(exoMinut.id); exoMinut = null; ch.classList.remove("on"); t.textContent = min + " min"; ch.setAttribute("aria-label", `Lancer le minuteur de ${min} minutes avec Ti Kamé`); return; }
+    if (exoMinut) { clearInterval(exoMinut.id); exoMinut.ch.classList.remove("on"); exoMinut.ch.querySelector(".pg-chrono-t").textContent = exoMinut.min + " min"; }
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    ch.classList.remove("flip"); void ch.offsetWidth; ch.classList.add("flip", "on");
+    ch.setAttribute("aria-label", "Arrêter le minuteur");
+    const fin = Date.now() + min * 6e4;
+    const maj = () => {
+      const r = Math.max(0, fin - Date.now()), s = Math.ceil(r / 1000);
+      t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      if (r <= 0) { clearInterval(exoMinut.id); exoMinut = null; ch.classList.remove("on"); t.textContent = "⏰ fini"; carillon();
+        alerteDouce(`⏰ Les ${min} minutes sont passées ! Si tu bloques encore, ouvre un 💡 indice, puis la correction.`); }
+    };
+    exoMinut = { ch, min, id: setInterval(maj, 500) }; maj();
+  }
   function planCours(zone, cours, art) {
     zone.innerHTML = `<div class="card pg-plan"><h2>🗺️ Le plan du cours</h2><p class="note">Lire le plan avant le cours aide ton cerveau à ranger les idées. Pour chaque partie, demande-toi : « qu'est-ce que je sais déjà là-dessus ? »</p>
       <ol>${cours.map((x, i) => `<li><a href="#" data-i="${i}">${esc(x.titre)}</a></li>`).join("")}</ol></div>`;
@@ -715,7 +761,7 @@
     init(outils) { A = outils; sac(); if (voixKame()) setTimeout(kameListe, 1500); },
     _phrases: el => decoupe(texteLisible(el)).map(t => [hache(t), t]),
     page(main, nom) { voix.stop(); return nom === "revision" ? pageRevision(main) : pageMethodes(main); },
-    cours: coursOutils, accueil, fete, voix: () => voix.choisir(), quitter() { voix.stop(); document.querySelectorAll(".pg-pod audio").forEach(x => x.pause()); }
+    cours: coursOutils, exos, accueil, fete, voix: () => voix.choisir(), quitter() { if (exoMinut) { clearInterval(exoMinut.id); exoMinut = null; } voix.stop(); document.querySelectorAll(".pg-pod audio").forEach(x => x.pause()); }
   };
   appliquer();
   /* modules de nature-justice/ : toutes les notes passent par saveResult() */

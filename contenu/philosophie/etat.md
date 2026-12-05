@@ -194,7 +194,12 @@ Pour **Rousseau** (*Du contrat social*, 1762), la **souveraineté** appartient a
 
 ### Exercice 1 — État, gouvernement ou nation ?
 
+Durée : 5 min
+
 Complète avec le bon mot : (a) « Le ... a démissionné après les élections. » (b) « La ... française s'est construite au fil de l'histoire. » (c) « L'... prélève l'impôt et rend la justice. »
+
+Indice : Le gouvernement dirige l'État pour un temps ; la nation est une communauté de culture et d'histoire.
+Indice : Qui prélève l'impôt et rend la justice de façon durable, quel que soit le gouvernement ?
 
 Correction :
 
@@ -202,7 +207,12 @@ Correction :
 
 ### Exercice 2 — Appliquer la définition de Weber
 
+Durée : 10 min
+
 Une milice privée arrête et punit un voleur dans un quartier. Pourquoi, selon Weber, est-ce contraire à l'idée d'État ?
+
+Indice : Rappelle la définition de Weber : le monopole de la violence physique **légitime**.
+Indice : Une milice privée a-t-elle le droit de punir ? Qui seul peut user de la force de façon légitime ?
 
 Correction :
 
@@ -210,31 +220,118 @@ L'État a le **monopole** de la violence physique **légitime**. La milice utili
 
 ### Exercice 3 — Classer les fonctions de l'État
 
+Durée : 10 min
+
 Associe chaque fonction à l'auteur qui l'a mise en avant : (a) garantir la paix ; (b) protéger la vie, la liberté et les biens ; (c) permettre à chacun d'user librement de sa raison.
+
+Indice : Pense à Hobbes (la sécurité), Locke (les droits naturels) et Spinoza (la liberté).
+Indice : Pour Spinoza, la fin de l'État est la liberté, notamment celle de penser.
 
 Correction :
 
 (a) **Hobbes** (*Léviathan*). (b) **Locke** (*Second traité*). (c) **Spinoza** (*Traité théologico-politique*, XX : « la fin de l'État est en réalité la liberté »).
 
-### Exercice 4 — Expliquer une citation
+### Exercice 4 — Repère légal / légitime
+
+Durée : 10 min
+
+Une loi votée selon les règles retire le droit de vote à une partie de la population. Est-elle légale ? Est-elle légitime ? Justifie.
+
+Indice : Légal = conforme aux lois en vigueur. Légitime = juste, fondé en droit, reconnu comme valable.
+Indice : Une loi votée régulièrement peut-elle contredire l'égalité des citoyens ?
+
+Correction :
+
+Elle est **légale** : elle a été adoptée selon la procédure prévue. Mais elle n'est pas **légitime** : elle contredit l'égalité des citoyens et la souveraineté du **peuple tout entier** (Rousseau). Un État peut donc être légal sans être juste.
+
+### Exercice 5 — Expliquer une citation
+
+Durée : 10 min
 
 Explique : « Pour qu'on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir » (Montesquieu).
+
+Indice : Que se passe-t-il si un seul homme ou un seul organe fait les lois, les exécute et juge ?
+Indice : Pense à la séparation des pouvoirs : législatif, exécutif, judiciaire.
 
 Correction :
 
 Montesquieu part d'un constat : tout pouvoir tend à l'**abus**. Compter sur la vertu des dirigeants ne suffit pas. Il faut donc une **organisation** (« la disposition des choses ») où les pouvoirs législatif, exécutif et judiciaire sont **séparés** et se **limitent** l'un l'autre. Exemple : un juge indépendant peut condamner un ministre.
 
-### Exercice 5 — Despotisme doux
+### Exercice 6 — Despotisme doux
+
+Durée : 10 min
 
 Donne un exemple actuel qui pourrait illustrer le « pouvoir tutélaire » décrit par Tocqueville, puis explique pourquoi il menace la liberté.
+
+Indice : Tocqueville décrit un pouvoir doux qui veut le bonheur des citoyens à leur place.
+Indice : Cherche un exemple où l'on décide pour les citoyens « pour leur bien », sans qu'ils aient à réfléchir ni à participer.
 
 Correction :
 
 Exemple possible : des citoyens qui attendent tout de l'État et ne votent plus, ne s'engagent plus dans aucune association. Le pouvoir ne les **opprime** pas : il les **dispense** de penser et d'agir. La liberté se perd alors **doucement**, par habitude et par confort, sans violence.
 
-### Exercice 6 — Sujet de dissertation
+### Exercice 7 — Hobbes ou Locke ?
+
+Durée : 15 min
+
+1. Pour quelle raison principale les hommes créent-ils un État selon Hobbes ? Et selon Locke ?
+2. Un gouvernement confisque les biens de ses opposants. Que répondrait Locke ? Pourquoi la réponse de Hobbes serait-elle plus embarrassante ?
+
+Indice : Pour Hobbes, l'état de nature est la guerre de chacun contre chacun ; pour Locke, l'État doit protéger des droits que les hommes ont déjà.
+Indice : Chez Locke, que garde le peuple si le gouvernement trahit sa mission ?
+
+Correction :
+
+1. **Hobbes** : pour sortir de la guerre de chacun contre chacun et obtenir la **sécurité** ; les hommes donnent leur pouvoir à un souverain. **Locke** : pour **protéger les droits naturels** (la vie, la liberté, la propriété) que les hommes possèdent déjà.
+2. **Locke** : le gouvernement trahit sa mission, qui est de protéger la propriété ; le peuple garde un **droit de résistance**. **Hobbes** : le souverain a reçu tout le pouvoir pour garantir la paix ; tant qu'il assure la sécurité, il est difficile de lui résister sans risquer de revenir à la guerre de tous contre tous.
+
+### Exercice 8 — Le renard et le lion
+
+Durée : 15 min
+
+Machiavel conseille au prince d'être à la fois **renard** et **lion**.
+
+1. Que symbolise chaque animal ?
+2. Pourquoi faut-il les deux ?
+3. Ce conseil est-il moral ? Qu'est-ce que cela nous apprend sur la politique selon Machiavel ?
+
+Indice : Chez Machiavel, le renard représente la ruse, le lion représente la force.
+Indice : Pourquoi la force seule ou la ruse seule ne suffisent-elles pas à garder le pouvoir ?
+
+Correction :
+
+1. Le **renard** symbolise la ruse : il reconnaît les pièges. Le **lion** symbolise la force : il effraie les loups.
+2. Le lion seul tombe dans les pièges, le renard seul ne fait peur à personne : pour garder le pouvoir, il faut **les deux**.
+3. Ce conseil n'est pas moral au sens habituel : Machiavel sépare la politique de la morale. La politique est l'art de **conquérir et conserver** le pouvoir, avec les moyens efficaces.
+
+### Exercice 9 — Un État trop puissant ? ⭐
+
+Durée : 20 min
+
+On dit parfois : « Plus l'État est fort, plus nous sommes protégés. »
+
+1. Montre, avec Hobbes, ce que cette phrase a de vrai.
+2. Montre, avec Arendt et Tocqueville, ce qu'elle a de dangereux.
+3. Propose une conclusion nuancée qui s'appuie sur l'idée d'État de droit.
+
+Indice : Relis la partie sur Arendt : en quoi le totalitarisme est-il plus qu'une dictature ?
+Indice : Oppose deux dangers : l'absence d'État (Hobbes) et l'excès d'État (Arendt, Tocqueville).
+Indice : Quelle réponse le cours donne-t-il pour garder l'État sans qu'il devienne une menace ?
+
+Correction :
+
+1. **Hobbes** : sans un pouvoir commun assez fort, c'est la guerre de chacun contre chacun ; la puissance de l'État garantit la **sécurité**.
+2. **Arendt** : le totalitarisme veut contrôler **toute** la vie, même privée, par l'idéologie et la terreur ; un État tout-puissant ne protège plus, il écrase. **Tocqueville** : même un pouvoir doux, qui veut notre bien, peut nous rendre passifs et nous retirer notre liberté.
+3. Ce n'est pas la **force** de l'État qui protège, mais sa **limitation** : dans un **État de droit**, avec la séparation des pouvoirs (Montesquieu), les gouvernants sont eux-mêmes soumis aux lois. L'État doit être assez fort pour garantir la paix, mais limité pour ne pas menacer la liberté.
+
+### Exercice 10 — Sujet de dissertation ⭐
+
+Durée : 25 min
 
 « L'État est-il au service de tous ? » Propose une problématique et un plan.
+
+Indice : Repère le paradoxe : l'État prétend servir l'intérêt général, mais il peut servir une partie (Marx) ou écraser l'individu (Nietzsche).
+Indice : Plan possible : I. Oui, par définition (Hobbes, Rousseau) ; II. Mais il peut servir certains ou dominer (Marx, Tocqueville, Arendt) ; III. Il sert tous s'il est limité et contrôlé (Montesquieu, État de droit).
 
 Correction :
 
@@ -243,14 +340,6 @@ Correction :
 1. **Oui en principe** : il exprime la volonté générale (Rousseau) et réalise l'universel (Hegel).
 2. **Non en fait** : il peut être l'instrument d'une classe (Marx) ou d'un parti (totalitarisme, Arendt).
 3. **Il doit être contrôlé** pour rester au service de tous : séparation des pouvoirs (Montesquieu), participation des citoyens (Tocqueville).
-
-### Exercice 7 — Repère légal / légitime
-
-Une loi votée selon les règles retire le droit de vote à une partie de la population. Est-elle légale ? Est-elle légitime ? Justifie.
-
-Correction :
-
-Elle est **légale** : elle a été adoptée selon la procédure prévue. Mais elle n'est pas **légitime** : elle contredit l'égalité des citoyens et la souveraineté du **peuple tout entier** (Rousseau). Un État peut donc être légal sans être juste.
 
 ## Études de texte
 

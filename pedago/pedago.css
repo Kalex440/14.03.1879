@@ -230,3 +230,31 @@ html.pg-calme .pg-cadeau-btn svg{animation:none}
 .pg-pod-txt { max-height: 260px; overflow: auto; background: #fffdf7; border-radius: 10px; padding: .4rem .8rem; margin-top: .4rem; }
 .pg-pod-m { font-size: .75rem; opacity: .75; margin: .5rem 0 0; }
 @media (max-width: 560px) { .pg-pod-kame { width: 54px; } .pg-pod { gap: .6rem; } }
+
+/* ✏️ Exercices progressifs */
+.pg-exo-intro { display: flex; gap: .8rem; align-items: flex-start; }
+.pg-exo-intro img { width: 64px; flex: none; }
+@media (max-width: 560px) { .pg-exo-intro img { width: 46px; } }
+.pg-exo-intro p { margin: 0; }
+.pg-exo-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-bottom: .2rem; }
+.pg-niv, .pg-prepa, .pg-exo-num { font: 700 .82rem "Nunito", sans-serif; border-radius: 99px; padding: .2rem .65rem; }
+.pg-niv.n1 { background: #e3f4dc; color: #2f6b1f; }
+.pg-niv.n2 { background: #fff1c7; color: #7a5300; }
+.pg-niv.n3 { background: #fde2d6; color: #8a3415; }
+.pg-prepa { background: linear-gradient(135deg, #fff3b0, #ffd54a); color: #5b3b00; border: 1.5px solid #e0a800; }
+.pg-exo-num { background: #f1ebe0; color: #5c4530; }
+.pg-chrono { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; background: #fff8e8; border: 2px solid #e8c88a; border-radius: 99px; padding: .15rem .7rem .15rem .25rem; cursor: pointer; font: 700 .9rem "Nunito", sans-serif; color: #5c3a12; }
+.pg-chrono img { width: 46px; height: 46px; object-fit: contain; margin: -6px 0; }
+.pg-chrono:hover, .pg-chrono:focus-visible { border-color: #c9771e; }
+.pg-chrono.on { background: #e9f6e4; border-color: #4a8a32; }
+.pg-sablier { display: inline-block; transition: transform .6s ease; }
+.pg-chrono.flip .pg-sablier { animation: pgSablier .8s ease; }
+.pg-chrono.flip img { animation: pgSaut .6s ease; }
+@keyframes pgSablier { 0% { transform: rotate(0) } 60% { transform: rotate(200deg) } 100% { transform: rotate(180deg) } }
+@keyframes pgSaut { 0%, 100% { transform: translateY(0) } 40% { transform: translateY(-8px) rotate(-8deg) } }
+.pg-chrono.on .pg-sablier { transform: rotate(180deg); }
+.pg-indices { margin: .6rem 0; }
+.pg-ind-liste { margin: .5rem 0 0; padding-left: 1.4rem; }
+.pg-ind-liste li { background: #fffbe6; border-left: 4px solid #f0c64a; border-radius: 8px; padding: .35rem .6rem; margin: .3rem 0; }
+@media (prefers-reduced-motion: reduce) { .pg-chrono.flip .pg-sablier, .pg-chrono.flip img { animation: none; } }
+html.pg-calme .pg-chrono.flip .pg-sablier, html.pg-calme .pg-chrono.flip img { animation: none; }

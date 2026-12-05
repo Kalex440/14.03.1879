@@ -155,15 +155,139 @@ La fatalité est-elle une **réalité** ou une **excuse** ? Beaucoup de « fatal
 
 ### Exercice 1 — Libre ou pas libre ?
 
+Durée : 5 min
+
 Dans chaque situation, dis si la personne est libre au sens de l'**autonomie** et justifie : (a) Léa révise parce qu'elle veut réussir son bac ; (b) Tom tire à pile ou face pour choisir sa filière ; (c) Inès suit son groupe d'amis sans y réfléchir.
+
+Indice : Autonomie = se donner sa propre loi, au lieu de subir ses impulsions ou la volonté d'un autre.
+Indice : Choisir au hasard, est-ce se donner une loi ? Et suivre les autres sans réfléchir ?
 
 Correction :
 
 (a) **Autonome** : elle agit selon un but qu'elle s'est donné, avec ses raisons. (b) **Indifférence** : c'est le plus bas degré de liberté (Descartes), un choix sans raison. (c) **Pas autonome** : elle suit une influence extérieure (hétéronomie).
 
-### Exercice 2 — Le sujet de dissertation
+### Exercice 2 — Fatalisme ou déterminisme ?
+
+Durée : 10 min
+
+Classe : (a) « De toute façon, je rate mon bac, c'est écrit. » (b) « Si je ne dors jamais, je serai épuisé. » (c) « Œdipe ne pouvait pas échapper à l'oracle. »
+
+Indice : Fatalisme : le résultat est fixé quoi que je fasse. Déterminisme : tout a des causes, et mes actes en font partie.
+Indice : Œdipe : l'oracle se réalise malgré ses efforts.
+
+Correction :
+
+(a) **Fatalisme** : un résultat fixé quoi que je fasse. (b) **Déterminisme** : une loi causale ; je peux agir sur la cause (dormir). (c) **Fatalité tragique** : le destin dépasse les efforts d'Œdipe.
+
+### Exercice 3 — Réfuter l'argument paresseux
+
+Durée : 10 min
+
+Montre pourquoi « si je dois réussir, je réussirai sans réviser » est un raisonnement faux.
+
+Indice : C'est l'argument paresseux rapporté par Cicéron.
+Indice : Réviser fait-il partie des causes de la réussite ?
+
+Correction :
+
+Il suppose que la réussite est **indépendante** de mes actes. Or réviser **fait partie des causes** de la réussite. Si la réussite est « écrite », ce qui est écrit, c'est aussi que **j'aurai révisé**. Le fatalisme confond le résultat fixé avec les moyens qui y mènent.
+
+### Exercice 4 — Les trois sens du mot liberté
+
+Durée : 10 min
+
+Associe chaque phrase à un sens du mot liberté (libre arbitre, liberté politique, autonomie) :
+
+(a) « Dans ce pays, chacun peut manifester sans être arrêté. »
+(b) « J'ai décidé seul d'arrêter de fumer et je m'y tiens. »
+(c) « Entre ces deux chemins, j'ai pu choisir sans que rien ne m'y oblige. »
+
+Indice : Libre arbitre, liberté politique, autonomie.
+Indice : Demande-toi : s'agit-il de choisir, de ne pas être empêché, ou de se donner sa loi ?
+
+Correction :
+
+(a) **Liberté politique** : agir sans être empêché par un autre ou par l'État, dans le cadre des lois.
+(b) **Autonomie** : se donner à soi-même sa loi et la suivre.
+(c) **Libre arbitre** : le pouvoir de choisir sans y être contraint.
+
+### Exercice 5 — Expliquer une citation
+
+Durée : 15 min
+
+Explique : « L'obéissance à la loi qu'on s'est prescrite est liberté » (Rousseau).
+
+Indice : Distingue obéir à la volonté d'un autre et obéir à une loi qu'on a voulue.
+Indice : Rousseau rejoint ici l'idée d'autonomie.
+
+Correction :
+
+Il semble paradoxal d'obéir et d'être libre. Mais la liberté n'est pas l'**absence de loi** : c'est de ne dépendre d'aucune volonté étrangère. Si la loi exprime **ma propre volonté** (comme citoyen), j'obéis à moi-même : c'est l'**autonomie**. Et céder à ses seuls appétits serait au contraire une servitude.
+
+### Exercice 6 — La pierre de Spinoza
+
+Durée : 15 min
+
+1. Explique l'image de la pierre chez Spinoza.
+2. Pourquoi les hommes se croient-ils libres ?
+3. Quelle est, pour Spinoza, la vraie liberté ?
+
+Indice : L'exemple : une pierre lancée qui croirait voler de son plein gré.
+Indice : Avoir conscience de ses désirs, est-ce connaître leurs causes ?
+
+Correction :
+
+1. Une pierre lancée, si elle avait conscience de son mouvement, croirait **voler de son plein gré**, alors qu'elle est poussée par une cause extérieure.
+2. Ils ont **conscience de leurs désirs** mais **ignorent les causes** qui les déterminent.
+3. **Comprendre la nécessité** : agir selon sa propre nature et sa raison, en connaissant les causes.
+
+### Exercice 7 — Amor fati ou mauvaise foi ?
+
+Durée : 15 min
+
+Après un échec, Nour dit : « C'était mon destin, je l'accepte et même je l'aime. » Karim dit : « C'était écrit, je n'y pouvais rien. »
+
+1. Laquelle de ces attitudes ressemble à l'amor fati de Nietzsche ?
+2. Pourquoi Sartre critiquerait-il Karim ?
+3. Que conseilleraient les stoïciens ?
+
+Indice : Pour Nietzsche, il faut aimer son destin, dire oui à sa vie.
+Indice : Pour Sartre, dire « je ne pouvais pas faire autrement » est de la mauvaise foi.
+
+Correction :
+
+1. **Nour** : elle ne se contente pas de supporter ce qui arrive, elle l'**aime** et dit oui à sa vie (amor fati).
+2. Karim se décharge de sa **responsabilité** en accusant le destin : c'est de la **mauvaise foi**, car l'homme est condamné à être libre.
+3. Distinguer ce qui **dépend de nous** (notre jugement, nos efforts pour la suite) de ce qui n'en dépend pas (l'échec passé), et accepter le second avec calme.
+
+### Exercice 8 — Descartes contre Spinoza ⭐
+
+Durée : 20 min
+
+« Je sens bien que je suis libre : la preuve, je peux lever le bras ou ne pas le lever. »
+
+1. Montre que Descartes donnerait raison à cette phrase.
+2. Montre comment Spinoza la critiquerait.
+3. Montre que, malgré leur désaccord, les deux auteurs placent la vraie liberté au même endroit.
+
+Indice : Descartes : notre volonté est infinie, nous sentons que nous pouvons dire oui ou non.
+Indice : Spinoza : ce sentiment est une illusion, car nous ignorons les causes.
+Indice : Les deux s'accordent pourtant sur un point : la vraie liberté passe par la connaissance du vrai et du bien.
+
+Correction :
+
+1. Pour **Descartes**, la volonté est **infinie** : nous sentons que nous pouvons dire oui ou non. Ce sentiment est une preuve du libre arbitre.
+2. **Spinoza** : ce sentiment vient de ce que nous avons conscience de nos désirs mais **ignorons leurs causes**, comme la pierre qui croirait voler de son plein gré. Le sentiment de liberté n'est pas une preuve.
+3. Pour Descartes, le plus bas degré de liberté est l'**indifférence** ; la vraie liberté est de choisir en **voyant clairement** le vrai et le bien. Pour Spinoza, la vraie liberté est de **comprendre** la nécessité. Dans les deux cas, être libre, c'est **connaître**.
+
+### Exercice 9 — Le sujet de dissertation ⭐
+
+Durée : 25 min
 
 « Suis-je libre quand je fais ce que je veux ? » Propose un plan en 3 parties.
+
+Indice : Problématique : faire ce que je veux, est-ce être libre, si mes désirs eux-mêmes peuvent m'être imposés ?
+Indice : Plan possible : I. Oui, en apparence : ne pas être empêché (liberté politique) ; II. Mais mes désirs peuvent être déterminés (Spinoza) ou m'asservir ; III. La vraie liberté est l'autonomie (Rousseau, Kant) ou la compréhension (Spinoza).
 
 Correction :
 
@@ -171,33 +295,14 @@ Correction :
 2. **Mais** nos désirs ont des causes que nous ignorons (Spinoza) ; la conscience de vouloir n'est pas la liberté. Ex. : je « veux » ce que la publicité m'a fait désirer.
 3. **Dépassement** : la vraie liberté est de vouloir ce que la raison approuve, c'est l'autonomie (Rousseau, Kant) ; ou de choisir son projet et de l'assumer (Sartre).
 
-### Exercice 3 — Expliquer une citation
+### Exercice 10 — Sujet de dissertation ⭐
 
-Explique : « L'obéissance à la loi qu'on s'est prescrite est liberté » (Rousseau).
-
-Correction :
-
-Il semble paradoxal d'obéir et d'être libre. Mais la liberté n'est pas l'**absence de loi** : c'est de ne dépendre d'aucune volonté étrangère. Si la loi exprime **ma propre volonté** (comme citoyen), j'obéis à moi-même : c'est l'**autonomie**. Et céder à ses seuls appétits serait au contraire une servitude.
-
-### Exercice 4 — Fatalisme ou déterminisme ?
-
-Classe : (a) « De toute façon, je rate mon bac, c'est écrit. » (b) « Si je ne dors jamais, je serai épuisé. » (c) « Œdipe ne pouvait pas échapper à l'oracle. »
-
-Correction :
-
-(a) **Fatalisme** : un résultat fixé quoi que je fasse. (b) **Déterminisme** : une loi causale ; je peux agir sur la cause (dormir). (c) **Fatalité tragique** : le destin dépasse les efforts d'Œdipe.
-
-### Exercice 5 — Réfuter l'argument paresseux
-
-Montre pourquoi « si je dois réussir, je réussirai sans réviser » est un raisonnement faux.
-
-Correction :
-
-Il suppose que la réussite est **indépendante** de mes actes. Or réviser **fait partie des causes** de la réussite. Si la réussite est « écrite », ce qui est écrit, c'est aussi que **j'aurai révisé**. Le fatalisme confond le résultat fixé avec les moyens qui y mènent.
-
-### Exercice 6 — Sujet de dissertation
+Durée : 25 min
 
 « Faut-il se résigner à la fatalité ? » Propose un plan.
+
+Indice : Problématique : face à ce qui semble inévitable, faut-il renoncer à agir, ou existe-t-il une autre attitude que la résignation ?
+Indice : Plan possible : I. Certaines choses ne dépendent pas de nous (stoïciens, tragédie) ; II. Mais le fatalisme est un sophisme (argument paresseux) et une mauvaise foi (Sartre) ; III. Accepter n'est pas se résigner : consentir et agir sur ce qui dépend de nous, voire aimer son destin (Nietzsche).
 
 Correction :
 
