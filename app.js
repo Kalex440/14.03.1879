@@ -694,9 +694,9 @@
     let [mid, cid, onglet] = decodeURIComponent(location.hash.slice(1)).split("/");
     try {
       if (!SITE) await chargerReglages();
-      if (mid !== "mentions" && !connecte()) { pageConnexion(); return; }
+      if (mid !== "mentions" && mid !== "installer" && !connecte()) { pageConnexion(); return; }
       nav.hidden = false;
-      if (!avatarOk() && mid !== "mentions" && mid !== "profil") { history.replaceState(null, "", "#profil"); mid = "profil"; cid = onglet = undefined; }
+      if (!avatarOk() && mid !== "mentions" && mid !== "installer" && mid !== "profil") { history.replaceState(null, "", "#profil"); mid = "profil"; cid = onglet = undefined; }
       majNavProfil();
       if (mid !== "classe" && window.Classe && Classe.actif()) Classe.quitter();
       const m = MATIERES.find(x => x.id === mid);
@@ -704,6 +704,7 @@
       if (m) document.body.dataset.matiere = m.id; else delete document.body.dataset.matiere;
       document.body.classList.toggle("sombre", !!m && ["maths", "physique-chimie", "svt"].includes(m.id));
       if (mid === "mentions") await pageMentions();
+      else if (mid === "installer" && window.Appli) await Appli.page(main, { fil, esc });
       else if (mid === "profil") await pageProfil();
       else if (mid === "bilan" && prof()) pageBilan();
       else if ((mid === "revision" || mid === "methodes") && window.Pedago) await Pedago.page(main, mid);
@@ -720,5 +721,6 @@
     if (route.deja) main.focus({ preventScroll: true }); route.deja = true;
   }
   window.addEventListener("hashchange", route);
+  window.Appli && Appli.init();
   route();
 })();

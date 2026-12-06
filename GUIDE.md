@@ -292,3 +292,11 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 - « Écouter » lit chaque phrase du cours avec un enregistrement de `contenu/voix/` (un fichier par phrase, liste dans `contenu/voix/index.json`).
 - Si tu modifies ou ajoutes un cours, les phrases nouvelles sont lues par la voix de l'appareil, en attendant : demande à Claude de « réenregistrer la voix de Ti Kamé » (outils dans le dossier du projet `sites/outils-voix/`).
 - Podcast d'un chapitre : `contenu/<matière>/podcasts/<chapitre>.mp3` + `.txt` (texte). La carte 🎧 n'apparaît que si le fichier existe.
+
+## Appli installable et hors ligne
+
+- Le site s'installe comme une appli (icône de Ti Kamé, plein écran) : guide élèves sur la page `#installer` (lien « 📲 Installer l'appli » en bas de chaque page, visible même sans être connecté).
+- Fichiers : `manifest.webmanifest` (nom, couleurs, icônes), `sw.js` (mode hors ligne), `appli/` (icônes, `appli.js`, `appli.css`, `generer-icones.py`).
+- Rien à faire quand tu ajoutes un chapitre : l'appli lit `matieres.txt` et chaque `chapitres.txt`, et se met à jour toute seule quand l'élève est connecté (les cours viennent toujours d'Internet en priorité).
+- Pour forcer tout le monde à repartir de zéro : changer `VERSION` en haut de `sw.js`.
+- Les audios (`contenu/voix/`, podcasts) ne sont pas copiés hors ligne (trop lourds).
