@@ -432,7 +432,7 @@ window.Svt = (() => {
       <p class="sa-mes note"></p>`;
     let s = 0, cible = 0, stop = null, bloque = false, phase = 0;
     const dessine = () => {
-      const c = 250, L = 220 - 60 * s, act = 150, myo = 100, rows = [60, 100, 140];
+      const c = 250, L = 150 - 35 * s, act = 125, myo = 100, rows = [60, 100, 140];
       const tete = (x, y, sens) => { const a = (phase % 1) < .5 ? 25 : -10; return `<line x1="${x}" y1="${y}" x2="${x + sens * 10 * Math.cos(a * Math.PI / 180)}" y2="${y - 12}" stroke="#b83232" stroke-width="3"/>`; };
       let h = `<rect x="${c - L}" y="30" width="${2 * L}" height="140" fill="#fff4f2"/>`;
       h += `<line x1="${c - L}" x2="${c - L}" y1="25" y2="175" stroke="#3d2e22" stroke-width="5"/><line x1="${c + L}" x2="${c + L}" y1="25" y2="175" stroke="#3d2e22" stroke-width="5"/>`;
@@ -448,7 +448,7 @@ window.Svt = (() => {
       h += acc(c - myo, c + myo, 200, "bande A (myosine)", "#b83232") + (H > 4 ? acc(c - H / 2, c + H / 2, 22, "bande H", "#9a6800") : "") + acc(c - L, c - myo, 200, "½ I", "#1f63d6") + acc(c + myo, c + L, 200, "½ I", "#1f63d6");
       h += `<text x="${c - L}" y="20" text-anchor="middle" class="sv-lab sm">strie Z</text>`;
       g.innerHTML = h;
-      const um = v => virg(v / 100, 2);
+      const um = v => virg(v / 125, 2); /* échelle : 125 unités = 1 µm (bande A = 1,6 µm) */
       z.ctrl.querySelector(".sa-mes").innerHTML = `Sarcomère : <b>${um(2 * L)} µm</b> · bande A : <b>${um(2 * myo)} µm</b> (ne change pas) · bande H : <b>${um(H)} µm</b> · bande I : <b>${um(2 * I)} µm</b>`;
     };
     const aller = () => {
