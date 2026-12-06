@@ -86,6 +86,9 @@
   let boite = null;
   function toast(txt, sous, gros) {
     if (!document.body) return;
+    /* si Ti Kamé vient de féliciter dans une carte, le gain s'écrit dans sa bulle (rien ne flotte par-dessus le texte) */
+    const ici = [...document.querySelectorAll(".pg-bravo-ici")].find(x => Date.now() - (+x.dataset.t || 0) < 4000);
+    if (ici) { const g = document.createElement("span"); g.className = "pg-gain" + (gros ? " gros" : ""); g.innerHTML = txt + (sous ? ` <small>${sous}</small>` : ""); (ici.querySelector(".pg-bravo-bulle") || ici).appendChild(g); return; }
     if (!boite) { const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
       boite = document.createElement("div"); boite.className = "jeu-toasts"; boite.setAttribute("aria-live", "polite"); document.body.appendChild(boite); }
     const t = document.createElement("div"); t.className = "jeu-toast" + (gros ? " gros" : ""); t.innerHTML = txt + (sous ? `<small>${sous}</small>` : "");
@@ -107,7 +110,7 @@
     }, 250);
   }
   /* toute nouvelle note enregistrée (QCM, flashcards, jeux…) compte comme une journée de révision */
-  const SUIVI = /^(rs:qcm:|rs:cartes:|c:[a-z0-9-]+\/[a-z0-9-]+:myResults$|myResults$)/;
+  const SUIVI = /^(rs:qcm:|rs:cartes:|rs:piments$|rs:defis$|c:[a-z0-9-]+\/[a-z0-9-]+:myResults$|myResults$)/;
   Storage.prototype.setItem = function (k, v) {
     set0.call(this, k, v);
     if (this === LS && SUIVI.test(k)) { noterJour(); verifier(); }

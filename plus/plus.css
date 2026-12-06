@@ -84,7 +84,7 @@
 .pl-prog .barre{width:140px;margin-left:8px}.pl-prog .barre i{background:#447f33}
 
 /* 📄 sujets blancs */
-.pl-blanc-barre{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;position:sticky;top:6px;z-index:5}
+.pl-blanc-barre{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .pl-blanc-bts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pl-bcorr{margin-top:12px}
 .pl-bcorr summary{cursor:pointer;font-weight:800}
@@ -98,4 +98,4 @@
 .pl-principe{margin:14px 0}
 .pl-chrono:empty{display:none}
 .pl-fiche table{display:block;overflow-x:auto;max-width:100%}
-@media (max-width:760px){.pl-blanc-barre{position:static}}
+

@@ -52,7 +52,7 @@
         z.innerHTML = ok ? `<span class="pl-ok">✅ Réussi sans la correction : +${n * 10} XP</span> <button type="button" class="btn alt sm pl-annul">Annuler</button>`
           : `<button type="button" class="btn sm pl-ok-btn">✅ Je l'ai réussi sans regarder la correction</button> <span class="note">+${n * 10} XP (${n} 🌶️ × 10)</span>`;
         const b = z.querySelector("button");
-        b.onclick = () => { const f = LSget("piments", {}); if (ok) delete f[cle]; else f[cle] = n; LSset("piments", f); if (!ok) fete(sec, 1, `+${n * 10} XP 🌶️`); maj(); };
+        b.onclick = () => { const f = LSget("piments", {}); if (ok) { delete f[cle]; sec.querySelectorAll(".pg-tampon, .pg-bravo-ici").forEach(x => x.remove()); } else f[cle] = n; LSset("piments", f); if (!ok) fete(sec, 1, `+${n * 10} XP 🌶️`); maj(); };
       };
       maj(); sec.appendChild(z);
       void faits;
@@ -122,7 +122,7 @@
         <form class="pl-rep" id="plForm"><label for="plRep"><b>Ta réponse</b>${d.format ? ` <span class="note">(${esc(d.format)})</span>` : ""}</label>
         <div><input id="plRep" autocomplete="off" inputmode="text" required> <button class="btn">Vérifier</button></div><p id="plMsg" aria-live="polite" class="note">${s.e ? `Essais ratés : ${s.e}` : ""}</p></form>
         <p><button type="button" class="btn alt sm" id="plAb">🏳️ J'abandonne, montre-moi la correction</button></p>`}
-        ${s.ok ? `<p class="pl-gagne">🎉 Trouvé en <b>${duree(s.s)}</b>${s.e ? ` après ${s.e} essai${s.e > 1 ? "s" : ""} raté${s.e > 1 ? "s" : ""}` : " du premier coup"}${s.i ? `, avec ${s.i} indice${s.i > 1 ? "s" : ""}` : ""} : +${d.piments * 20} XP !</p>` : ""}
+        ${s.ok ? `<div class="pl-gagne">🎉 Trouvé en <b>${duree(s.s)}</b>${s.e ? ` après ${s.e} essai${s.e > 1 ? "s" : ""} raté${s.e > 1 ? "s" : ""}` : " du premier coup"}${s.i ? `, avec ${s.i} indice${s.i > 1 ? "s" : ""}` : ""} : +${d.piments * 20} XP !</div>` : ""}
         ${s.ab ? `<p class="note">🏳️ Tu as abandonné ce défi : pas d'XP cette fois, mais lis bien la correction. Le prochain sera le bon !</p>` : ""}
         ${fini ? `<details open class="corr-defi"><summary>Correction</summary><div class="corr">${A.md(d.corr)}</div></details>` : ""}`;
       if (fini) return;
@@ -132,7 +132,7 @@
       z.querySelector("#plForm").onsubmit = async e => {
         e.preventDefault(); const v = z.querySelector("#plRep").value, msg = z.querySelector("#plMsg");
         if (!normRep(v)) return;
-        if (d.reponses.includes(await sha256(canon(v)))) { const now = Date.now(), s2 = etatDefis()[d.id]; majDefi(d.id, { ok: 1, s: Math.round((now - s2.t0) / 1000), p: d.piments, f: jourISO() }); dessiner(); fete(z, 1, "Défi relevé ! 🌶️"); }
+        if (d.reponses.includes(await sha256(canon(v)))) { const now = Date.now(), s2 = etatDefis()[d.id]; majDefi(d.id, { ok: 1, s: Math.round((now - s2.t0) / 1000), p: d.piments, f: jourISO() }); dessiner(); fete(z.querySelector(".pl-gagne"), 1, "Défi relevé ! 🌶️"); }
         else { const s2 = majDefi(d.id, { e: ((etatDefis()[d.id] || {}).e || 0) + 1 }); msg.innerHTML = `❌ Ce n'est pas ça. Vérifie tes calculs et réessaie. <span class="note">(essais ratés : ${s2.e})</span>`; z.querySelector("#plRep").select(); }
       };
       z.querySelector("#plAb").onclick = () => { majDefi(d.id, { ab: 1 }); dessiner(); };
