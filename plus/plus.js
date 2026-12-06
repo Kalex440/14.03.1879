@@ -64,7 +64,7 @@
     p.innerHTML = `<div class="pl-fiche-barre noprint"><button type="button" class="btn sm" id="plImp">🖨️ Imprimer la fiche</button>
       <a class="btn alt sm" href="#${esc(m.id)}/${esc(c.id)}/cours">📖 Revoir le cours complet</a>
       <span class="note">Une page pour tout revoir : la veille d'un contrôle, dans le bus, avant d'aller dormir.</span></div>
-      <article class="card cours pl-fiche" style="--c:${esc(m.couleur)}"><div class="pl-fiche-tete"><span>${esc(m.icone)} ${esc(m.nom)}${c.niveau ? " · " + esc(c.niveau) : ""}</span><b>📝 Fiche condensée : ${esc(c.titre)}</b></div>${A.md(c.fiche)}</article>`;
+      <div class="pl-roll pl-roll-carte" tabindex="0" aria-label="Fiche condensée (zone à faire défiler)"><article class="card cours pl-fiche" style="--c:${esc(m.couleur)}"><div class="pl-fiche-tete"><span>${esc(m.icone)} ${esc(m.nom)}${c.niveau ? " · " + esc(c.niveau) : ""}</span><b>📝 Fiche condensée : ${esc(c.titre)}</b></div>${A.md(c.fiche)}</article></div>`;
     p.querySelector("#plImp").onclick = () => { document.body.classList.add("pl-imprime"); setTimeout(() => { window.print(); document.body.classList.remove("pl-imprime"); }, 50); };
   }
 
@@ -101,7 +101,7 @@
       <div class="card pl-defi-carte">
         <div class="pl-defi-tete"><span class="niv">${esc(mat.icone)} ${esc(mat.nom)}</span>${piments(d.piments)}<span class="note">Depuis ${dateFR(d.debut)}</span></div>
         <h2>${A.md(d.titre, true)}</h2>
-        <div id="plZone"></div>
+        <div class="pl-roll" tabindex="0" aria-label="Défi (zone à faire défiler)"><div id="plZone"></div></div>
       </div>
       <p class="card note pl-principe">💡 Le principe : le chrono part quand tu découvres l'énoncé et <b>continue même si tu quittes la page</b>. Le plus rapide de la classe à trouver la bonne réponse gagne le défi. Pour apparaître au classement, envoie tes résultats depuis <a href="#profil">Mon profil</a> : seul ton pseudo est affiché. ${fin}</p>
       <div class="card"><h2>📚 Tous les défis</h2><ul class="pl-liste">${dispo.slice().reverse().map(x => { const s = etatDefis()[x.id] || {}; return `<li><a href="#defi/${esc(x.id)}">${A.md(x.titre, true)}</a> ${piments(x.piments, true)} <span class="note">${x === actuel ? "· cette semaine " : ""}${s.ok ? `· ✅ ${duree(s.s)}` : s.ab ? "· 🏳️ abandonné" : s.t0 ? "· ⏳ en cours" : ""}</span></li>`; }).join("")}</ul></div></div>`;
@@ -163,10 +163,10 @@
     main.innerHTML = A.fil([["Accueil", "#"], ["Spécial veille du bac", ""]]) + `<h1>🎒 Spécial veille du bac</h1><div class="rule"></div>
       <p class="mut">L'essentiel à revoir dans les dernières heures, matière par matière. Coche ce que tu maîtrises : il ne restera que ce qui coince.</p>
       <div class="tabs pl-onglets" role="tablist">${parts.map(x => `<a role="tab" href="#veille/${esc(x.id)}" aria-selected="${x === cur}" class="${x === cur ? "on" : ""}">${esc(x.nom)}</a>`).join("")}</div>
-      <div class="card pl-veille" id="plV">${A.md(cur.corps)}</div>
+      <div class="card pl-veille"><div class="pl-roll" tabindex="0" aria-label="Liste à cocher (zone à faire défiler)" id="plV">${A.md(cur.corps)}</div></div>
       <p class="noprint"><button type="button" class="btn alt sm" id="plVImp">🖨️ Imprimer cette page</button> <button type="button" class="btn alt sm" id="plVRaz">↺ Tout décocher</button></p>`;
     const box = main.querySelector("#plV"), cases = [...box.querySelectorAll('input[type="checkbox"]')];
-    const prog = document.createElement("div"); prog.className = "pl-prog"; box.prepend(prog);
+    const prog = document.createElement("div"); prog.className = "pl-prog"; box.before(prog);
     const majProg = () => { const n = cases.filter(c => c.checked).length; prog.innerHTML = `<b>${n} / ${cases.length}</b> points maîtrisés <span class="barre"><i style="width:${cases.length ? Math.round(n / cases.length * 100) : 0}%"></i></span>${n === cases.length && n ? " 🎉 Tu es prêt !" : ""}`; };
     cases.forEach((c, i) => {
       const li = c.closest("li"), cle = cur.id + ":" + sans(li ? li.textContent : i).replace(/\s+/g, " ").trim().slice(0, 80);
@@ -218,7 +218,7 @@
       <span class="niv">${esc(m.icone)} ${esc(m.nom)}${s.niveau ? " · " + esc(s.niveau) : ""}</span><h1 class="tmat">📄 ${esc(s.titre)}</h1><div class="rule"></div>
       <div class="card pl-blanc-barre noprint"><div><b>⏱️ Durée : ${duree(s.duree * 60)}</b>${s.consignes ? `<br><span class="note">${A.md(s.consignes, true)}</span>` : ""}</div>
         <div class="pl-blanc-bts"><span id="plBT" class="pl-chrono" aria-live="off"></span><button type="button" class="btn sm" id="plBGo"></button><button type="button" class="btn alt sm" id="plBImp">🖨️ Imprimer le sujet</button></div></div>
-      ${s.exos.map((x, i) => `<section class="card pl-bexo" data-i="${i}"><h2>${A.md(x.titre, true)}</h2>${A.md(x.enonce)}<div class="pl-bcorr" hidden></div></section>`).join("")}
+      <div class="pl-roll pl-roll-carte" tabindex="0" aria-label="Sujet (zone à faire défiler)">${s.exos.map((x, i) => `<section class="card pl-bexo" data-i="${i}"><h2>${A.md(x.titre, true)}</h2>${A.md(x.enonce)}<div class="pl-bcorr" hidden></div></section>`).join("")}</div>
       <div class="card noprint" id="plBFin"></div></div>`;
     const bt = main.querySelector("#plBGo"), tt = main.querySelector("#plBT"), fin = main.querySelector("#plBFin");
     const chrono = () => {

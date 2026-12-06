@@ -99,3 +99,12 @@
 .pl-chrono:empty{display:none}
 .pl-fiche table{display:block;overflow-x:auto;max-width:100%}
 
+/* rouleau : les contenus longs défilent dans leur cadre au lieu d'allonger la page */
+.pl-roll{position:relative;max-height:min(62vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 2px 2px;scrollbar-width:thin;scrollbar-color:#b07f4a #f3e6cf}
+.pl-roll-carte{max-height:min(70vh,700px);border-radius:22px;padding:6px 10px 6px 4px}
+.pl-roll:focus-visible{outline:3px solid #447f33;outline-offset:3px}
+.pl-roll::-webkit-scrollbar{width:10px}.pl-roll::-webkit-scrollbar-track{background:#f3e6cf;border-radius:99px;margin:10px 0}.pl-roll::-webkit-scrollbar-thumb{background:#b07f4a;border-radius:99px;border:2px solid #f3e6cf}
+.pl-roll-carte>.card{margin-bottom:14px}
+.pl-veille .pl-prog{margin-top:0}
+@media (max-width:760px){.pl-roll{max-height:64vh}.pl-roll-carte{max-height:70vh}}
+@media print{.pl-roll{max-height:none!important;overflow:visible!important}}
