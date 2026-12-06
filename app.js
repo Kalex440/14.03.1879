@@ -58,13 +58,24 @@
   }
   async function listeChapitres(mid) {
     try {
-      return (await lire(`contenu/${mid}/chapitres.txt`)).split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#")).map(l => l.replace(/\.md$/i, ""));
+      return (await lire(`contenu/${mid}/chapitres.txt`)).split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#") && !l.startsWith("==")).map(l => l.replace(/\.md$/i, ""));
     } catch (e) { return []; }
+  }
+  /* Modules (thèmes) : dans chapitres.txt, une ligne « == id | nom | icône | description » ouvre un module ;
+     les chapitres listés dessous en font partie. Sans ligne « == », la matière n'a pas de modules. */
+  async function listeModules(mid) {
+    let txt = ""; try { txt = await lire(`contenu/${mid}/chapitres.txt`); } catch (e) { return []; }
+    const mods = []; let cur = null;
+    txt.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#")).forEach(l => {
+      if (l.startsWith("==")) { const [id, nom, icone, desc] = l.slice(2).split("|").map(s => (s || "").trim()); cur = { id, nom: nom || id, icone: icone || "📦", desc: desc || "", chaps: [] }; mods.push(cur); }
+      else if (cur) cur.chaps.push(l.replace(/\.md$/i, ""));
+    });
+    return mods;
   }
   async function chapitre(mid, cid) {
     const k = mid + "/" + cid; if (cacheChap[k]) return cacheChap[k];
     const { infos, corps } = entete(await lire(`contenu/${mid}/${cid}.md`));
-    const parts = { cours: [], exercices: "", etudes: "", qcm: "", flashcards: "", trous: "", libre: "", feynman: "" };
+    const parts = { cours: [], exercices: "", etudes: "", qcm: "", flashcards: "", trous: "", libre: "", feynman: "", tp: "", anims: "" };
     corps.split(/^(?=## )/m).forEach(bloc => {
       const t = (bloc.match(/^## (.*)/) || [])[1];
       const n = (t || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -75,10 +86,12 @@
       else if (n === "flashcards" || n === "flashcard" || n === "cartes") parts.flashcards += bloc.replace(/^## .*\n/, "");
       else if (n === "reponse libre" || n === "reponses libres") parts.libre += bloc.replace(/^## .*\n/, "");
       else if (n === "feynman") parts.feynman += bloc.replace(/^## .*\n/, "");
+      else if (n === "tp" || n === "fiches tp" || n === "travaux pratiques") parts.tp += bloc.replace(/^## .*\n/, "");
+      else if (n === "animations" || n === "animation") parts.anims += bloc.replace(/^## .*\n/, "");
       else if (n !== "cours") parts.cours.push(bloc); else parts.cours.push(bloc.replace(/^## .*\n/, ""));
     });
     const c = { id: cid, type: (infos.type || "").toLowerCase(), titre: infos.titre || cid, niveau: infos.niveau || "", resume: infos.resume || "",
-      cours: parts.cours.join("\n").trim(), exercices: lireExos(parts.exercices), etudes: lireExos(parts.etudes), qcm: lireQcm(parts.qcm), cartes: lireCartes(parts.flashcards), trous: lireTrous(parts.trous), libre: lireLibre(parts.libre), feynman: lireFeynman(parts.feynman) };
+      cours: parts.cours.join("\n").trim(), exercices: lireExos(parts.exercices), etudes: lireExos(parts.etudes), qcm: lireQcm(parts.qcm), cartes: lireCartes(parts.flashcards), trous: lireTrous(parts.trous), libre: lireLibre(parts.libre), feynman: lireFeynman(parts.feynman), tp: parts.tp.trim(), anims: parts.anims.trim() };
     return (cacheChap[k] = c);
   }
   function lireQcm(t) {
@@ -197,20 +210,24 @@
     window.Pedago && Pedago.accueil(main);
   }
 
-  async function pageMatiere(m) {
+  async function pageMatiere(m, modId) {
     document.title = m.nom + " · " + SITE.titre;
-    const ids = await listeChapitres(m.id);
-    let pres = ""; try { pres = await lire(`contenu/${m.id}/presentation.md`); } catch (e) {}
+    const mods = await listeModules(m.id), mod = modId ? mods.find(x => x.id === modId) : null;
+    if (mods.length && !mod) return pageModules(m, mods);
+    const ids = mod ? mod.chaps : await listeChapitres(m.id);
+    let pres = ""; if (!mod) try { pres = await lire(`contenu/${m.id}/presentation.md`); } catch (e) {}
     const chaps = await Promise.all(ids.map(id => chapitre(m.id, id).catch(() => ({ id, titre: id, erreur: true }))));
-    main.innerHTML = `${fil([["Accueil", "#"], [m.nom, ""]])}
-      <h1 style="--c:${esc(m.couleur)}" class="tmat"><span aria-hidden="true">${esc(m.icone)}</span> ${esc(m.nom)}</h1><div class="rule"></div>
-      ${m.desc ? `<p class="mut">${esc(m.desc)}</p>` : ""}
+    if (mod) document.title = mod.nom + " · " + m.nom;
+    main.innerHTML = `${fil(mod ? [["Accueil", "#"], [m.nom, "#" + m.id], [mod.nom, ""]] : [["Accueil", "#"], [m.nom, ""]])}
+      <h1 style="--c:${esc(m.couleur)}" class="tmat"><span aria-hidden="true">${esc(mod ? mod.icone : m.icone)}</span> ${esc(mod ? mod.nom : m.nom)}</h1><div class="rule"></div>
+      ${mod ? (mod.desc ? `<p class="mut">${esc(mod.desc)}</p>` : "") : m.desc ? `<p class="mut">${esc(m.desc)}</p>` : ""}
       ${pres.trim() ? (() => { const e = entete(pres.includes("\n---") ? pres : "---\n" + pres); const libre = (e.infos.style || "").toLowerCase() === "libre";
         return `<div class="${libre ? "presentation" : "affiche"}" style="--c:${esc(m.couleur)}">${md(e.corps)}</div>`; })() : ""}
       ${chaps.length ? `<div class="grid2">${chaps.map(c => {
         if (c.erreur) return `<div class="tile err"><b>${esc(c.id)}</b><p>⚠️ Le fichier <code>contenu/${esc(m.id)}/${esc(c.id)}.md</code> est introuvable. Vérifie son nom dans <code>chapitres.txt</code>.</p></div>`;
         const best = store.get(`qcm:${m.id}/${c.id}`, null);
-        const bouts = [c.exercices.length && `${c.exercices.length} exercice${c.exercices.length > 1 ? "s" : ""}`, c.qcm.length && `${c.qcm.length} questions`, c.cartes.length && `${c.cartes.length} flashcards`].filter(Boolean).join(" · ");
+        const nTp = (c.tp.match(/^### /gm) || []).length, nAn = (c.anims.match(/data-anim=/g) || []).length;
+        const bouts = [nTp && `${nTp} fiche${nTp > 1 ? "s" : ""} TP`, nAn && `${nAn} animation${nAn > 1 ? "s" : ""}`, c.exercices.length && `${c.exercices.length} exercice${c.exercices.length > 1 ? "s" : ""}`, c.qcm.length && `${c.qcm.length} questions`, c.cartes.length && `${c.cartes.length} flashcards`].filter(Boolean).join(" · ");
         return `<a class="tile" href="#${esc(m.id)}/${esc(c.id)}" style="--c:${esc(m.couleur)}">
           ${c.niveau ? `<span class="niv">${esc(c.niveau)}</span>` : ""}<b>${esc(c.titre)}</b>
           ${c.resume ? `<p class="mut">${esc(c.resume)}</p>` : ""}
@@ -220,21 +237,49 @@
     const bt = main.querySelector("#ajout"); if (bt) bt.onclick = () => formAjout(m);
   }
 
+  /* page d'une matière découpée en modules : une carte par module (thème) */
+  async function pageModules(m, mods) {
+    const infos = await Promise.all(mods.map(async x => {
+      const cs = await Promise.all(x.chaps.map(id => chapitre(m.id, id).catch(() => null)));
+      const ok = cs.filter(Boolean), tp = ok.reduce((t, c) => t + (c.tp.match(/^### /gm) || []).length, 0), an = ok.reduce((t, c) => t + (c.anims.match(/data-anim=/g) || []).length, 0);
+      const faits = ok.filter(c => store.get(`qcm:${m.id}/${c.id}`, null)).length;
+      return { n: ok.length, tp, an, faits, titres: ok.map(c => c.titre) };
+    }));
+    let pres = ""; try { pres = await lire(`contenu/${m.id}/presentation.md`); } catch (e) {}
+    main.innerHTML = `${fil([["Accueil", "#"], [m.nom, ""]])}
+      <h1 style="--c:${esc(m.couleur)}" class="tmat"><span aria-hidden="true">${esc(m.icone)}</span> ${esc(m.nom)}</h1><div class="rule"></div>
+      ${m.desc ? `<p class="mut">${esc(m.desc)}</p>` : ""}
+      ${pres.trim() ? (() => { const e = entete(pres.includes("\n---") ? pres : "---\n" + pres); const libre = (e.infos.style || "").toLowerCase() === "libre";
+        return `<div class="${libre ? "presentation" : "affiche"}" style="--c:${esc(m.couleur)}">${md(e.corps)}</div>`; })() : ""}
+      <h2 class="mod-titre">Choisis un module</h2>
+      <div class="modules">${mods.map((x, i) => { const f = infos[i]; return `
+        <a class="tile module" href="#${esc(m.id)}/@${esc(x.id)}" style="--c:${esc(m.couleur)}">
+          <span class="mod-ic" aria-hidden="true">${esc(x.icone)}</span>
+          <span class="niv">Module ${i + 1}</span><b>${esc(x.nom)}</b>
+          ${x.desc ? `<p class="mut">${esc(x.desc)}</p>` : ""}
+          <ol class="mod-chaps">${f.titres.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+          <p class="note">${[f.n + " chapitre" + (f.n > 1 ? "s" : ""), f.tp && f.tp + " fiche" + (f.tp > 1 ? "s" : "") + " TP", f.an && f.an + " animation" + (f.an > 1 ? "s" : "")].filter(Boolean).join(" · ")}</p>
+          ${f.n ? `<span class="mod-prog" role="img" aria-label="QCM faits : ${f.faits} sur ${f.n}"><span style="width:${Math.round(f.faits / f.n * 100)}%"></span></span>` : ""}
+        </a>`; }).join("")}</div>`;
+  }
+
   async function pageChapitre(m, cid, onglet) {
     let c;
     try { c = await chapitre(m.id, cid); }
     catch (e) { main.innerHTML = `${fil([["Accueil", "#"], [m.nom, "#" + m.id], ["Introuvable", ""]])}<div class="card"><p>⚠️ Ce chapitre est introuvable.</p></div>`; return; }
     document.title = c.titre + " · " + m.nom;
+    const modC = (await listeModules(m.id)).find(x => x.chaps.includes(cid));
+    const filC = [["Accueil", "#"], [m.nom, "#" + m.id]].concat(modC ? [[modC.nom, `#${m.id}/@${modC.id}`]] : []).concat([[c.titre, ""]]);
     if (c.type === "presentation") {
-      main.innerHTML = `${fil([["Accueil", "#"], [m.nom, "#" + m.id], [c.titre, ""]])}
+      main.innerHTML = `${fil(filC)}
         <div style="--c:${esc(m.couleur)}">${c.niveau ? `<span class="niv">${esc(c.niveau)}</span>` : ""}
         <h1 class="tmat">${esc(c.titre)}</h1><div class="rule"></div>
         <article class="card cours presentation-chap">${md(c.cours)}</article></div>`;
       return;
     }
-    const tabs = [["cours", "📖 Cours", c.cours], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["bac", "🎓 Sujets de bac", bacTexte(c.cours) || m.id === "maths"]].filter(t => t[2]);
+    const tabs = [["cours", "📖 Cours", c.cours], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["tp", "🔬 Fiches TP", c.tp], ["anims", "🎬 Animations", c.anims], ["bac", "🎓 Sujets de bac", bacTexte(c.cours) || m.id === "maths"]].filter(t => t[2]);
     if (!tabs.some(t => t[0] === onglet)) onglet = tabs.length ? tabs[0][0] : "cours";
-    main.innerHTML = `${fil([["Accueil", "#"], [m.nom, "#" + m.id], [c.titre, ""]])}
+    main.innerHTML = `${fil(filC)}
       <div style="--c:${esc(m.couleur)}">
       ${c.niveau ? `<span class="niv">${esc(c.niveau)}</span>` : ""}
       <h1 class="tmat">${esc(c.titre)}</h1><div class="rule"></div>
@@ -262,6 +307,8 @@
     if (onglet === "bac" && m.id !== "maths") p.innerHTML = `<article class="card cours">${md(bacTexte(c.cours))}</article>`;
     else if (onglet === "bac") await Bac.page(p, { m, c, cid, md, esc, store, lire, entete, qcm, cartes, lj, resKey, bacTexte, erreur: noterErreur });
     if (onglet === "trous") trous(p, m, c);
+    if (onglet === "tp") p.innerHTML = window.Svt ? Svt.tp(c.tp, { md, esc }) : `<article class="card cours">${md(c.tp)}</article>`;
+    if (onglet === "anims") p.innerHTML = `<p class="note">Manipule, observe, puis relève les défis. Tout se passe sur ton appareil, rien n'est envoyé.</p>${md(c.anims)}`;
   }
 
   /* ---------- menu des chapitres de philosophie (comme le site nature-justice) ---------- */
@@ -320,7 +367,7 @@
       if (m.id === "philosophie" && nat[k]) return `<a href="${lj(m, cid, nat[k])}">${kk ? verrou(kk) : ""}${t[1]}</a>`;
       return `<button role="tab" id="tab-${k}" aria-selected="${k === onglet}" data-t="${k}">${kk ? verrou(kk) : ""}${t[1]}</button>`; };
     const grp = (nom, ks, extra) => { const h = ks.map(bt).join("") + (extra || ""); return h ? `<div class="ngroup${ks.includes(onglet) ? " actif" : ""}"><button class="nbtn" aria-expanded="false">${nom} ▾</button><div class="nmenu">${h}</div></div>` : ""; };
-    return `<nav class="menuchap" aria-label="Menu du chapitre"><a href="#${m.id}">Accueil</a>${grp("📖 Apprendre", ["cours", "flashcards", "bac"])}${grp("✏️ S'entraîner", ["qcm", "etudes", "exercices", "trous"])}${grp("🎮 Jouer", [], ["jardin|🌼 Cartes mentales", "mots|🔤 Mots mêlés", "direct|👥 Jouer entre amis"].map(x => `<a href="${lj(m, cid, x.split("|")[0])}">${x.split("|")[1]}</a>`).join(""))}<a href="#profil">Mes notes</a></nav>`;
+    return `<nav class="menuchap" aria-label="Menu du chapitre"><a href="#${m.id}">Accueil</a>${grp("📖 Apprendre", ["cours", "tp", "flashcards", "bac"])}${grp("✏️ S'entraîner", ["anims", "qcm", "etudes", "exercices", "trous"])}${grp("🎮 Jouer", [], ["jardin|🌼 Cartes mentales", "mots|🔤 Mots mêlés", "direct|👥 Jouer entre amis"].map(x => `<a href="${lj(m, cid, x.split("|")[0])}">${x.split("|")[1]}</a>`).join(""))}<a href="#profil">Mes notes</a></nav>`;
   }
 
   /* ---------- QCM ---------- */
@@ -661,6 +708,7 @@
       else if (mid === "bilan" && prof()) pageBilan();
       else if ((mid === "revision" || mid === "methodes") && window.Pedago) await Pedago.page(main, mid);
       else if (mid === "classe") await Classe.page(main, { MATIERES, listeChapitres, chapitre, md, esc, store, avatar, pseudo, fil }, cid);
+      else if (m && cid && cid.startsWith("@")) await pageMatiere(m, cid.slice(1));
       else if (m && cid) await pageChapitre(m, cid, onglet);
       else if (m) await pageMatiere(m);
       else await pageAccueil();

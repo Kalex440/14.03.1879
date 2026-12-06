@@ -1,1 +1,10 @@
+# Un module par thème : une ligne « == id | nom | icône | description », puis ses chapitres (un nom de fichier sans .md par ligne).
+== corps-humain | Thème 1 · Corps humain et santé | 🫀 | Système nerveux, muscle et énergie, glycémie, stress
+mouvement-systeme-nerveux
+contraction-energie
+glycemie
+stress
+== terre-vie | Thème 2 · La Terre, la vie et l'organisation du vivant | 🌍 | Le temps et les roches, l'histoire de la Terre, l'ADN
+temps-roches
+passe-mouvemente
 adn
