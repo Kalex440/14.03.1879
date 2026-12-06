@@ -80,7 +80,7 @@
 .pl-veille li.pl-case{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:4px 0}
 .pl-veille li.pl-case input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:#447f33;cursor:pointer}
 .pl-veille li.pl-case:has(input:checked){color:#6b7a5a;text-decoration:line-through;text-decoration-color:rgba(68,127,51,.6)}
-.pl-prog{position:sticky;top:0;z-index:2;background:#fffdf6;padding:8px 0;margin-bottom:6px;border-bottom:1.5px solid #e2cba6}
+.pl-prog{padding:8px 0;margin-bottom:6px;border-bottom:1.5px solid #e2cba6}
 .pl-prog .barre{width:140px;margin-left:8px}.pl-prog .barre i{background:#447f33}
 
 /* 📄 sujets blancs */
