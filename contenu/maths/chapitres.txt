@@ -1,2 +1,25 @@
+# Programme de Terminale spécialité maths (programme 2019, toujours en vigueur en 2026-2027).
+# Un module par partie : une ligne « == id | nom | icône | description », puis ses chapitres (un nom de fichier sans .md par ligne).
+== algebre-geometrie | A · Algèbre et géométrie | 📐 | Dénombrement, vecteurs, droites et plans de l'espace, orthogonalité, équations
+denombrement
+vecteurs-espace
+orthogonalite-espace
+equations-espace
+== analyse | B · Analyse | 📈 | Suites, limites, dérivation, continuité, logarithme, trigonométrie, primitives, intégrales
+suites
+limites-fonctions
 derivation
+complements-derivation
+continuite
 etude-de-fonction
+logarithme
+sinus-cosinus
+primitives-equations-differentielles
+calcul-integral
+== probabilites | C · Probabilités | 🎲 | Loi binomiale, sommes de variables aléatoires, loi des grands nombres
+loi-binomiale
+sommes-variables-aleatoires
+loi-des-grands-nombres
+== transversal | D · Parties transversales | 🧠 | Les listes en Python, le vocabulaire ensembliste et la logique
+python-listes
+logique-ensembles

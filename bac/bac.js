@@ -9,10 +9,11 @@ window.Bac = (() => {
   const ANNEES_APMEP = { 2026: "https://www.apmep.fr/Annee-2026", 2025: "https://www.apmep.fr/Annee-2025", 2024: "https://www.apmep.fr/Annee-2024", 2023: "https://www.apmep.fr/Annee-2023", 2022: "https://www.apmep.fr/Annee-2022", 2021: "https://www.apmep.fr/Annee-2021" };
   /* Programme de Terminale spécialité maths : [thème, [[chapitre, id du fichier dans contenu/maths/ ou "" si pas encore écrit]]] */
   const PROGRAMME = [
-    ["Analyse", [["Suites et récurrence", ""], ["Limites de fonctions", ""], ["Dérivation", "derivation"], ["Continuité, convexité, étude de fonction", "etude-de-fonction"],
-      ["Logarithme népérien", ""], ["Fonctions sinus et cosinus", ""], ["Primitives et équations différentielles", ""], ["Calcul intégral", ""]]],
-    ["Géométrie dans l'espace", [["Vecteurs, droites et plans", ""], ["Orthogonalité et distances", ""], ["Représentations paramétriques et équations de plans", ""]]],
-    ["Combinatoire et probabilités", [["Dénombrement", ""], ["Probabilités conditionnelles", ""], ["Loi binomiale", ""], ["Sommes de variables aléatoires", ""], ["Loi des grands nombres", ""]]],
+    ["A · Algèbre et géométrie", [["Combinatoire et dénombrement", "denombrement"], ["Vecteurs, droites et plans de l'espace", "vecteurs-espace"], ["Orthogonalité et distances", "orthogonalite-espace"], ["Représentations paramétriques et équations cartésiennes", "equations-espace"]]],
+    ["B · Analyse", [["Suites et limites de suites", "suites"], ["Limites de fonctions", "limites-fonctions"], ["Dérivation (rappels de Première)", "derivation"], ["Compléments sur la dérivation", "complements-derivation"], ["Continuité", "continuite"],
+      ["Étude de fonction", "etude-de-fonction"], ["Logarithme népérien", "logarithme"], ["Fonctions sinus et cosinus", "sinus-cosinus"], ["Primitives et équations différentielles", "primitives-equations-differentielles"], ["Calcul intégral", "calcul-integral"]]],
+    ["C · Probabilités", [["Schéma de Bernoulli et loi binomiale", "loi-binomiale"], ["Sommes de variables aléatoires", "sommes-variables-aleatoires"], ["Concentration et loi des grands nombres", "loi-des-grands-nombres"]]],
+    ["D · Parties transversales", [["Les listes en Python", "python-listes"], ["Vocabulaire ensembliste et logique", "logique-ensembles"]]],
   ];
   const MODES = [
     ["sujets", "📄", "Sujets du bac", h => h.annales],
