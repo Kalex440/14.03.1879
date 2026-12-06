@@ -370,3 +370,23 @@ Ce qui dépend de nous :: Nos jugements, désirs et actes (Épictète).
 Fatalisme / déterminisme :: Fatalisme : résultat fixé quoi qu'on fasse ; déterminisme : tout a des causes.
 Hasard (Cournot) :: Rencontre de séries causales indépendantes.
 Destin (trois attitudes) :: Le construire (Sartre), l'accepter (stoïciens), le subir (Œdipe).
+
+## Fiche
+
+### Relier les 4 notions
+- **Hasard** : l'imprévu (Cournot : deux séries causales indépendantes).
+- **Fatalité** : l'inévitable (fatalisme) ; le **déterminisme** dit seulement que tout a des causes.
+- **Destin** : le sens d'une vie, **subi**, **accepté** ou **construit**.
+- **Liberté** : ce que **je fais** de tout cela.
+
+### Le fil rouge pour le bac
+> **Ce qui ne dépend pas de moi** (hasard, fatalité, destin subi) / **ce qui dépend de moi** (ma liberté de juger et d'agir).
+
+### Un auteur par idée
+- Illusion de liberté : **Spinoza**. Liberté totale : **Sartre**. Accepter : **Épictète**, **Sénèque**. Aimer son destin : **Nietzsche** (*amor fati*).
+- Hasard = ignorance : **Laplace**. Hasard réel : **Cournot**, **Monod**. Fatalité tragique : **Œdipe**.
+
+### Plan type « Sommes-nous maîtres de notre destin ? »
+1. Non : déterminismes, fatalité, destin social (**Spinoza**, **Bourdieu**).
+2. Pourtant, je reste libre de mon attitude (**Épictète**, **Sartre**).
+3. Être libre, c'est faire de ce qui m'arrive un **projet** (**Nietzsche**, **Sartre**).

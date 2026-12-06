@@ -250,3 +250,24 @@ Un [[gène]] est une portion d'ADN qui porte l'information d'un caractère, comm
 ### Une molécule universelle
 
 Tous les êtres vivants ont un ADN construit avec les mêmes [[4]] bases : c'est un argument en faveur d'une [[origine commune]] des êtres vivants. C'est aussi ce qui permet la [[transgenèse]] : un gène d'une espèce peut s'exprimer dans une autre [[espèce]].
+
+## Fiche
+
+### Où ?
+- Chez les eucaryotes, l'ADN est dans le **noyau**, sous forme de **chromosomes**.
+- L'être humain : **23 paires** de chromosomes, soit **46**.
+
+### Structure
+- ADN = **acide désoxyribonucléique**, molécule en **double hélice** (2 brins).
+- Chaque brin = suite de **nucléotides**, portant une des 4 **bases** : **A**, **T**, **C**, **G**.
+- **Complémentarité** : **A–T** et **C–G** (« **A**nimal **T**erritorial, **C**hat **G**ourmand »).
+
+### Gènes et allèles
+- **Gène** : portion d'ADN qui porte l'information d'un **caractère**.
+- **Allèle** : une **version** d'un gène ; les allèles diffèrent par leur **séquence** (à cause de **mutations**).
+
+### Une molécule universelle
+- Mêmes 4 bases chez tous les êtres vivants : argument pour une **origine commune**.
+- Elle permet la **transgenèse** : un gène d'une espèce peut s'exprimer dans une autre.
+
+> ⚠️ Pièges : A ne s'associe jamais avec C ou G ; un allèle n'est pas un gène différent mais une **version** du même gène.

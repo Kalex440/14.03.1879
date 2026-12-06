@@ -21,6 +21,8 @@
     ["touche", "🌍", "Touche-à-tout", "Travaille dans 3 matières", s => s.matieres >= 3],
     ["philo", "🦉", "Philosophe", "Obtiens 12/20 à une étude de texte", s => s.etudes >= 1],
     ["joueur", "🧩", "Joueur", "Termine 3 jeux (textes à trous, cartes mentales)", s => s.jeux >= 3],
+    ["pimente", "🌶️", "Pimenté", "Réussis 10 piments d'exercices sans la correction", s => s.piments >= 10],
+    ["defi", "🏆", "Défi relevé", "Trouve la réponse d'un défi de la semaine", s => s.defis >= 1],
     ["etoile", "⭐", "Étoile montante", "Atteins le niveau Étoile", s => s.xp >= 1400],
     ["univers", "✨", "Maître de l'univers", "Atteins le dernier niveau", s => s.xp >= 3200]];
 
@@ -28,12 +30,14 @@
   const sur20 = r => { if (!r || typeof r !== "object") return null; const n = Math.max(r.best ?? r.s, r.s); if (typeof n !== "number" || isNaN(n)) return null; return Math.max(0, Math.min(20, n / (r.m || 20) * 20)); };
 
   function stats() {
-    const s = { xp: 0, epreuves: 0, parfaits: 0, bonnes: 0, cartes: 0, etudes: 0, jeux: 0, matieres: 0 }, mat = new Set();
+    const s = { xp: 0, piments: 0, defis: 0, epreuves: 0, parfaits: 0, bonnes: 0, cartes: 0, etudes: 0, jeux: 0, matieres: 0 }, mat = new Set();
     const compte = (note, m, k) => { if (note === null) return; s.epreuves++; s.xp += Math.round(note) * 5; if (note >= 19.95) s.parfaits++; if (note >= 16) s.bonnes++; if (m) mat.add(m);
       if (k === "etude" && note >= 12) s.etudes++; if (/^(trou|carte)-/.test(k)) s.jeux++; };
     for (let i = 0; i < LS.length; i++) {
       const k = LS.key(i); let x;
       if (/^rs:qcm:/.test(k)) { x = lire(k, null); if (x && x.n) compte(x.s / x.n * 20, k.slice(7).split("/")[0], "qcm"); }
+      else if (k === "rs:piments") { x = lire(k, {}); Object.values(x && typeof x === "object" ? x : {}).forEach(n => { n = Math.max(1, Math.min(5, Math.round(+n) || 1)); s.xp += n * 10; s.piments += n; }); }
+      else if (k === "rs:defis") { x = lire(k, {}); Object.values(x && typeof x === "object" ? x : {}).forEach(d => { if (d && d.ok) { s.xp += 20 * Math.max(1, Math.min(5, Math.round(+d.p) || 1)); s.defis++; } }); }
       else if (/^rs:cartes:/.test(k)) { x = lire(k, []); if (Array.isArray(x) && x.length) { s.cartes += x.length; s.xp += x.length * 3; mat.add(k.slice(10).split("/")[0]); } }
       else if (/^c:[a-z0-9-]+\/[a-z0-9-]+:myResults$/.test(k) || k === "myResults") {
         x = lire(k, {}); const m = k === "myResults" ? "philosophie" : k.slice(2).split("/")[0];
@@ -126,7 +130,7 @@
       <div class="jeu-haut"><span class="jeu-niv" aria-hidden="true">${n[2]}</span><div><b>Niveau ${s.niveau + 1} : ${n[1]}</b><br><span class="note">${s.xp} XP${suiv ? ` · encore ${suiv[0] - s.xp} XP pour ${suiv[2]} ${suiv[1]}` : " · niveau maximum atteint !"}</span></div></div>
       <div class="jeu-barre" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
       <div class="jeu-chiffres"><span>🔥 Série : ${s.serie} jour${s.serie > 1 ? "s" : ""}</span><span>🏆 Record : ${s.serieMax}</span><span>📝 Épreuves : ${s.epreuves}</span><span>🃏 Flashcards : ${s.cartes}</span></div>
-      <p class="note">Comment gagner des XP : chaque épreuve rapporte 5 XP par point sur 20 (on garde ta meilleure note), chaque flashcard connue 3 XP, chaque jour de révision 15 XP.</p>
+      <p class="note">Comment gagner des XP : chaque épreuve rapporte 5 XP par point sur 20 (on garde ta meilleure note), chaque flashcard connue 3 XP, chaque jour de révision 15 XP, chaque exercice réussi sans la correction 10 XP par piment 🌶️, chaque défi de la semaine relevé 20 XP par piment.</p>
       <h3>Badges (${s.badges.length}/${BADGES.length})</h3>
       <ul class="jeu-badges">${BADGES.map(b => { const ok = s.badges.includes(b[0]); return `<li class="${ok ? "oui" : "non"}"><span aria-hidden="true">${ok ? b[1] : "🔒"}</span><b>${b[2]}</b><small>${b[3]}</small><span class="sr">${ok ? " (débloqué)" : " (à débloquer)"}</span></li>`; }).join("")}</ul></div>`;
   }

@@ -466,3 +466,26 @@ Si $f'(x) > 0$ sur un intervalle, $f$ est [[croissante]] sur cet intervalle. Si 
 ### Méthode : étudier les variations
 
 Pour étudier les variations de $f$, on calcule d'abord sa [[dérivée]] $f'(x)$. On cherche les valeurs où $f'$ s'[[annule]], puis on étudie le [[signe]] de $f'$. On résume tout dans un [[tableau de variations]].
+
+## Fiche
+
+### L'essentiel en 5 lignes
+- **Taux d'accroissement** entre $a$ et $a+h$ : $\dfrac{f(a+h)-f(a)}{h}$. Sa limite quand $h\to0$ est le **nombre dérivé** $f'(a)$.
+- $f'(a)$ = **coefficient directeur de la tangente** au point d'abscisse $a$.
+- **Tangente** en $a$ : $y=f'(a)(x-a)+f(a)$.
+
+### Dérivées usuelles
+| $f(x)$ | $k$ | $x$ | $x^2$ | $x^n$ | $\dfrac1x$ | $\sqrt x$ |
+|---|---|---|---|---|---|---|
+| $f'(x)$ | $0$ | $1$ | $2x$ | $nx^{n-1}$ | $-\dfrac1{x^2}$ | $\dfrac1{2\sqrt x}$ |
+
+### Opérations
+- $(u+v)'=u'+v'$ et $(ku)'=ku'$
+- $(uv)'=u'v+uv'$
+- $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$
+
+### Dérivée et variations
+- $f'>0$ sur un intervalle : $f$ **croissante** ; $f'<0$ : $f$ **décroissante**.
+- $f'$ s'annule **en changeant de signe** en $a$ : **extremum** en $a$.
+
+> ⚠️ Pièges : $(uv)'\neq u'v'$ ; ne pas oublier le $-$ de $\left(\dfrac1x\right)'$ ; étudier le **signe** de $f'$, pas seulement ses zéros.

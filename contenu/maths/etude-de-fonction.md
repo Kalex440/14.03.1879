@@ -623,3 +623,26 @@ Fonction convexe :: $f''\ge0$ ; la courbe est au-dessus de ses tangentes.
 Point d'inflexion :: $f''$ change de signe ; la courbe traverse sa tangente.
 Équation de la tangente :: $y=f'(a)(x-a)+f(a)$.
 Théorème des valeurs intermédiaires :: $f$ continue sur $[a\,;b]$ : elle prend toute valeur entre $f(a)$ et $f(b)$. Si de plus elle est strictement monotone, la solution est unique.
+
+## Fiche
+
+### Le plan (toujours le même)
+1. **Domaine** → 2. **Parité** → 3. **Limites** et asymptotes → 4. **Dérivée**, signe, **variations** → 5. **Convexité** ($f''$) → 6. **Tangente**, tracé.
+
+### Limites à connaître
+- $\lim_{x\to+\infty}e^x=+\infty$ ; $\lim_{x\to-\infty}e^x=0$.
+- **Croissances comparées** : $\lim_{x\to+\infty}\dfrac{e^x}{x^n}=+\infty$ ; $\lim_{x\to+\infty}x^ne^{-x}=0$.
+- $\lim f=\ell$ en $\pm\infty$ : asymptote **horizontale** $y=\ell$ ; $\lim_{x\to a}f=\pm\infty$ : asymptote **verticale** $x=a$.
+
+### Dérivées utiles
+- $(uv)'=u'v+uv'$ ; $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$ ; $(u^n)'=nu'u^{n-1}$ ; $(e^u)'=u'e^u$.
+
+### Variations et convexité
+- $f'\ge0$ : croissante ; $f'\le0$ : décroissante ; $f'$ change de signe en $a$ : **extremum** (max si $+\to-$, min si $-\to+$).
+- $f''\ge0$ : **convexe** (au-dessus des tangentes) ; $f''\le0$ : **concave** ; $f''$ change de signe : point d'**inflexion**.
+- Tangente en $a$ : $y=f'(a)(x-a)+f(a)$.
+
+### Rédaction type (solution unique)
+> « $f$ est **continue** et **strictement monotone** sur $I$, et $k$ est compris entre $f(a)$ et $f(b)$, donc d'après le **théorème des valeurs intermédiaires**, l'équation $f(x)=k$ admet une **unique** solution sur $I$. »
+
+> ⚠️ Pièges : écrire le domaine **en premier** ; $e^{-x}>0$ donc il ne change jamais le signe ; inflexion = $f''$ **change de signe**, pas seulement $f''=0$.

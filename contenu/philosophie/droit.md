@@ -660,3 +660,27 @@ La peine selon Hegel :: Elle nie le crime et rétablit le droit ; elle honore le
 Beccaria :: La certitude de la peine dissuade plus que sa cruauté ; contre la torture.
 Surveiller et punir (Foucault) :: Du supplice à la prison : surveiller, classer, normaliser.
 Paix perpétuelle (Kant) :: Fédération d'États libres et hospitalité universelle.
+
+## Fiche
+
+### Définitions
+- **Droit** : règles générales et **obligatoires**, garanties par une **autorité publique** (sanction).
+- **Droit objectif** (les règles) / **droits subjectifs** (ce qu'elles permettent à une personne).
+- **Contrainte** (force extérieure) / **obligation** (devoir que je reconnais).
+
+### De la vengeance au procès
+- La vengeance : la victime est **juge et partie**, et la violence n'en finit pas.
+- **Eschyle** (*Les Euménides*) : Athéna crée un **tribunal**. **Hegel** : la peine remplace la vengeance.
+
+### Droit et morale
+- Le droit juge les **actes** et contraint ; la morale juge les **intentions**, sanction = **conscience**.
+- **Kant** : **légalité** (conforme au devoir) / **moralité** (agir **par** devoir).
+
+### Droit et liberté
+- **Locke** : la loi **conserve et accroît** la liberté. **Rousseau** : « un peuple libre obéit, mais il ne sert pas ». **État de droit** : les gouvernants sont soumis au droit.
+
+### Droits de l'homme et peine
+- **DDHC 1789**, **DUDH 1948** ; droits-**libertés** / droits-**créances**.
+- Critiques : **Marx** (droits de l'homme égoïste, liberté **formelle**), **Arendt** (les apatrides).
+- Pourquoi punir ? **Hegel** : rétablir le droit ; **Beccaria** : prévenir ; **réinsérer**. **Foucault** : du supplice à la **discipline**.
+- **Kant** : *Projet de paix perpétuelle*, droit **cosmopolitique**.

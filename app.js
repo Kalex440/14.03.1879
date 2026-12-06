@@ -54,6 +54,7 @@
     document.getElementById("brandTitle").textContent = SITE.titre;
     document.getElementById("brandSmall").textContent = SITE.sous || "Révisions";
     window.Pedago && Pedago.init({ store, esc, md, fil, MATIERES, listeChapitres, chapitre, erreur: noterErreur });
+    window.Plus && Plus.init({ store, esc, md, fil, lire, entete, MATIERES, listeChapitres, chapitre });
     nav.innerHTML = `<a href="#" data-v="">Accueil</a>` + MATIERES.map(m => `<a href="#${esc(m.id)}" data-v="${esc(m.id)}"><span aria-hidden="true">${esc(m.icone)}</span> ${esc(m.nom)}</a>`).join("") + `<a href="#revision" data-v="revision">🌱 Réviser</a><a href="#classe" data-v="classe">🏫 Classe</a><a href="#profil" data-v="profil" id="navProfil">🙂 Mon profil</a><a href="#" class="out" onclick="deconnexion();return false">Déconnexion</a>`;
   }
   async function listeChapitres(mid) {
@@ -64,7 +65,7 @@
   async function chapitre(mid, cid) {
     const k = mid + "/" + cid; if (cacheChap[k]) return cacheChap[k];
     const { infos, corps } = entete(await lire(`contenu/${mid}/${cid}.md`));
-    const parts = { cours: [], exercices: "", etudes: "", qcm: "", flashcards: "", trous: "", libre: "", feynman: "" };
+    const parts = { fiche: "", cours: [], exercices: "", etudes: "", qcm: "", flashcards: "", trous: "", libre: "", feynman: "" };
     corps.split(/^(?=## )/m).forEach(bloc => {
       const t = (bloc.match(/^## (.*)/) || [])[1];
       const n = (t || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -75,10 +76,11 @@
       else if (n === "flashcards" || n === "flashcard" || n === "cartes") parts.flashcards += bloc.replace(/^## .*\n/, "");
       else if (n === "reponse libre" || n === "reponses libres") parts.libre += bloc.replace(/^## .*\n/, "");
       else if (n === "feynman") parts.feynman += bloc.replace(/^## .*\n/, "");
+      else if (n === "fiche" || n === "fiche condensee") parts.fiche += bloc.replace(/^## .*\n/, "");
       else if (n !== "cours") parts.cours.push(bloc); else parts.cours.push(bloc.replace(/^## .*\n/, ""));
     });
     const c = { id: cid, type: (infos.type || "").toLowerCase(), titre: infos.titre || cid, niveau: infos.niveau || "", resume: infos.resume || "",
-      cours: parts.cours.join("\n").trim(), exercices: lireExos(parts.exercices), etudes: lireExos(parts.etudes), qcm: lireQcm(parts.qcm), cartes: lireCartes(parts.flashcards), trous: lireTrous(parts.trous), libre: lireLibre(parts.libre), feynman: lireFeynman(parts.feynman) };
+      cours: parts.cours.join("\n").trim(), fiche: parts.fiche.trim(), exercices: lireExos(parts.exercices), etudes: lireExos(parts.etudes), qcm: lireQcm(parts.qcm), cartes: lireCartes(parts.flashcards), trous: lireTrous(parts.trous), libre: lireLibre(parts.libre), feynman: lireFeynman(parts.feynman) };
     return (cacheChap[k] = c);
   }
   function lireQcm(t) {
@@ -122,9 +124,9 @@
       const titre = b.match(/^### (.*)/)[1]; const reste = b.replace(/^### .*\n?/, "");
       const [enonce0, ...corr] = reste.split(/^\s*\**correction\s*:?\**\s*$/im);
       /* lignes « Indice : … » (une ou plusieurs, dévoilées une à une) et « Durée : 10 min » ; ⭐ dans le titre = exercice prépa */
-      const indices = [], dur = (enonce0.match(/^\s*Dur[ée]e\s*:\s*(\d+)/im) || [])[1];
-      const enonce = enonce0.replace(/^\s*Indice\s*:\s*(.+)$/gim, (mm, t) => { indices.push(t.trim()); return ""; }).replace(/^\s*Dur[ée]e\s*:.*$/gim, "");
-      return { titre: titre.replace(/\s*⭐\s*/g, " ").trim(), prepa: /⭐/.test(titre), indices, duree: dur ? +dur : 0, enonce: enonce.trim(), corr: corr.join("\n").trim() };
+      const indices = [], dur = (enonce0.match(/^\s*Dur[ée]e\s*:\s*(\d+)/im) || [])[1], pim = (enonce0.match(/^\s*Piments?\s*:\s*(\d)/im) || [])[1];
+      const enonce = enonce0.replace(/^\s*Indice\s*:\s*(.+)$/gim, (mm, t) => { indices.push(t.trim()); return ""; }).replace(/^\s*Dur[ée]e\s*:.*$/gim, "").replace(/^\s*Piments?\s*:.*$/gim, "");
+      return { titre: titre.replace(/\s*⭐\s*/g, " ").trim(), prepa: /⭐/.test(titre), indices, duree: dur ? +dur : 0, piments: pim ? Math.min(5, Math.max(1, +pim)) : 0, enonce: enonce.trim(), corr: corr.join("\n").trim() };
     });
   }
 
@@ -195,6 +197,7 @@
       </div>`;
     window.papangue && papangue.start();
     window.Pedago && Pedago.accueil(main);
+    window.Plus && Plus.accueil(main);
   }
 
   async function pageMatiere(m) {
@@ -232,7 +235,7 @@
         <article class="card cours presentation-chap">${md(c.cours)}</article></div>`;
       return;
     }
-    const tabs = [["cours", "📖 Cours", c.cours], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["bac", "🎓 Sujets de bac", bacTexte(c.cours) || m.id === "maths"]].filter(t => t[2]);
+    const tabs = [["cours", "📖 Cours", c.cours], ["fiche", "📝 Fiche condensée", c.fiche], ["exercices", "✏️ Exercices", c.exercices.length], ["etudes", "📜 Études de texte", c.etudes.length], ["qcm", "✅ QCM", c.qcm.length], ["trous", "✍️ Textes à trous", c.trous.length], ["flashcards", "🃏 Flashcards", c.cartes.length], ["bac", "🎓 Sujets de bac", bacTexte(c.cours) || m.id === "maths"]].filter(t => t[2]);
     if (!tabs.some(t => t[0] === onglet)) onglet = tabs.length ? tabs[0][0] : "cours";
     main.innerHTML = `${fil([["Accueil", "#"], [m.nom, "#" + m.id], [c.titre, ""]])}
       <div style="--c:${esc(m.couleur)}">
@@ -256,6 +259,8 @@
     else if (onglet === "exercices") p.innerHTML = c.exercices.map((x, i) => `<section class="card exo" data-i="${i}"><h2>${md(x.titre, true)}</h2>${md(x.enonce)}
       ${x.corr ? `<details><summary>Voir la correction</summary><div class="corr">${md(x.corr)}</div></details>` : ""}</section>`).join("") + `<section class="card pg-bilan-exos"><h2>🏁 J'ai fini les exercices</h2><p class="note">Combien en as-tu réussi <b>sans regarder la correction</b> ? Sois honnête, c'est pour toi.</p><div class="pg-choix">${Array.from({ length: c.exercices.length + 1 }, (_, n) => `<button type="button" class="btn alt sm" data-n="${n}">${n} / ${c.exercices.length}</button>`).join("")}</div></section>`;
     if (onglet === "exercices" && window.Pedago) Pedago.exos(p, c.exercices);
+    if (onglet === "exercices" && window.Plus) Plus.exos(p, m, cid, c.exercices);
+    if (onglet === "fiche" && window.Plus) Plus.fiche(p, m, c);
     if (onglet === "exercices" && m.id !== "philosophie") p.querySelectorAll(".pg-bilan-exos [data-n]").forEach(b => b.onclick = () => window.Pedago && Pedago.fete(b.closest("section"), +b.dataset.n / c.exercices.length));
     if (onglet === "qcm") qcm(p, m, c);
     if (onglet === "flashcards") cartes(p, m, c);
@@ -320,7 +325,7 @@
       if (m.id === "philosophie" && nat[k]) return `<a href="${lj(m, cid, nat[k])}">${kk ? verrou(kk) : ""}${t[1]}</a>`;
       return `<button role="tab" id="tab-${k}" aria-selected="${k === onglet}" data-t="${k}">${kk ? verrou(kk) : ""}${t[1]}</button>`; };
     const grp = (nom, ks, extra) => { const h = ks.map(bt).join("") + (extra || ""); return h ? `<div class="ngroup${ks.includes(onglet) ? " actif" : ""}"><button class="nbtn" aria-expanded="false">${nom} ▾</button><div class="nmenu">${h}</div></div>` : ""; };
-    return `<nav class="menuchap" aria-label="Menu du chapitre"><a href="#${m.id}">Accueil</a>${grp("📖 Apprendre", ["cours", "flashcards", "bac"])}${grp("✏️ S'entraîner", ["qcm", "etudes", "exercices", "trous"])}${grp("🎮 Jouer", [], ["jardin|🌼 Cartes mentales", "mots|🔤 Mots mêlés", "direct|👥 Jouer entre amis"].map(x => `<a href="${lj(m, cid, x.split("|")[0])}">${x.split("|")[1]}</a>`).join(""))}<a href="#profil">Mes notes</a></nav>`;
+    return `<nav class="menuchap" aria-label="Menu du chapitre"><a href="#${m.id}">Accueil</a>${grp("📖 Apprendre", ["cours", "fiche", "flashcards", "bac"])}${grp("✏️ S'entraîner", ["qcm", "etudes", "exercices", "trous"])}${grp("🎮 Jouer", [], ["jardin|🌼 Cartes mentales", "mots|🔤 Mots mêlés", "direct|👥 Jouer entre amis"].map(x => `<a href="${lj(m, cid, x.split("|")[0])}">${x.split("|")[1]}</a>`).join(""))}<a href="#profil">Mes notes</a></nav>`;
   }
 
   /* ---------- QCM ---------- */
@@ -590,7 +595,8 @@
         "Notes": notes.map(n => `• ${n.chap} — ${n.type} : ${fmt1(n.note)}/20`).join("\n") || "—",
         "Progression": window.Jeu ? (j => `${j.xp} XP · niveau ${j.nv} · ${j.b} badge${j.b > 1 ? "s" : ""} · meilleure série ${j.sr} j`)(Jeu.resume()) : "—",
         "Erreurs fréquentes": err.slice(0, 15).map(x => `• ${x.n}× ${lisible(x.q)} (${x.chap})`).join("\n") || "—",
-        "DONNEES": "DONNEES:" + b64({ v: 1, p: pseudo(), a: avTxt(), x: window.Jeu ? Jeu.resume() : null, n: notes.map(n => [n.chap, n.type, Math.round(n.note * 10) / 10]), e: err.slice(0, 30).map(x => [x.chap, lisible(x.q), x.n]) }),
+        "Défis réussis": window.Plus ? (L => L.length ? L.map(([i, t, e]) => `${i} en ${Math.round(t / 60)} min (${e} essai${e > 1 ? "s" : ""} raté${e > 1 ? "s" : ""})`).join(" ; ") : "aucun")(Plus.resumeDefis()) : "—",
+        "DONNEES": "DONNEES:" + b64({ v: 1, p: pseudo(), a: avTxt(), x: window.Jeu ? Jeu.resume() : null, d: window.Plus ? Plus.resumeDefis() : [], n: notes.map(n => [n.chap, n.type, Math.round(n.note * 10) / 10]), e: err.slice(0, 30).map(x => [x.chap, lisible(x.q), x.n]) }),
         "Date": new Date().toLocaleString("fr-FR") };
       try {
         const r = await fetch(MAIL_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(corps) });
@@ -606,7 +612,7 @@
     main.innerHTML = `<div class="card"><h1>📊 Bilan de la classe</h1>
       <p class="mut">Colle ici le texte des e-mails reçus (un ou plusieurs, à la suite). Le site repère la ligne « DONNEES: » de chaque élève et calcule les erreurs les plus fréquentes et le classement par XP. Rien n'est envoyé : tout se passe dans ton navigateur.</p>
       <textarea id="bIn" rows="8" style="width:100%" placeholder="Colle les e-mails ici…"></textarea><button class="btn" id="bGo" type="button">Calculer le bilan</button></div><div id="bOut"></div>`;
-    main.querySelector("#bGo").onclick = () => {
+    main.querySelector("#bGo").onclick = async () => {
       /* les données viennent d'élèves : on ne garde que des textes courts et de vrais nombres (pas de HTML caché, pas de niveau impossible) */
       const num = (v, max) => Math.max(0, Math.min(max, Number(v) || 0)), txt = (v, n) => String(v == null ? "" : v).slice(0, n);
       const propreBilan = d => {
@@ -615,6 +621,7 @@
         return { p: txt(d.p, 30), a: txt(d.a, 30),
           x: d.x && typeof d.x === "object" ? { xp: Math.round(num(d.x.xp, 1e6)), nv: Math.max(1, Math.round(num(d.x.nv, nvMax))), b: Math.round(num(d.x.b, 999)), sr: Math.round(num(d.x.sr, 3650)) } : null,
           n: (Array.isArray(d.n) ? d.n : []).slice(0, 500).filter(Array.isArray).map(([c, t, n]) => [txt(c, 80), txt(t, 30), num(n, 20)]),
+          d: (Array.isArray(d.d) ? d.d : []).slice(0, 50).filter(Array.isArray).map(([i, s, e]) => [txt(i, 40), Math.round(num(s, 1e7)), Math.round(num(e, 999))]),
           e: (Array.isArray(d.e) ? d.e : []).slice(0, 30).filter(Array.isArray).map(([c, q, n]) => [txt(c, 80), txt(q, 300), Math.round(num(n, 999))]) };
       };
       const eleves = {}; [...main.querySelector("#bIn").value.matchAll(/DONNEES:([A-Za-z0-9+/=]+)/g)].forEach(x => { try { const d = propreBilan(JSON.parse(decodeURIComponent(escape(atob(x[1]))))); if (d) eleves[d.p + "|" + d.a] = d; } catch (e) {} });
@@ -628,7 +635,8 @@
       const cl = L.filter(d => d.x).sort((a, b) => b.x.xp - a.x.xp), med = i => ["🥇", "🥈", "🥉"][i] || (i + 1) + ".";
       const classement = cl.length ? `<div class="card classement"><h2>🏆 Classement de la classe</h2><p class="note">Par XP (gagnés avec les meilleures notes, les flashcards connues et les jours de révision). Seuls les élèves qui ont envoyé leurs résultats apparaissent. À projeter en classe : pseudos seulement.</p>
         <table class="bilan"><thead><tr><th>Rang</th><th>Élève</th><th>XP</th><th>Niveau</th><th>Badges</th><th>Meilleure série</th></tr></thead><tbody>${cl.map((d, i) => `<tr><td><b>${med(i)}</b></td><td>${esc(d.p)}</td><td><b>${d.x.xp}</b></td><td>${window.Jeu ? Jeu.NIVEAUX[d.x.nv - 1][2] + " " + Jeu.NIVEAUX[d.x.nv - 1][1] : d.x.nv}</td><td>${d.x.b}</td><td>🔥 ${d.x.sr} j</td></tr>`).join("")}</tbody></table></div>` : "";
-      out.innerHTML = classement + `<div class="card"><h2>${N} élève${N > 1 ? "s" : ""} analysé${N > 1 ? "s" : ""}</h2>
+      const defisH = window.Plus ? await Plus.bilanDefis(L) : "";
+      out.innerHTML = classement + defisH + `<div class="card"><h2>${N} élève${N > 1 ? "s" : ""} analysé${N > 1 ? "s" : ""}</h2>
         <h3>Erreurs les plus fréquentes</h3>${top.length ? `<table class="bilan"><thead><tr><th>Question ratée</th><th>Chapitre</th><th>Élèves concernés</th></tr></thead><tbody>${top.map(x => `<tr><td>${esc(lisible(x.q))}</td><td class="note">${esc(x.c)}</td><td><span class="barre"><i style="width:${Math.round(x.el / N * 100)}%"></i></span> <b>${x.el}/${N}</b> <span class="note">(${x.n}×)</span></td></tr>`).join("")}</tbody></table>` : "<p>Aucune erreur enregistrée.</p>"}
         <h3>Moyenne par chapitre (du plus faible au plus fort)</h3><ul>${moyChap.map(x => `<li>${esc(x.c)} : <b>${fmt1(x.m)}/20</b> (${x.n} note${x.n > 1 ? "s" : ""})</li>`).join("")}</ul>
         <h3>Élèves à accompagner en priorité</h3><ul>${bas.slice(0, 5).map(x => `<li>${esc(x.p)} : ${fmt1(x.m)}/20</li>`).join("")}</ul>
@@ -660,6 +668,7 @@
       else if (mid === "profil") await pageProfil();
       else if (mid === "bilan" && prof()) pageBilan();
       else if ((mid === "revision" || mid === "methodes") && window.Pedago) await Pedago.page(main, mid);
+      else if (["defi", "veille", "blancs"].includes(mid) && window.Plus) await Plus.page(main, mid, cid);
       else if (mid === "classe") await Classe.page(main, { MATIERES, listeChapitres, chapitre, md, esc, store, avatar, pseudo, fil }, cid);
       else if (m && cid) await pageChapitre(m, cid, onglet);
       else if (m) await pageMatiere(m);
