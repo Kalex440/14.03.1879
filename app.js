@@ -373,8 +373,8 @@
   /* ---------- QCM ---------- */
   function qcm(p, m, c) {
     const qs = c.qcm.map(q => ({ ...q, o: shuffle(q.o) }));
-    /* maths : barème du bac avec points négatifs (+1 juste, −0,5 faux, 0 « je ne sais pas ») */
-    const neg = m.id === "maths", v1 = x => String(Math.round(x * 10) / 10).replace(".", ",");
+    /* maths et SVT : barème avec points négatifs (+1 juste, −0,5 faux, 0 « je ne sais pas ») */
+    const neg = ["maths", "svt"].includes(m.id), v1 = x => String(Math.round(x * 10) / 10).replace(".", ",");
     let score = 0, faites = 0;
     const best = store.get(`qcm:${m.id}/${c.id}`, null);
     p.innerHTML = `<div class="scorebar card" aria-live="polite"><span>Score : <b id="sc">0</b> / ${qs.length}</span>${best ? `<span class="note">Ton meilleur : ${v1(best.s)}/${best.n}</span>` : ""}<button class="btn alt sm" id="again">Recommencer</button></div>

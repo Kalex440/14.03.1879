@@ -106,6 +106,186 @@ Correction :
 - une dorsale
 > Chaîne formée vers 300 à 350 Ma.
 
+? Une paléogéographie est :
++ la répartition passée des océans et des continents
+- une carte actuelle des pays
+- l'étude des fossiles
+> Paléo = ancien.
+
+? Les fonds océaniques ne dépassent pas 180 Ma car :
++ la lithosphère océanique disparaît par subduction
+- les océans viennent de se former
+- l'eau dissout les roches
+> Elle est créée aux dorsales puis détruite.
+
+? La lithosphère océanique est créée :
++ au niveau des dorsales
+- dans les zones de subduction
+- au centre des continents
+> Contexte de divergence.
+
+? Une zone de subduction est un contexte :
++ de convergence
+- de divergence
+- de coulissage
+> Une plaque plonge sous une autre.
+
+? Les continents sont la « mémoire » de la Terre car :
++ leurs roches peuvent être très anciennes
+- ils sont tous récents
+- ils ne s'érodent jamais
+> Jusqu'à 4,3 Ga.
+
+? Les continents associent :
++ des domaines d'âges différents
+- des roches toutes du même âge
+- uniquement des roches volcaniques récentes
+> D'où l'intérêt de les dater.
+
+? Une orogenèse est :
++ la formation d'une chaîne de montagnes
+- l'érosion d'un continent
+- l'ouverture d'un océan
+> Oro- = montagne.
+
+? Le démantèlement d'une chaîne correspond surtout à :
++ son érosion
+- sa formation
+- son volcanisme
+> Il termine le cycle orogénique.
+
+? Les reliques d'anciennes chaînes se reconnaissent notamment :
++ aux chevauchements et à la nature des roches
+- à leur altitude toujours élevée
+- à la présence de glaciers
+> Le relief peut avoir disparu.
+
+? Des ceintures orogéniques différentes sont issues :
++ de cycles orogéniques différents
+- du même cycle
+- d'une seule éruption
+> Chaque cycle laisse sa ceinture.
+
+? La chaîne hercynienne s'est formée il y a environ :
++ 300 à 350 Ma
+- 10 000 ans
+- 4 Ga
+> Son reste en France : massifs anciens.
+
+? Les Alpes sont :
++ une chaîne récente
+- une chaîne hercynienne
+- une dorsale
+> Reliefs élevés, peu érodés.
+
+? Les Pyrénées sont :
++ une chaîne récente
+- un massif ancien très érodé
+- un volcan
+> Comme les Alpes.
+
+? Le Massif central est :
++ un massif ancien
+- une chaîne récente
+- une dorsale océanique
+> Reste de la chaîne hercynienne.
+
+? Les Vosges sont :
++ un massif ancien
+- une chaîne récente
+- un fond océanique
+> Elles font partie des massifs hercyniens.
+
+? Pourquoi un massif ancien a-t-il des reliefs faibles ?
++ Il a été longtemps érodé
+- Il ne s'est jamais formé de montagne
+- Il est en train de monter
+> Démantèlement.
+
+? Les granites et roches métamorphiques d'un massif ancien montrent :
++ qu'une chaîne de montagnes a existé
+- que la région a toujours été plate
+- que c'est un ancien fond océanique actuel
+> Ils se forment en profondeur lors d'une orogenèse.
+
+? Pour connaître l'âge d'une ceinture orogénique, on utilise :
++ la datation absolue de ses roches
+- uniquement l'altitude
+- la couleur des cartes seulement
+> Par exemple Rb/Sr ou U/Pb.
+
+? Sur une carte géologique, les couleurs indiquent surtout :
++ la nature et l'âge des roches
+- l'altitude
+- les routes
+> Voir la légende.
+
+? Une faille transformante est un contexte :
++ de coulissage
+- de divergence
+- de convergence
+> Deux plaques glissent côte à côte.
+
+? La lithosphère est :
++ rigide et découpée en plaques
+- liquide
+- uniquement océanique
+> Elle repose sur l'asthénosphère.
+
+? Les plaques lithosphériques se déplacent sur :
++ l'asthénosphère
+- le noyau
+- l'atmosphère
+> Partie du manteau plus ductile.
+
+? La collision de deux continents peut former :
++ une chaîne de montagnes
+- une dorsale
+- un océan
+> Exemple : l'Himalaya.
+
+? Une roche continentale de 3 Ga a pu se former :
++ bien avant les fonds océaniques actuels
+- après les fonds océaniques actuels
+- il y a 10 000 ans
+> Les océans actuels ont au plus 180 Ma.
+
+? Un chevauchement est :
++ un empilement de terrains poussés les uns sur les autres
+- une coulée de lave
+- un fossile
+> Trace typique d'une orogenèse.
+
+? Le cycle orogénique comprend formation et démantèlement. Les deux phases sont :
++ successives
+- simultanées et identiques
+- sans rapport
+> D'abord la chaîne se forme, puis elle s'érode.
+
+? Les massifs anciens et les chaînes récentes de France témoignent :
++ d'au moins deux cycles orogéniques
+- d'un seul événement
+- d'aucune orogenèse
+> Hercynien et alpin.
+
+? La roche continentale la plus vieille connue a environ :
++ 4,3 Ga
+- 180 Ma
+- 1 Ma
+> Elle date des premiers temps de la Terre.
+
+? Lire la carte géologique de France permet de :
++ repérer d'anciennes chaînes de montagnes
+- connaître la météo
+- mesurer la population
+> Massifs anciens et chaînes récentes.
+
+? L'érosion d'une chaîne produit des sédiments qui :
++ se déposent ailleurs en couches
+- disparaissent sans trace
+- redeviennent du magma immédiatement
+> Ils forment des roches sédimentaires.
+
 ## Flashcards
 
 Paléogéographie :: Répartition passée des océans et des continents.

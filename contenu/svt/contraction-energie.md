@@ -272,6 +272,132 @@ Correction :
 - sont des vitamines
 > C'est une forme de dopage.
 
+? Le mouvement d'un os est dû :
++ au raccourcissement d'un muscle qui tire sur un tendon
+- à l'allongement du muscle
+- à la contraction du tendon
+> Le tendon relie le muscle à l'os.
+
+? Un faisceau musculaire est :
++ un ensemble de cellules musculaires parallèles
+- un seul sarcomère
+- un nerf
+> Muscle → faisceaux → cellules.
+
+? Une cellule musculaire est aussi appelée :
++ fibre musculaire
+- myosine
+- fuseau
+> Fibre = cellule musculaire, très longue.
+
+? Une myofibrille est :
++ une succession de sarcomères
+- une cellule nerveuse
+- une mitochondrie
+> Les myofibrilles remplissent la cellule musculaire.
+
+? Actine et myosine sont des éléments :
++ du cytosquelette
+- du noyau
+- de la matrice extracellulaire
+> Filaments fins et épais du sarcomère.
+
+? Les filaments d'actine sont accrochés :
++ aux stries Z
+- au centre du sarcomère
+- aux tendons directement
+> Ils partent des stries Z vers le centre.
+
+? Pendant la contraction, la bande I :
++ diminue
+- augmente
+- ne change pas
+> Les stries Z se rapprochent des filaments de myosine.
+
+? Pendant la contraction, les filaments d'actine :
++ gardent leur longueur et glissent
+- raccourcissent
+- disparaissent
+> C'est le modèle du coulissement.
+
+? Sans ATP, un muscle :
++ reste bloqué contracté (rigidité)
+- se contracte plus fort
+- se relâche définitivement
+> Les têtes de myosine ne peuvent plus se détacher.
+
+? La myopathie de Duchenne est d'origine :
++ génétique
+- infectieuse
+- alimentaire
+> Mutation du gène de la dystrophine.
+
+? L'ATP utilisé par la cellule musculaire :
++ doit être régénéré en permanence
+- est stocké pour plusieurs jours
+- est apporté tout fait par le sang
+> Il n'y a pas de stockage de l'ATP.
+
+? Le glucose a :
++ 6 atomes de carbone
+- 3 atomes de carbone
+- 2 atomes de carbone
+> Il donne 2 pyruvates à 3 carbones.
+
+? La glycolyse produit :
++ 2 pyruvates, un peu d'ATP et du RH₂
+- du CO₂ et de l'eau
+- du lactate et 36 ATP
+> Première étape commune aux deux voies.
+
+? Le pyruvate est dégradé dans la matrice par :
++ le cycle de Krebs
+- la glycolyse
+- la fermentation
+> Il produit CO₂, ATP et RH₂.
+
+? Les crêtes mitochondriales sont :
++ des replis de la membrane interne
+- des replis de la membrane externe
+- des grains d'ATP
+> C'est là que se trouve la chaîne respiratoire.
+
+? Dans la chaîne respiratoire, RH₂ est :
++ oxydé (il cède des électrons)
+- réduit
+- stocké
+> Les électrons finissent sur l'O₂.
+
+? Le CO₂ rejeté lors de la respiration provient :
++ de la dégradation du glucose (cycle de Krebs)
+- du dioxygène respiré
+- de l'eau
+> Le carbone du glucose repart sous forme de CO₂.
+
+? Le lactate est produit :
++ dans le cytoplasme, sans O₂
+- dans la mitochondrie
+- dans le noyau
+> C'est la fermentation lactique.
+
+? Pourquoi la fermentation est-elle utile lors d'un sprint ?
++ Elle fournit de l'ATP très vite, sans attendre l'O₂
+- Elle produit beaucoup plus d'ATP
+- Elle ne produit aucun déchet
+> Rapide mais peu rentable.
+
+? Des mitochondries isolées consomment de l'O₂ si on ajoute :
++ du pyruvate
+- du glucose
+- de l'amidon
+> La glycolyse a lieu dans le cytoplasme, absent ici.
+
+? Les stéroïdes anabolisants sont proches :
++ de la testostérone
+- de l'insuline
+- de l'adrénaline
+> Ce sont des hormones de synthèse utilisées pour le dopage.
+
 ## Textes à trous
 
 ### L'organisation du muscle

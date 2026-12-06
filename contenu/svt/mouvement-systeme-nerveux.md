@@ -294,6 +294,126 @@ Correction :
 - n'agissent pas sur les synapses
 > D'où la sensation de plaisir et l'addiction.
 
+? Un comportement est :
++ l'ensemble des réactions observables d'un animal en réponse à des stimulations
+- uniquement les pensées d'un animal
+- une hormone produite par le cerveau
+> C'est la définition du cours ; il se traduit souvent par un mouvement.
+
+? Les deux grands types de mouvements sont :
++ réflexes et volontaires
+- lents et rapides
+- nerveux et hormonaux
+> Réflexe = involontaire ; volontaire = commandé par le cortex.
+
+? Le neurone sensitif du réflexe myotatique a son corps cellulaire :
++ dans le ganglion rachidien
+- dans la corne ventrale de la moelle
+- dans le muscle
+> Le ganglion rachidien est sur la racine dorsale.
+
+? Le motoneurone sort de la moelle par :
++ la racine ventrale
+- la racine dorsale
+- le ganglion rachidien
+> Ventrale = sortie motrice.
+
+? Le message qui va de la moelle au muscle est :
++ efférent (moteur)
+- afférent (sensitif)
+- hormonal
+> Efférent = qui part du centre nerveux.
+
+? Le réflexe myotatique sert surtout :
++ au maintien de la posture
+- à la digestion
+- à la mémorisation
+> Il corrige en permanence l'étirement des muscles.
+
+? Le relâchement du muscle antagoniste est dû :
++ à un interneurone inhibiteur
+- à la fatigue du muscle
+- à une hormone
+> L'interneurone bloque le motoneurone de l'antagoniste.
+
+? Entre le neurone sensitif et le motoneurone du muscle étiré, il y a :
++ une seule synapse
+- aucune synapse
+- trois synapses
+> C'est un réflexe monosynaptique.
+
+? Un neurone est formé :
++ d'un corps cellulaire, de dendrites, d'un axone et de boutons synaptiques
+- d'un noyau seulement
+- de myofibrilles
+> Ce sont les parties du neurone vues en cours.
+
+? Pendant un potentiel d'action, la membrane passe de :
++ −70 mV à environ +30 mV
+- +30 mV à +100 mV
+- 0 mV à −70 mV
+> L'intérieur devient brièvement positif.
+
+? Une stimulation sous le seuil :
++ ne déclenche aucun potentiel d'action
+- déclenche un petit potentiel d'action
+- déclenche des PA plus lents
+> C'est la loi du tout ou rien.
+
+? Deux PA d'un même neurone ont :
++ la même amplitude
+- des amplitudes proportionnelles à la stimulation
+- des amplitudes au hasard
+> L'amplitude est constante ; seule la fréquence varie.
+
+? Le message nerveux le long d'un neurone est codé :
++ en fréquence de PA
+- en amplitude de PA
+- en concentration
+> Codage électrique en fréquence.
+
+? Les neurotransmetteurs sont stockés dans :
++ des vésicules du bouton synaptique
+- le noyau du neurone
+- la fente synaptique au repos
+> Ils sont libérés par exocytose à l'arrivée des PA.
+
+? Un neurotransmetteur agit sur la cellule post-synaptique en se fixant :
++ sur des récepteurs spécifiques
+- sur le noyau
+- sur les vésicules
+> La fixation modifie le potentiel de membrane.
+
+? L'arrivée des PA musculaires provoque la sortie de Ca²⁺ :
++ du réticulum sarcoplasmique
+- du noyau
+- de la fente synaptique
+> L'augmentation du Ca²⁺ libre déclenche la contraction.
+
+? Le cerveau contient des neurones et :
++ des cellules gliales
+- des cellules musculaires
+- des globules rouges
+> Les cellules gliales nourrissent, protègent, régulent.
+
+? Le cortex moteur est organisé en :
++ aires motrices, chacune commandant une région du corps
+- une seule zone qui commande tout le corps
+- couches de cellules musculaires
+> Les neurones d'une même région du corps sont regroupés.
+
+? Un AVC dans le cortex moteur droit peut paralyser :
++ le côté gauche du corps
+- le côté droit du corps
+- uniquement le visage
+> Les voies motrices se croisent.
+
+? Une drogue qui imite un neurotransmetteur :
++ se fixe sur ses récepteurs et les active
+- bloque les récepteurs sans les activer
+- détruit les vésicules
+> Exemple : la nicotine imite l'acétylcholine.
+
 ## Textes à trous
 
 ### L'arc réflexe

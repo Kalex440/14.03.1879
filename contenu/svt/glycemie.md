@@ -233,6 +233,144 @@ Correction :
 - une alimentation très sucrée
 > Elle améliore la sensibilité à l'insuline.
 
+? Après un repas, le glucose entre dans le sang au niveau :
++ de l'intestin
+- du foie
+- du pancréas
+> Il est absorbé par l'intestin.
+
+? Une glycémie de 1,8 g/L est :
++ une hyperglycémie
+- une hypoglycémie
+- une valeur normale
+> Normale : environ 1 g/L.
+
+? Une glycémie de 0,6 g/L est :
++ une hypoglycémie
+- une hyperglycémie
+- une valeur normale
+> Trop basse : risque de malaise.
+
+? Les apports de glucose alimentaire sont :
++ discontinus
+- constants
+- nuls la journée
+> On mange quelques fois par jour.
+
+? Les hépatocytes sont :
++ les cellules du foie
+- les cellules du pancréas
+- les cellules musculaires
+> Hépat- = foie.
+
+? Le glycogène est stocké :
++ dans le foie et les muscles
+- dans le sang
+- dans les neurones uniquement
+> Ce sont les organes de stockage.
+
+? Le pancréas endocrine est formé :
++ des îlots de Langerhans
+- des sucs digestifs
+- des hépatocytes
+> Endocrine = qui sécrète des hormones dans le sang.
+
+? Les hormones du pancréas sont transportées :
++ par le sang
+- par les nerfs
+- par le tube digestif
+> Une hormone circule dans le sang jusqu'aux cellules cibles.
+
+? La sécrétion d'insuline est :
++ proportionnelle à la glycémie
+- constante
+- maximale à jeun
+> Plus la glycémie monte, plus il y a d'insuline.
+
+? L'insuline augmente dans la membrane des cellules cibles le nombre :
++ de transporteurs de glucose
+- de récepteurs au glucagon
+- de mitochondries
+> Le glucose entre alors dans la cellule.
+
+? Le glucagon agit surtout sur :
++ le foie
+- les neurones
+- l'intestin
+> Il stimule la glycogénolyse hépatique.
+
+? Une hormone hyperglycémiante :
++ fait monter la glycémie
+- fait baisser la glycémie
+- n'agit pas sur la glycémie
+> Exemple : le glucagon.
+
+? Le diabète correspond à :
++ une hyperglycémie chronique
+- une hypoglycémie passagère
+- une glycémie toujours à 1 g/L
+> La glycémie n'est plus maintenue.
+
+? Le diabète de type 1 est appelé :
++ insulinodépendant
+- non insulinodépendant
+- gestationnel
+> Le malade a besoin d'insuline.
+
+? Le traitement du diabète de type 1 repose sur :
++ des injections d'insuline
+- des injections de glucagon
+- un régime sans eau
+> L'insuline n'est plus produite.
+
+? Dans le diabète de type 1, le système immunitaire détruit :
++ les cellules β
+- les cellules α
+- les hépatocytes
+> C'est une maladie auto-immune.
+
+? L'insulinorésistance, c'est :
++ une moins bonne réponse des cellules cibles à l'insuline
+- l'absence de pancréas
+- un excès de glucagon
+> Typique du diabète de type 2.
+
+? À long terme dans le diabète de type 2, les cellules β :
++ s'épuisent
+- se multiplient sans fin
+- deviennent des cellules α
+> D'où une insulinodéficience.
+
+? Le diabète de type 2 est favorisé par :
++ la sédentarité et le surpoids
+- le sport régulier
+- une alimentation équilibrée
+> Il touche surtout les adultes.
+
+? Le muscle peut-il libérer du glucose dans le sang ?
++ Non, il le garde pour lui
+- Oui, comme le foie
+- Oui, plus que le foie
+> Seul le foie approvisionne le sang.
+
+? Dans le foie lavé de Claude Bernard, le glucose réapparaît grâce :
++ à la dégradation du glycogène
+- à du glucose resté dans l'eau
+- à de l'insuline
+> Le lavage avait éliminé tout le glucose.
+
+? L'eau iodée colore le glycogène en :
++ brun-acajou
+- bleu
+- vert
+> L'amidon, lui, devient bleu-noir.
+
+? La glycémie est un paramètre :
++ régulé
+- qui varie sans limite
+- qui ne varie jamais
+> Elle oscille autour d'une valeur de consigne.
+
 ## Textes à trous
 
 ### Après un repas

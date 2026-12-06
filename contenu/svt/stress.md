@@ -220,6 +220,144 @@ Correction :
 - le manque de sommeil
 > Comme le sport, elle favorise la résilience.
 
+? Un examen est un agent stresseur :
++ social
+- chimique
+- biologique
+> Les agents sociaux : examen, conflit, rupture…
+
+? Le bruit est un agent stresseur :
++ physique
+- social
+- chimique
+> Physique : bruit, froid, chaleur.
+
+? L'alcool est un agent stresseur :
++ chimique
+- social
+- physique
+> C'est une substance.
+
+? Une maladie est un agent stresseur :
++ biologique
+- social
+- physique
+> Biologique : infection, maladie.
+
+? Quel que soit l'agent stresseur, la réponse de l'organisme est :
++ similaire
+- toujours différente
+- absente
+> Cœur, respiration, adrénaline, cortisol.
+
+? Le comportement favorisé par le stress aigu est :
++ fuir ou combattre
+- dormir
+- digérer
+> Lutte ou fuite.
+
+? Les glandes surrénales sont situées :
++ au-dessus des reins
+- dans le cerveau
+- dans le pancréas
+> Sur-rénale = sur le rein.
+
+? Le système limbique comprend :
++ l'hypothalamus, l'amygdale et l'hippocampe
+- le cortex moteur et la moelle
+- le foie et le pancréas
+> Il est activé très vite par le stress.
+
+? La phase d'alarme correspond à :
++ la réponse rapide avec l'adrénaline
+- la réponse lente avec le cortisol
+- le retour à l'équilibre
+> Quelques secondes.
+
+? La phase de résistance correspond à :
++ la réponse plus tardive avec le cortisol
+- la réponse immédiate
+- l'arrêt du stress
+> Axe hypothalamus-hypophyse-corticosurrénale.
+
+? La médullosurrénale est stimulée par :
++ des messages nerveux
+- l'ACTH
+- le cortisol
+> C'est pourquoi elle répond très vite.
+
+? La CRH est sécrétée par :
++ l'hypothalamus
+- l'hypophyse
+- la corticosurrénale
+> Elle stimule l'hypophyse.
+
+? L'ACTH agit sur :
++ la corticosurrénale
+- le cœur
+- l'hypothalamus
+> Elle déclenche la libération de cortisol.
+
+? L'adrénaline augmente la glycémie car elle provoque :
++ la libération de glucose dans le sang
+- le stockage du glucose
+- la destruction des cellules β
+> Les muscles disposent de plus de glucose.
+
+? Le cortisol freine :
++ le système immunitaire et la digestion
+- le cœur uniquement
+- la production de glucose
+> Fonctions non urgentes pendant un stress.
+
+? Les récepteurs qui détectent le cortisol pour le rétrocontrôle sont :
++ dans le cerveau
+- dans l'estomac
+- dans la peau
+> Hypothalamus et hypophyse notamment.
+
+? Si le cortisol est trop élevé, la sécrétion de CRH et d'ACTH :
++ diminue
+- augmente
+- ne change pas
+> C'est le rétrocontrôle négatif.
+
+? L'adaptabilité de l'organisme repose sur :
++ un système de régulation avec rétrocontrôle
+- l'absence d'hormones
+- un seul organe
+> Le rétrocontrôle permet de revenir à l'équilibre.
+
+? Chaque individu réagit au stress :
++ différemment, selon des facteurs psychologiques, sociaux, génétiques
+- exactement de la même façon
+- uniquement selon son âge
+> La réponse varie selon les personnes.
+
+? Un excès prolongé de cortisol dans le cerveau peut :
++ diminuer le nombre de dendrites
+- augmenter la taille des muscles
+- soigner l'anxiété
+> Plasticité mal adaptative.
+
+? Le stress chronique peut perturber :
++ l'attention et la mémoire
+- uniquement la digestion
+- rien du tout
+> Effets sur l'hippocampe et le cortex préfrontal.
+
+? Les benzodiazépines favorisent :
++ la résilience
+- le stress chronique
+- la production d'adrénaline
+> Elles réduisent l'anxiété.
+
+? La prise de benzodiazépines doit :
++ suivre un protocole rigoureux sur prescription
+- être libre et sans limite
+- se faire avec de l'alcool
+> Risque de sédation, de troubles de l'attention, de dépendance.
+
 ## Textes à trous
 
 ### La réponse rapide

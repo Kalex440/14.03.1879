@@ -240,6 +240,144 @@ Correction :
 - les fossiles de moins de 1 000 ans
 > Une forte chaleur peut « remettre à zéro » le chronomètre.
 
+? Les processus géologiques se mesurent souvent en :
++ millions d'années (Ma)
+- jours
+- siècles seulement
+> Rares sont les phénomènes visibles à l'échelle d'une vie.
+
+? La chronologie relative permet :
++ de classer des événements dans l'ordre
+- de donner un âge en années
+- de mesurer la radioactivité
+> Avant / après.
+
+? La datation absolue permet :
++ de donner un âge chiffré
+- seulement de classer les événements
+- de trouver des fossiles
+> Grâce aux isotopes radioactifs.
+
+? Le principe de superposition s'applique aux roches :
++ sédimentaires et aux coulées volcaniques
+- uniquement aux granites
+- uniquement aux fossiles
+> Empilement de strates ou de coulées.
+
+? Un filon qui traverse trois couches est :
++ plus récent que les trois couches
+- plus ancien que les trois couches
+- du même âge que la couche du milieu
+> Recoupement.
+
+? Un plissement qui déforme des couches est :
++ postérieur à ces couches
+- antérieur à ces couches
+- contemporain de la plus jeune
+> Il faut que les couches existent avant d'être plissées.
+
+? Une enclave de basalte dans un granite montre que :
++ le basalte est plus ancien que le granite
+- le granite est plus ancien que le basalte
+- ils ont le même âge
+> Inclusion.
+
+? Deux roches éloignées avec les mêmes fossiles stratigraphiques :
++ ont le même âge
+- ont des âges très différents
+- sont forcément identiques
+> Principe d'identité paléontologique.
+
+? Les corrélations à grande distance utilisent :
++ les fossiles stratigraphiques
+- les isotopes du carbone uniquement
+- la couleur des roches
+> Ils permettent de relier des terrains éloignés.
+
+? Les limites de l'échelle stratigraphique sont surtout marquées par :
++ l'apparition et la disparition de groupes fossiles
+- des éruptions précises datées au jour près
+- la couleur des strates
+> Les grandes crises biologiques.
+
+? L'échelle des temps géologiques se découpe en :
++ ères, périodes et étages
+- siècles et années
+- heures et minutes
+> Du plus long au plus court.
+
+? Un isotope radioactif :
++ se désintègre de façon continue et irréversible
+- est stable
+- se reforme avec le temps
+> Isotope père → isotope fils.
+
+? La constante de désintégration λ :
++ ne dépend pas de la température ni de la pression
+- change avec le climat
+- est la même pour tous les isotopes
+> C'est ce qui fait un bon chronomètre.
+
+? Après 3 périodes, il reste :
++ 12,5 % de l'isotope père
+- 25 %
+- 0 %
+> (1/2)³ = 1/8.
+
+? La relation entre période et constante est :
++ T = ln 2 / λ
+- T = λ × 2
+- T = 1 / λ²
+> Plus λ est grand, plus T est court.
+
+? Pour un organisme, la fermeture du système correspond :
++ à sa mort
+- à sa naissance
+- à sa fossilisation complète
+> Il n'échange plus de carbone avec l'environnement.
+
+? Pour une roche magmatique, la fermeture du système correspond :
++ à la cristallisation totale du magma
+- à la fusion de la roche
+- à son érosion
+> Les minéraux n'échangent plus d'éléments.
+
+? La période du ¹⁴C est d'environ :
++ 5 730 ans
+- 1,3 milliard d'années
+- 48,8 milliards d'années
+> Adaptée aux objets récents.
+
+? Le potassium de la méthode K/Ar est abondant dans :
++ les feldspaths et les micas
+- les coquilles
+- l'eau de mer uniquement
+> Minéraux communs des roches magmatiques.
+
+? Dans la méthode Rb/Sr, l'ordonnée à l'origine de l'isochrone est :
++ le rapport ⁸⁷Sr/⁸⁶Sr initial
+- l'âge de la roche
+- la quantité de rubidium
+> La même pour tous les minéraux au départ.
+
+? Dans la méthode Rb/Sr, les points des minéraux sont alignés si :
++ le système est resté fermé depuis la cristallisation
+- la roche est très jeune
+- il n'y a pas de rubidium
+> Sinon la datation n'est pas fiable.
+
+? Les datations absolues sont réalisées surtout sur des roches :
++ magmatiques et métamorphiques
+- sédimentaires uniquement
+- sur l'eau
+> On analyse la roche totale ou ses minéraux.
+
+? L'âge d'une roche estimé par chronologie relative sert à :
++ choisir le bon chronomètre
+- remplacer la datation absolue
+- calculer λ
+> La période doit être adaptée à l'âge.
+
 ## Textes à trous
 
 ### Les principes de chronologie relative
