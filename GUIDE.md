@@ -292,3 +292,15 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 - « Écouter » lit chaque phrase du cours avec un enregistrement de `contenu/voix/` (un fichier par phrase, liste dans `contenu/voix/index.json`).
 - Si tu modifies ou ajoutes un cours, les phrases nouvelles sont lues par la voix de l'appareil, en attendant : demande à Claude de « réenregistrer la voix de Ti Kamé » (outils dans le dossier du projet `sites/outils-voix/`).
 - Podcast d'un chapitre : `contenu/<matière>/podcasts/<chapitre>.mp3` + `.txt` (texte). La carte 🎧 n'apparaît que si le fichier existe.
+
+---
+
+## Les contrôles automatiques (onglet « Actions » sur GitHub)
+
+Trois robots surveillent le site. Tu n'as rien à lancer.
+
+1. **Vérifier les chapitres** : à chaque modification de `contenu/`, il vérifie que chaque nom dans `chapitres.txt` a bien son fichier `.md`, que chaque question de QCM a au moins 2 réponses dont une bonne (`+`), et que les images existent. Si c'est cassé, une croix rouge ❌ apparaît et GitHub t'envoie un e-mail. Clique sur la croix pour voir **le fichier et la ligne** à corriger.
+2. **Version de l'appli hors ligne** : quand l'appli installable est en ligne, chaque modification change toute seule le numéro de version de `sw.js`, pour que les téléphones des élèves récupèrent les nouveaux cours. Tu verras des enregistrements « Appli hors ligne : version … » faits par `github-actions` : c'est normal.
+3. **Liens morts** : chaque lundi à 8 h, un robot teste les liens vers d'autres sites. S'il en trouve de cassés, une fiche « Liens morts sur le site » apparaît dans l'onglet **Issues**, avec la liste. Corrige les liens, puis ferme la fiche.
+
+Pour lancer un contrôle à la main : onglet **Actions** → choisis le contrôle → **Run workflow**.
