@@ -45,12 +45,12 @@
 .pl-tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
 .pl-tuile .pg-tuile-ic{font-size:40px;display:grid;place-items:center}
 .pl-news h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:0}
-.pl-neuf{font:800 12px "Nunito";background:#e2453c;color:#fff;border-radius:99px;padding:2px 9px}
+.pl-neuf{font:800 12px "Nunito";background:#c0392b;color:#fff;border-radius:99px;padding:2px 9px}
 .pl-news ul{list-style:none;padding:0;margin:6px 0}
 .pl-news li{padding:6px 0;border-bottom:1px dashed #e2cba6;display:flex;gap:10px;align-items:baseline}
 .pl-news li:last-child{border-bottom:0}
 .pl-news time{flex:none;font:800 12.5px "Nunito";color:#7a5230;background:#f6e6c8;border-radius:8px;padding:1px 8px;min-width:62px;text-align:center}
-.pl-news li.neuf time{background:#e2453c;color:#fff}
+.pl-news li.neuf time{background:#c0392b;color:#fff}
 .pl-news summary{cursor:pointer;font-weight:700;color:#5a3a20}
 @media (max-width:760px){.pl-tuiles{grid-template-columns:1fr}}
 
