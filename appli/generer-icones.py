@@ -30,7 +30,7 @@ def icone(n, safe, rond=False):
     star(d,n*0.16 if not rond else n*0.24,n*0.2 if not rond else n*0.26,n*0.05,(244,196,90,255))
     # liseré doré bas
     return im
-for n,safe,name in [(512,0.88,'icone-512.png'),(192,0.88,'icone-192.png'),(180,0.88,'apple-touch-icon.png'),(512,0.74,'icone-maskable-512.png'),(32,1.0,'favicon-32.png')]:
+for n,safe,name in [(512,0.88,'icone-512.png'),(192,0.88,'icone-192.png'),(180,0.88,'apple-touch-icon.png'),(512,0.88,'icone-maskable-512.png'),(32,1.0,'favicon-32.png')]:
     im=icone(n,safe,rond=safe<0.8)
     if name.startswith('apple') or 'maskable' in name: im=im.convert('RGB')
     im.save(name, optimize=True)
