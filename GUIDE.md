@@ -303,6 +303,20 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 - **🆕 Nouveautés** : `contenu/nouveautes.md`, une ligne `- AAAA-MM-JJ · texte` par nouveauté. Les 4 plus récentes s'affichent sur l'accueil.
 - **🔎 Recherche** : rien à faire, elle cherche automatiquement dans tous les chapitres.
 
+## 11 bis. 🧪 Le Labo virtuel ECE (physique-chimie)
+
+Adresse : `#labo` (une carte y mène depuis la page Physique-Chimie et depuis le module ECE). L'élève choisit son prof animal, puis un sujet :
+
+1. Le prof donne le sujet, le **chrono de 60 s** démarre (il repart à chaque étape ; à 0 il passe en rouge sans rien bloquer, l'élève perd seulement le bonus ⚡).
+2. **Préparer son matériel** : l'élève prend ce qu'il faut dans « Matériel disponible » (toute la liste de la salle de TP, par catégories). Le site signale le matériel piège, ce qui manque et la sécurité.
+3. **Réaliser la manipulation** : remettre le protocole dans l'ordre, puis la manip simulée (burette, fiole jaugée, spectrophotomètre, oscilloscope, banc d'optique). Les mesures ont un peu de « bruit », comme en vrai, et changent à chaque essai.
+4. **Appeler le prof** : il vérifie que les résultats sont plausibles et donne le feu vert pour les questions.
+5. **Questions** calculées avec les mesures de l'élève, puis une note sur 20 (matériel 4,5 · protocole 3 · manip 4 · questions 7 · bonus chrono), des étoiles et de l'XP.
+
+**Pr Minou**, le chat du labo, répond aux questions de l'élève (boutons ou mots-clés, sans IA) : 2 coups de main gratuits, puis −0,25 pt chacun.
+
+Les 5 sujets (titrage du vinaigre, dilution, étalonnage au spectrophotomètre, célérité des ultrasons, distance focale d'une lentille) sont dans `labo/sujets.js` ; le fonctionnement est dans `labo/labo.js` et le style dans `labo/labo.css`. Pour un nouveau sujet (pile, chimie organique, RC…), demande à Claude : chaque sujet a sa propre manip simulée. Les meilleures notes restent sur l'appareil de l'élève et comptent dans son XP.
+
 ## Appli installable et hors ligne
 
 - Le site s'installe comme une appli (icône de Ti Kamé, plein écran) : guide élèves sur la page `#installer` (lien « 📲 Installer l'appli » en bas de chaque page, visible même sans être connecté).

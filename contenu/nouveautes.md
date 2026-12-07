@@ -1,5 +1,6 @@
 # Journal des nouveautés (affiché sur l'accueil)
 # Une ligne par nouveauté : - AAAA-MM-JJ · texte (le plus récent peut être en haut ou en bas)
+- 2026-12-07 · 🧪 **Labo virtuel ECE** : un prof animal te donne un sujet, 60 s pour t'équiper, manip simulée et feu vert du prof avant les questions (menu Physique-Chimie).
 - 2026-12-06 · 🌶️ **Défi de la semaine** : un problème pimenté chaque lundi, le plus rapide de la classe gagne !
 - 2026-12-06 · 📝 Une **fiche condensée** dans chaque chapitre, à imprimer pour la veille d'un contrôle.
 - 2026-12-06 · 📄 **Mes sujets blancs** : 4 sujets au format bac (maths, physique-chimie, SVT, philo) avec corrigé et barème.
