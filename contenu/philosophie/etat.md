@@ -668,3 +668,24 @@ Totalitarisme (Arendt) :: Domination de toute la vie par l'idéologie et la terr
 État de droit :: État soumis lui-même aux règles de droit.
 Public / privé :: L'État s'occupe de ce qui est commun à tous, non de la vie privée.
 Légal / légitime :: Légal : conforme à la loi. Légitime : juste, reconnu comme fondé.
+
+## Fiche
+
+### Définitions
+- **État** : puissance publique **permanente** et **souveraine** sur un **territoire** (≠ société, nation, gouvernement qui passe).
+- **Weber** : le **monopole** de la **violence physique légitime**. 3 légitimités : **tradition**, **charisme**, **légalité**.
+
+### L'État est-il naturel ?
+- **Aristote** : « l'homme est un **animal politique** » : la cité existe par nature.
+- **Hobbes, Locke, Rousseau** : l'État est un **artifice** né d'un **contrat**.
+
+### À quoi sert l'État ?
+- **Hobbes** : la **sécurité** (Léviathan). **Locke** : protéger la **propriété** (vie, liberté, biens), droit de résistance. **Spinoza** : « la fin de l'État est la **liberté** ». **Hegel** : l'État réalise la liberté, l'**universel**.
+
+### Pouvoir et limites
+- **Machiavel** : séparer politique et morale ; le prince est **renard** et **lion**.
+- **Montesquieu** : « **le pouvoir arrête le pouvoir** » : législatif, exécutif, judiciaire.
+- **Rousseau** : souveraineté du **peuple**, **volonté générale**.
+- **Tocqueville** : le **despotisme doux**, pouvoir « tutélaire ».
+- Critiques : **Marx/Engels** (instrument d'une classe), **Nietzsche** (« le plus froid des monstres froids »), **anarchisme**, **Clastres**.
+- **Arendt** : le **totalitarisme** veut contrôler toute la vie (idéologie + terreur). Opposé : l'**État de droit**.

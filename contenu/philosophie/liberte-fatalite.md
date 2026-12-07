@@ -476,3 +476,25 @@ Argument paresseux :: « Tout est écrit, donc inutile d'agir » : raisonnement 
 Amor fati (Nietzsche) :: Aimer son destin, dire oui à ce qui arrive.
 Œdipe (Sophocle) :: Figure de la fatalité tragique : il accomplit l'oracle en voulant l'éviter.
 Attitude stoïcienne :: Accepter ce qui ne dépend pas de nous.
+
+## Fiche
+
+### Les 3 sens de « liberté »
+- **Libre arbitre** : choisir sans contrainte. **Liberté politique** : agir sans être empêché, dans le cadre des lois. **Autonomie** : se donner sa propre loi.
+- Ne pas confondre **faire ce qu'on veut** (impulsion) et **vouloir ce qu'on a choisi** (raison).
+
+### Les auteurs de la liberté
+- **Descartes** : la volonté est infinie ; l'indifférence est « le plus bas degré de la liberté ».
+- **Spinoza** : on se croit libre car on a conscience de ses désirs mais on **ignore leurs causes**.
+- **Sartre** : « l'existence précède l'essence » ; l'homme est **condamné à être libre**.
+- **Épictète** : distinguer ce qui **dépend de nous** de ce qui n'en dépend pas.
+- **Montesquieu** : faire ce que les lois permettent. **Rousseau** : obéir à la loi qu'on s'est prescrite. **Kant** : **autonomie** contre hétéronomie.
+
+### La fatalité
+- **Fatalité** (*fatum*) : ce qui arrivera **quoi que nous fassions**.
+- **Déterminisme** ≠ **fatalisme** : dans le déterminisme, mes actes **font partie des causes** (démon de **Laplace**).
+- **Œdipe** (Sophocle) : c'est en fuyant l'oracle qu'il l'accomplit.
+- **Argument paresseux** : « si tu dois guérir, inutile d'appeler le médecin » ; erreur : l'action fait partie des causes.
+
+### Que faire face à la fatalité ?
+- **Stoïciens** : accepter ce qui ne dépend pas de nous. **Nietzsche** : **amor fati**. **Diderot** : Jacques le fataliste agit quand même. **Sartre** : invoquer la fatalité = **mauvaise foi**.

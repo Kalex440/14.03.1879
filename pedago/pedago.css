@@ -150,8 +150,9 @@ span.pg-tuile-ic .pg-plante{width:58px;height:58px}
 .pg-c-fl{width:16px;height:16px;background:radial-gradient(circle,#ffd770 0 22%,transparent 24%),radial-gradient(circle at 50% 12%,#f6b9c9 0 26%,transparent 28%),radial-gradient(circle at 88% 50%,#f6b9c9 0 26%,transparent 28%),radial-gradient(circle at 50% 88%,#f6b9c9 0 26%,transparent 28%),radial-gradient(circle at 12% 50%,#f6b9c9 0 26%,transparent 28%)}
 .pg-c-fr{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#e0453a 60%,#b52f27);box-shadow:inset 0 -2px 0 rgba(0,0,0,.1)}
 .pg-c-et{width:16px;height:16px;background:#ffd770;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.pg-fete-carte{position:relative}
-.pg-tampon{position:absolute;right:14px;top:-18px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;
+.pg-fete-carte{position:relative;display:flow-root}
+/* le tampon se range en haut à droite DANS la carte : le texte l'entoure, rien n'est recouvert ni ne dépasse */
+.pg-tampon{position:relative;float:right;margin:0 0 10px 14px;shape-outside:circle(50%);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;
   font:800 13px Fredoka,Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-12deg);animation:pgTampon .5s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
 .pg-tampon span{font-size:28px;line-height:1}
 .pg-tampon-or{background:#fff3cf;color:#a5521d;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #e8c25a,0 5px 0 #c99a2e}
@@ -169,7 +170,7 @@ span.pg-tuile-ic .pg-plante{width:58px;height:58px}
 @keyframes pgSautille{0%,100%{transform:none}40%{transform:translateY(-14px) rotate(-4deg)}}
 html.pg-calme #pgBravo,html.pg-calme #pgBravo img,html.pg-calme .pg-tampon{animation:none!important}
 @media (prefers-reduced-motion:reduce){#pgBravo,#pgBravo img,.pg-tampon{animation:none!important}.pg-pluie{display:none}}
-@media (max-width:560px){#pgBravo img{width:78px}.pg-bravo-bulle{max-width:190px;margin-bottom:50px}#pgBravo{left:8px;bottom:64px}.pg-tampon{width:68px;height:68px;font-size:11px;right:8px}.pg-tampon span{font-size:22px}}
+@media (max-width:560px){#pgBravo img{width:78px}.pg-bravo-bulle{max-width:190px;margin-bottom:50px}#pgBravo{left:8px;bottom:64px}.pg-tampon{width:68px;height:68px;font-size:11px}.pg-tampon span{font-size:22px}}
 
 /* ---------- 🏝️ Cours gamifié ---------- */
 .pg-gami .pg-tresor{cursor:pointer;border-radius:8px;padding:0 4px;background:#fff3cf;box-shadow:inset 0 -3px 0 #ffd770;transition:background .2s}
@@ -258,3 +259,15 @@ html.pg-calme .pg-cadeau-btn svg{animation:none}
 .pg-ind-liste li { background: #fffbe6; border-left: 4px solid #f0c64a; border-radius: 8px; padding: .35rem .6rem; margin: .3rem 0; }
 @media (prefers-reduced-motion: reduce) { .pg-chrono.flip .pg-sablier, .pg-chrono.flip img { animation: none; } }
 html.pg-calme .pg-chrono.flip .pg-sablier, html.pg-calme .pg-chrono.flip img { animation: none; }
+
+/* Ti Kamé dans la carte (fin d'un QCM, d'un défi, d'un exercice…) */
+.pg-bravo-ici{clear:both;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:flex-end;gap:6px;margin-top:12px;animation:pgMonteIci .5s cubic-bezier(.2,1.4,.4,1) both}
+.pg-bravo-ici img{width:84px;height:auto;flex:none;filter:drop-shadow(0 4px 3px rgba(74,51,34,.2))}
+.pg-bravo-ici .pg-bravo-bulle{margin-bottom:34px;max-width:none}
+@keyframes pgMonteIci{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.pg-calme .pg-bravo-ici{animation:none}
+@media (prefers-reduced-motion:reduce){.pg-bravo-ici{animation:none}}
+@media (max-width:560px){.pg-bravo-ici img{width:64px}.pg-bravo-ici .pg-bravo-bulle{margin-bottom:24px}}
+.pg-bravo-ici .pg-gain{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed #e2cba6;font:700 15px Nunito,sans-serif;color:#2f5d23}
+.pg-bravo-ici .pg-gain.gros{color:#a5521d}
+.pg-bravo-ici .pg-gain small{font-weight:400;color:#5a4636}

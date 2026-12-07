@@ -479,3 +479,22 @@ Clinamen (Épicure, Lucrèce) :: Légère déviation des atomes qui permet les r
 Monod :: Le hasard (mutations) et la nécessité (sélection) expliquent l'évolution.
 Pascal et Fermat :: Fondent le calcul des probabilités (1654).
 « Un coup de dés jamais n'abolira le hasard » :: Mallarmé (1897).
+
+## Fiche
+
+### Le destin
+- **Destin** (*destinare*, fixer) : puissance qui fixerait d'avance une vie. 3 sens : **destin-puissance** (Moires, Providence), **destinée** (ce que devient une vie), **destin social**.
+- **Fatalité** = l'**inévitable** ; **destin** = une **destination**, un sens.
+- **Moires** : même Zeus ne peut défaire ce qu'elles décident.
+- **Providence** (Bossuet, **Leibniz**) : un Dieu bon donne un sens à ce qui arrive.
+- **Stoïciens** (Sénèque) : « les destins conduisent celui qui consent, ils **traînent** celui qui résiste ».
+- **Sartre** : pas de destin, un **projet**. **Bourdieu** : destin **social** (reproduction). **Nietzsche** : « devenir ce que l'on est ».
+
+### Le hasard
+- **Hasard** : sans cause apparente ou sans but. **Chance** = hasard vécu comme favorable.
+- **Aristote** : la rencontre non voulue (aller au marché et y rencontrer son débiteur).
+- **Cournot** : rencontre de **deux séries causales indépendantes**.
+- **Laplace**, **Poincaré** : le hasard comme **ignorance** des causes (ou sensibilité aux petites causes).
+- **Épicure/Lucrèce** : le **clinamen**. **Monod** : mutations **aléatoires** + **sélection naturelle**.
+- **Pascal** et **Fermat** : le **calcul des probabilités** dompte le hasard.
+- **Mallarmé** : « Un coup de dés jamais n'abolira le hasard » ; la liberté peut faire de l'imprévu une **occasion**.

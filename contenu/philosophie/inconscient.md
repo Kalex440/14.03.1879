@@ -660,3 +660,27 @@ Critique de Popper :: La psychanalyse n'est pas réfutable.
 Maîtres du soupçon (Ricœur) :: Marx, Nietzsche, Freud.
 « Là où était du ça, du moi doit advenir » :: But de la cure : élargir le pouvoir du moi.
 Article 122-1 du Code pénal :: Pas de responsabilité pénale si le discernement est aboli.
+
+## Fiche
+
+### Deux sens
+- **Adjectif** : sans conscience (réflexes, habitudes, automatismes).
+- **Nom** (Freud) : partie **active** du psychisme, faite de désirs **refoulés**, séparée de la conscience par une **censure**.
+
+### Avant Freud
+- **Descartes** : « je pense, donc je suis » ; l'esprit est **transparent** à lui-même.
+- **Leibniz** : les **petites perceptions** (le bruit de la mer) : inconscient de **degré**.
+- **Spinoza** : on ignore les causes de nos désirs. **Nietzsche** : le corps, « grande raison ».
+
+### Freud
+- Hypothèse **nécessaire** et **légitime** (lacunes de la conscience).
+- Manifestations : **lapsus**, **acte manqué**, **rêve** (« voie royale »), **symptôme**.
+- **Refoulement** ; **ça** (pulsions, plaisir), **surmoi** (interdits intériorisés), **moi** (« trois maîtres sévères »). **Sublimation**.
+- 3e blessure narcissique : « le moi n'est pas **maître dans sa propre maison** » (après Copernic et Darwin).
+
+### Critiques
+- **Alain** : l'inconscient comme « autre moi » ; **Sartre** : la censure est consciente → **mauvaise foi** ; **Popper** : psychanalyse **non réfutable**.
+
+### Responsabilité
+- **Ricœur** : les « maîtres du **soupçon** » (Marx, Nietzsche, Freud).
+- Freud : « Là où était du ça, du moi doit advenir » : connaître son inconscient pour **reprendre** le contrôle, pas pour s'excuser.

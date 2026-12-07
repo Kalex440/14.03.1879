@@ -1,0 +1,110 @@
+/* ===== « Plus » : fiche condensée, piments, défis, veille du bac, recherche, nouveautés, sujets blancs ===== */
+/* 🌶️ piments */
+.pl-pim{display:inline-flex;gap:1px;font-size:17px;line-height:1;white-space:nowrap;vertical-align:middle}
+.pl-pim.sm{font-size:14px}
+.pl-pim-off{filter:grayscale(1);opacity:.28}
+.pg-exo-tete .pl-pim{margin-left:auto}
+.pl-reussi{margin-top:12px;padding-top:10px;border-top:1.5px dashed #e2cba6;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pl-ok{font-weight:800;color:var(--ok)}
+
+/* 📝 fiche condensée */
+.pl-fiche-barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+.pl-fiche{border-top:6px solid var(--c)}
+.pl-fiche-tete{display:flex;flex-direction:column;margin:-2px 0 10px;padding-bottom:8px;border-bottom:1.5px solid #e2cba6}
+.pl-fiche-tete span{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#7a5230}
+.pl-fiche-tete b{font:600 22px "Fredoka",sans-serif;color:#4a3322}
+.pl-fiche h3{margin:14px 0 4px;font-size:18px}
+.pl-fiche ul{margin:4px 0;padding-left:22px}
+.pl-fiche li{margin:2px 0}
+.pl-fiche blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid var(--sun);background:#fff8e1;border-radius:8px}
+@media print{
+  body.pl-imprime *{visibility:hidden!important}
+  body.pl-imprime .pl-fiche,body.pl-imprime .pl-fiche *{visibility:visible!important}
+  body.pl-imprime .pl-fiche{position:absolute;left:0;top:0;width:100%;box-shadow:none!important;border:0!important;font-size:12.5pt;line-height:1.4}
+  body.pl-imprime{background:#fff!important}
+}
+
+/* 🔎 recherche */
+.pl-cherche{margin:16px 0}
+.pl-cherche label{display:block;margin-bottom:6px;color:#4a3322}
+.pl-cherche input[type=search]{width:100%;font:inherit;padding:10px 14px;border-radius:14px;border:2px solid #e2cba6;background:#fffdf6}
+.pl-cherche input[type=search]:focus{border-color:#447f33;outline:none;box-shadow:0 0 0 3px rgba(68,127,51,.25)}
+.pl-filtres{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.pl-chip{font:700 14px "Nunito";border:0;border-radius:99px;padding:5px 12px;background:#fff8e8;color:#5a3a20;box-shadow:inset 0 0 0 2px #e2cba6;cursor:pointer}
+.pl-chip.on{background:#447f33;color:#fff;box-shadow:none}
+.pl-filtres select{font:700 14px "Nunito";border-radius:99px;padding:5px 10px;border:2px solid #e2cba6;background:#fff8e8;color:#5a3a20}
+.pl-res{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.pl-res a{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:12px;padding:10px 14px;border-left:5px solid var(--c);box-shadow:0 2px 0 #e2cba6}
+.pl-res a:hover{transform:translateX(2px)}
+.pl-res b{color:#4a3322}
+.pl-res .niv{margin-left:6px;font-size:11px}
+.pl-res .note{display:block;margin-top:2px}
+.pl-res mark{background:#ffe27a;border-radius:3px;padding:0}
+
+/* tuiles + journal */
+.pl-tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.pl-tuile .pg-tuile-ic{font-size:40px;display:grid;place-items:center}
+.pl-news h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:0}
+.pl-neuf{font:800 12px "Nunito";background:#c0392b;color:#fff;border-radius:99px;padding:2px 9px}
+.pl-news ul{list-style:none;padding:0;margin:6px 0}
+.pl-news li{padding:6px 0;border-bottom:1px dashed #e2cba6;display:flex;gap:10px;align-items:baseline}
+.pl-news li:last-child{border-bottom:0}
+.pl-news time{flex:none;font:800 12.5px "Nunito";color:#7a5230;background:#f6e6c8;border-radius:8px;padding:1px 8px;min-width:62px;text-align:center}
+.pl-news li.neuf time{background:#c0392b;color:#fff}
+.pl-news summary{cursor:pointer;font-weight:700;color:#5a3a20}
+@media (max-width:760px){.pl-tuiles{grid-template-columns:1fr}}
+
+/* 🏆 défis */
+.pl-defi-tete{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pl-defi-carte h2{margin-top:8px}
+.pl-voile{text-align:center;padding:26px 14px;border-radius:14px;background:repeating-linear-gradient(45deg,#fff8e8 0 12px,#fbeed4 12px 24px);border:2px dashed #e2cba6}
+.pl-voile p{margin:6px 0 12px}
+.pl-enonce{margin:6px 0 12px}
+.pl-chrono{display:inline-block;font:700 16px "Nunito";background:#12306b;color:#fff;border-radius:99px;padding:4px 14px;font-variant-numeric:tabular-nums}
+.pl-chrono.fini{background:#b83232}
+.pl-ind{margin:10px 0}
+.pl-ind ol{margin:6px 0 0}
+.pl-rep{margin-top:12px}
+.pl-rep>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pl-rep input{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid #e2cba6;min-width:180px;flex:1;max-width:320px}
+.pl-gagne{font-size:18px;font-weight:800;color:var(--ok);background:var(--ok-l);border-radius:12px;padding:10px 14px}
+.pl-liste{padding-left:20px}
+.pl-liste li{margin:4px 0}
+.corr-defi summary{cursor:pointer;font-weight:800}
+
+/* 🎒 veille */
+.pl-onglets{margin:12px 0}
+.pl-onglets a{font:700 15px "Nunito";text-decoration:none;background:#fff8e8;color:#5a3a20;border-radius:16px;padding:7px 14px;box-shadow:inset 0 0 0 2px #e2cba6,0 3px 0 #e2cba6}
+.pl-onglets a.on{background:#447f33;color:#fff;box-shadow:0 3px 0 #2f5d23}
+.pl-veille ul{padding-left:4px}
+.pl-veille li.pl-case{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.pl-veille li.pl-case input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:#447f33;cursor:pointer}
+.pl-veille li.pl-case:has(input:checked){color:#6b7a5a;text-decoration:line-through;text-decoration-color:rgba(68,127,51,.6)}
+.pl-prog{padding:8px 0;margin-bottom:6px;border-bottom:1.5px solid #e2cba6}
+.pl-prog .barre{width:140px;margin-left:8px}.pl-prog .barre i{background:#447f33}
+
+/* 📄 sujets blancs */
+.pl-blanc-barre{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.pl-blanc-bts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pl-bcorr{margin-top:12px}
+.pl-bcorr summary{cursor:pointer;font-weight:800}
+.pl-bar{border:2px solid #e2cba6;border-radius:12px;margin-top:10px;padding:8px 12px}
+.pl-bar legend{font-weight:800;color:#4a3322;padding:0 6px}
+.pl-bar label{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.pl-bar input{width:19px;height:19px;flex:none;margin-top:4px;accent-color:#447f33}
+@media print{.pl-blanc-barre,.pl-bcorr,#plBFin{display:none!important}}
+@media (prefers-reduced-motion:reduce){.pl-res a:hover{transform:none}}
+.pl-veille .pl-lab{cursor:pointer;flex:1}
+.pl-principe{margin:14px 0}
+.pl-chrono:empty{display:none}
+.pl-fiche table{display:block;overflow-x:auto;max-width:100%}
+
+/* rouleau : les contenus longs défilent dans leur cadre au lieu d'allonger la page */
+.pl-roll{position:relative;max-height:min(62vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 2px 2px;scrollbar-width:thin;scrollbar-color:#b07f4a #f3e6cf}
+.pl-roll-carte{max-height:min(70vh,700px);border-radius:22px;padding:6px 10px 6px 4px}
+.pl-roll:focus-visible{outline:3px solid #447f33;outline-offset:3px}
+.pl-roll::-webkit-scrollbar{width:10px}.pl-roll::-webkit-scrollbar-track{background:#f3e6cf;border-radius:99px;margin:10px 0}.pl-roll::-webkit-scrollbar-thumb{background:#b07f4a;border-radius:99px;border:2px solid #f3e6cf}
+.pl-roll-carte>.card{margin-bottom:14px}
+.pl-veille .pl-prog{margin-top:0}
+@media (max-width:760px){.pl-roll{max-height:64vh}.pl-roll-carte{max-height:70vh}}
+@media print{.pl-roll{max-height:none!important;overflow:visible!important}}

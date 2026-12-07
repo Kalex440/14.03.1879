@@ -247,3 +247,25 @@ On calcule $n = \dfrac{m}{M}$, où $m$ est la [[masse]] de l'échantillon en [[g
 ### De la quantité de matière au nombre de molécules
 
 Pour retrouver le nombre de molécules, on [[multiplie]] : $N = n \times N_A$. Pour $2{,}00$ mol d'eau, $N = 2{,}00 \times 6{,}02 \times 10^{23} = $ [[1,20 × 10²⁴]] [[molécules]].
+
+## Fiche
+
+### Les définitions
+- **Mole** : paquet de $6{,}02\times10^{23}$ entités (atomes, molécules, ions).
+- **Constante d'Avogadro** : $N_A=6{,}02\times10^{23}\ \text{mol}^{-1}$.
+- **Quantité de matière** $n$ : nombre de moles, en **mol**.
+- **Masse molaire** $M$ : masse d'une mole, en $\text{g}\cdot\text{mol}^{-1}$.
+
+### Les 2 formules
+$$n=\frac{N}{N_A}\qquad\qquad n=\frac{m}{M}$$
+($N$ sans unité, $m$ en g, $M$ en g/mol.)
+
+### Calculer une masse molaire
+On **additionne** les masses molaires des atomes : $M(\text{H}_2\text{O})=2\times1{,}0+16{,}0=18{,}0\ \text{g}\cdot\text{mol}^{-1}$.
+
+### Méthode type
+1. Écrire la formule utile ($n=m/M$).
+2. Vérifier les **unités** (masse en grammes !).
+3. Calculer, puis donner le résultat avec **l'unité** et un nombre raisonnable de chiffres significatifs.
+
+> ⚠️ Pièges : oublier un indice ($\text{CO}_2$ = **2** atomes d'O) ; masse en kg au lieu de g ; confondre $N$ (nombre d'entités) et $n$ (moles).

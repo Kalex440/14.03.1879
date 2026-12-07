@@ -671,10 +671,15 @@
     son(r);
     let k = document.getElementById("pgBravo");
     if (k) k.remove();
-    k = document.createElement("div"); k.id = "pgBravo"; k.setAttribute("role", "status");
-    k.innerHTML = `<div class="pg-bravo-bulle"><b>${esc(titre || t)}</b><span>${esc(phrase)}</span></div><img src="${KAME(r >= .5 ? "victoire" : "salut")}" alt="Ti Kamé">`;
+    document.querySelectorAll(".pg-bravo-ici").forEach(x => x.remove());
+    const html = `<div class="pg-bravo-bulle"><b>${esc(titre || t)}</b><span>${esc(phrase)}</span></div><img src="${KAME(r >= .5 ? "victoire" : "salut")}" alt="Ti Kamé">`;
+    clearTimeout(fete.t);
+    /* dans une carte : Ti Kamé s'installe DANS la carte (rien ne recouvre le texte) */
+    if (carte) { k = document.createElement("div"); k.className = "pg-bravo-ici"; k.dataset.t = Date.now(); k.setAttribute("role", "status"); k.innerHTML = html; carte.appendChild(k); return; }
+    /* sinon : bulle flottante, seulement le temps de la lire */
+    k = document.createElement("div"); k.id = "pgBravo"; k.setAttribute("role", "status"); k.innerHTML = html;
     k.onclick = () => k.remove();
-    document.body.appendChild(k); clearTimeout(fete.t); fete.t = setTimeout(() => { k.classList.add("pg-part"); setTimeout(() => k.remove(), 600); }, 5200);
+    document.body.appendChild(k); fete.t = setTimeout(() => { k.classList.add("pg-part"); setTimeout(() => k.remove(), 600); }, 5200);
   }
 
 

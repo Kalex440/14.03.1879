@@ -362,3 +362,23 @@ Induction :: Passer de cas particuliers observés à une loi générale
 Problème de Hume :: Rien ne garantit que le futur ressemblera au passé
 Paradigme (Kuhn) :: Cadre de pensée partagé par les scientifiques d'une époque
 Méthode expérimentale :: Observation → hypothèse → expérience → conclusion
+
+## Fiche
+
+### Science et opinion
+- **Bachelard** : « l'opinion pense mal ; elle ne pense pas ». La science se construit **contre** l'opinion (obstacles épistémologiques).
+
+### Comment la science avance
+- **Induction** : des faits à la loi. **Hume** : aucun nombre d'observations ne garantit le futur.
+- **Méthode expérimentale** (Claude Bernard) : observation → **hypothèse** → **expérience** → conclusion.
+
+### Popper : la réfutabilité
+- Une théorie est **scientifique** si elle est **réfutable** : on peut imaginer une expérience qui la montrerait fausse.
+- « Tous les cygnes sont blancs » : mille cygnes blancs ne le prouvent pas, **un seul cygne noir** le réfute.
+
+### Kuhn : les révolutions scientifiques
+- La science progresse aussi par **changements de paradigme** (ex. : de Ptolémée à Copernic), pas seulement par accumulation.
+
+### Phrases utiles en dissertation
+- La science ne dit pas « le vrai absolu » mais des vérités **provisoires** et **vérifiables**.
+- Distinguer **science** (méthode, preuve, réfutation) et **croyance** (adhésion sans preuve).

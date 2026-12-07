@@ -35,8 +35,10 @@ Ton personnage (avatar, dessiné par toi à partir d'éléments du site), ton ps
 
 **Sujets de bac.** La photo de ta copie (mode « Corriger ma copie ») est seulement affichée sur ton écran : elle n'est **ni envoyée ni enregistrée**, et disparaît quand tu quittes la page. Il n'y a aucune intelligence artificielle : c'est toi qui coches la grille. Ce que tu coches, tes réponses libres et tes explications « Feynman » restent dans le stockage local de ton navigateur ; les points oubliés rejoignent ta liste d'erreurs. Le mode « Écouter le cours » utilise la voix intégrée à ton appareil. Les sujets et corrigés s'ouvrent sur le site de l'[APMEP](https://www.apmep.fr/Annales-Terminale-Generale), qui en reste l'auteur ; les grilles d'autocorrection et leurs barèmes sont indicatifs et ont été écrits pour ce site.
 
+**Fiches, défis, veille du bac et sujets blancs.** Les exercices que tu marques « réussis sans la correction » (🌶️), tes défis de la semaine (heure d'ouverture de l'énoncé, essais ratés, indices utilisés, temps), les cases cochées de « Spécial veille du bac », tes notes aux sujets blancs et la date de la dernière nouveauté vue restent **uniquement dans le stockage local** de ton navigateur et s'effacent avec le bouton ci-dessous. La recherche d'une notion se fait dans ton navigateur : ce que tu tapes n'est envoyé nulle part. Si tu envoies tes résultats à Kendji (page « Mon profil »), l'envoi contient aussi la **liste de tes défis réussis avec ton temps et tes essais ratés** : Kendji peut afficher en classe le classement des plus rapides, avec ton pseudo seulement. Les fiches, défis et sujets blancs ont été écrits pour ce site ; l'idée de ces rubriques vient d'un site anglais de révisions, dont aucun contenu n'a été repris.
+
 Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP) pour la sécurité de son service : voir la [déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
 
 Pour toute question, ou pour demander la suppression d'un récapitulatif envoyé, parle directement à Kendji au lycée. Tu peux aussi saisir la [CNIL](https://www.cnil.fr).
 
-*Dernière mise à jour : 2 décembre 2026.*
+*Dernière mise à jour : 6 décembre 2026.*

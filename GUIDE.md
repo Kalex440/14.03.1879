@@ -305,6 +305,16 @@ Trois robots surveillent le site. Tu n'as rien à lancer.
 
 Pour lancer un contrôle à la main : onglet **Actions** → choisis le contrôle → **Run workflow**.
 
+## 11. Fiches, défis, veille du bac, sujets blancs, nouveautés
+
+- **📝 Fiche condensée** : ajoute à la fin d'un chapitre une section `## Fiche` (l'essentiel en une page). Un onglet « Fiche condensée » apparaît dans « Apprendre », avec un bouton pour l'imprimer.
+- **🌶️ Piments** : chaque exercice reçoit de 1 à 5 piments selon sa place (🌱 = 1, 🌿 = 2, 🌳 = 3, ⭐ Prépa = 4 ou 5). Pour choisir toi-même, ajoute une ligne `Piments : 3` dans l'énoncé. Un exercice réussi sans la correction rapporte 10 XP par piment.
+- **🏆 Défi de la semaine** : `contenu/defis.md`. Un bloc `### Titre` par défi, avec les lignes `id:`, `debut:` (un lundi, AAAA-MM-JJ), `matiere:`, `piments:`, `format:`, `reponse:`, des lignes `Indice : …`, l'énoncé, puis `Correction :`. Le défi affiché est le dernier dont la date est passée. La réponse est un **nombre**, stockée sous forme d'empreinte pour que les élèves ne la lisent pas dans le fichier : demande à Claude de calculer l'empreinte (ou, dans la console du navigateur sur le site : `crypto.subtle.digest("SHA-256", new TextEncoder().encode("-3")).then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("")))`, en écrivant le nombre avec un point et sans zéro inutile : `0.37`, `-3`, `2000`). Plusieurs bonnes réponses : sépare les empreintes par des virgules. Le classement des plus rapides apparaît dans 📊 Bilan quand les élèves envoient leurs résultats.
+- **🎒 Spécial veille du bac** : `contenu/veille.md`, une partie `## id | Nom` par onglet ; chaque ligne `- [ ] …` devient une case à cocher.
+- **📄 Sujets blancs** : `contenu/sujets-blancs/liste.txt` (un nom par ligne) + un fichier `.md` par sujet : en-tête `titre:`, `matiere:`, `duree:` (en minutes), `niveau:`, `consignes:`, puis `---`, puis une section `## Exercice …` par exercice avec l'énoncé, `Correction :`, puis `Barème :` et des lignes `- 1,5 | ce qui rapporte les points`.
+- **🆕 Nouveautés** : `contenu/nouveautes.md`, une ligne `- AAAA-MM-JJ · texte` par nouveauté. Les 4 plus récentes s'affichent sur l'accueil.
+- **🔎 Recherche** : rien à faire, elle cherche automatiquement dans tous les chapitres.
+
 ## Appli installable et hors ligne
 
 - Le site s'installe comme une appli (icône de Ti Kamé, plein écran) : guide élèves sur la page `#installer` (lien « 📲 Installer l'appli » en bas de chaque page, visible même sans être connecté).
