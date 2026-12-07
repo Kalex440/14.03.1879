@@ -1,0 +1,18 @@
+/* Page « Installer l'appli » et bandeau hors ligne */
+.ap-tete{display:flex;gap:16px;align-items:flex-start}
+.ap-tete img{border-radius:22px;flex:none;box-shadow:0 3px 10px rgba(20,26,69,.25)}
+.ap-tete h1{margin-top:0}
+@media (max-width:520px){.ap-tete{flex-direction:column}.ap-tete img{width:72px;height:72px}}
+.ap-ok{background:var(--ok-l);color:var(--ok);border-radius:10px;padding:8px 12px;font-weight:700}
+.ap-alerte{background:#fff4d6;color:#6b4a00;border-radius:10px;padding:8px 12px}
+.card details{border-top:1px solid var(--line);padding:6px 0}
+.card details:first-of-type{border-top:0}
+.card details summary{cursor:pointer;list-style:revert}
+.card details summary h2{display:inline;font-size:20px;margin:0}
+.ap-etapes{padding-left:1.4em;overflow-wrap:anywhere}
+.ap-etapes li{margin:6px 0}
+.ap-ico{display:inline-block;min-width:1.4em;text-align:center}
+.ap-barre{height:12px;border-radius:99px;background:#e6ecf7;overflow:hidden;margin:6px 0 12px;max-width:420px}
+.ap-barre span{display:block;height:100%;width:0;background:linear-gradient(90deg,#141a45,#7a5cd6);transition:width .2s}
+.ap-horsligne{max-width:900px;width:calc(100% - 24px);box-sizing:border-box;margin:0 auto 10px;padding:8px 14px;border-radius:12px;background:#141a45;color:#fff;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){.ap-barre span{transition:none}}

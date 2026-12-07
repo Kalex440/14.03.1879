@@ -1,1 +1,10 @@
+# Un module par partie : une ligne « == id | nom | icône | description », puis ses chapitres (un nom de fichier sans .md par ligne).
+== cours | Cours | 📘 | Les chapitres de cours
 quantite-de-matiere
+== ece | ECE · Réussir l'épreuve pratique | 🧪 | Méthode, gestes de chimie et de physique, incertitudes, fiches TP type bac
+ece-methode
+ece-solutions
+ece-titrages
+ece-etalonnage
+ece-chimie-labo
+ece-physique

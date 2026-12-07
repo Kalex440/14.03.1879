@@ -300,7 +300,15 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 Trois robots surveillent le site. Tu n'as rien à lancer.
 
 1. **Vérifier les chapitres** : à chaque modification de `contenu/`, il vérifie que chaque nom dans `chapitres.txt` a bien son fichier `.md`, que chaque question de QCM a au moins 2 réponses dont une bonne (`+`), et que les images existent. Si c'est cassé, une croix rouge ❌ apparaît et GitHub t'envoie un e-mail. Clique sur la croix pour voir **le fichier et la ligne** à corriger.
-2. **Version de l'appli hors ligne** : quand l'appli installable est en ligne, chaque modification change toute seule le numéro de version de `sw.js`, pour que les téléphones des élèves récupèrent les nouveaux cours. Tu verras des enregistrements « Appli hors ligne : version … » faits par `github-actions` : c'est normal.
+2. **Version de l'appli hors ligne** : chaque modification change toute seule le numéro de version de `sw.js`, pour que les téléphones des élèves récupèrent les nouveaux cours. Tu verras des enregistrements « Appli hors ligne : version … » faits par `github-actions` : c'est normal.
 3. **Liens morts** : chaque lundi à 8 h, un robot teste les liens vers d'autres sites. S'il en trouve de cassés, une fiche « Liens morts sur le site » apparaît dans l'onglet **Issues**, avec la liste. Corrige les liens, puis ferme la fiche.
 
 Pour lancer un contrôle à la main : onglet **Actions** → choisis le contrôle → **Run workflow**.
+
+## Appli installable et hors ligne
+
+- Le site s'installe comme une appli (icône de Ti Kamé, plein écran) : guide élèves sur la page `#installer` (lien « 📲 Installer l'appli » en bas de chaque page, visible même sans être connecté).
+- Fichiers : `manifest.webmanifest` (nom, couleurs, icônes), `sw.js` (mode hors ligne), `appli/` (icônes, `appli.js`, `appli.css`, `generer-icones.py`).
+- Rien à faire quand tu ajoutes un chapitre : l'appli lit `matieres.txt` et chaque `chapitres.txt`, et se met à jour toute seule quand l'élève est connecté (les cours viennent toujours d'Internet en priorité).
+- `VERSION` en haut de `sw.js` change toute seule à chaque modification du site (contrôle « Version de l'appli hors ligne »). Pas besoin d'y toucher.
+- Les audios (`contenu/voix/`, podcasts) ne sont pas copiés hors ligne (trop lourds).
