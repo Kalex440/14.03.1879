@@ -127,7 +127,7 @@ window.Labo = (function () {
     const etoiles = n => `<span class="lb-et" role="img" aria-label="${n} étoile${n > 1 ? "s" : ""} sur 3">${"★".repeat(n)}<span>${"★".repeat(3 - n)}</span></span>`;
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["ECE", "#physique-chimie/@ece"], ["Labo virtuel", ""]]) : ""}
       <div class="lb-accueil">
-        <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 120)}</span>
+        <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 92)}</span>
           <div><h1>🧪 Labo virtuel ECE</h1><p>Entraîne-toi à l'épreuve pratique : ton prof te donne un sujet, le <b>chrono de 60 minutes</b> démarre, comme le jour de l'épreuve. Équipe-toi avec le bon matériel, réalise la manip, appelle le prof pour obtenir son <b>feu vert</b>, puis réponds aux questions.</p>
           <p class="lb-petit">Ton prof, c'est <b>Pr Bambou</b> 🐼. Besoin d'aide ? <b>Pr Minou</b>, le chat du labo, répond à tes questions pendant le TP.</p></div></div>
         <h2>Choisis ton sujet</h2>
@@ -158,7 +158,7 @@ window.Labo = (function () {
     const f = LSget("labo:filtres", { an: "", dom: "", sim: "", txt: "" });
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["Labo virtuel ECE", "#labo"], ["Banque des sujets", ""]]) : ""}
       <div class="lb-accueil">
-        <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 100)}</span><div><h1>📚 Banque des sujets ECE</h1>
+        <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 78)}</span><div><h1>📚 Banque des sujets ECE</h1>
           <p>Tous les sujets d'ECE de physique-chimie de <b>2023 à 2026</b> (banque nationale du ministère). Pour chacun : le <b>sujet en PDF</b>, le <b>corrigé en vidéo</b> quand il existe, et un bouton <b>🧪 S'entraîner</b> qui ouvre la manip simulée la plus proche dans le labo.</p>
           <p class="lb-petit">Sujets et corrigés hébergés par e-profs (eprofs.fr). Le jour de l'épreuve, les valeurs peuvent différer de celles des corrigés.</p></div></div>
         <div class="lb-carte lb-filtres">
@@ -202,11 +202,11 @@ window.Labo = (function () {
         <ol class="lb-pastilles" aria-label="Étapes">${ETAPES.map((e, i) => `<li data-i="${i + 1}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
       </div>
       <div class="lb-scene">${DECOR}
-        <div class="lb-perso lb-perso-prof"><div class="lb-anim-prof">${perso("panda", 175)}</div><div class="lb-bulle lb-bulle-prof" id="lbBulleProf" aria-live="polite"></div></div>
+        <div class="lb-perso lb-perso-prof"><div class="lb-anim-prof">${perso("panda", 135)}</div><div class="lb-bulle lb-bulle-prof" id="lbBulleProf" aria-live="polite"></div></div>
         <div class="lb-perso lb-perso-eleve">${perso("eleve", 160)}</div>
         <div class="lb-perso lb-perso-chat">
           <div class="lb-bulle lb-bulle-chat">Besoin d'un coup de main ?<br>Appelle-moi ! <span aria-hidden="true">🐾</span></div>
-          <button class="lb-chat-btn" id="lbChatBtn" type="button" aria-label="Ouvrir la discussion avec Pr Minou, le chat du labo">${perso("chat", 125)}</button>
+          <button class="lb-chat-btn" id="lbChatBtn" type="button" aria-label="Ouvrir la discussion avec Pr Minou, le chat du labo">${perso("chat", 88)}</button>
           <div class="lb-actions"><button class="lb-btn lb-btn-violet" id="lbAppel" type="button">📞 Appeler le prof</button>
             <div class="lb-feu" id="lbFeu" hidden><span aria-hidden="true">✅</span> <b>Prof :</b> résultats plausibles !</div>
             <button class="lb-btn lb-btn-vert" id="lbPasser" type="button" hidden>Passer aux questions ›</button></div>

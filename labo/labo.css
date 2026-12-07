@@ -223,7 +223,7 @@
 /* fenêtre de discussion avec Pr Minou */
 .lb-chat{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));max-height:min(540px,calc(100vh - 90px));display:flex;flex-direction:column;background:var(--lb-creme);border:3px solid var(--lb-bord);border-radius:22px;box-shadow:0 18px 40px rgba(40,20,5,.35);overflow:hidden;animation:lbPop .25s ease-out}
 .lb-chat[hidden]{display:none}
-.lb-chat-tete svg{flex:none}
+.lb-chat-tete svg,.lb-chat-tete img{flex:none}
 .lb-chat-tete{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#efe2ff;border-bottom:2px solid #d8c8f7}
 .lb-chat-tete b{font-family:"Fredoka",sans-serif;color:#4b2fa8;font-size:18px}
 .lb-x{margin-left:auto;background:#fff;border:2px solid #d8c8f7;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:800;color:#4b2fa8}
@@ -280,7 +280,7 @@
   .lb-bulle{margin-bottom:10px;font-size:14px}
   .lb-perso-chat{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
   .lb-perso-chat .lb-bulle-chat{display:none}
-  .lb-chat-btn svg{width:64px;height:auto}
+  .lb-chat-btn svg,.lb-chat-btn img{width:56px;height:auto}
   .lb-bas{grid-template-columns:1fr}
   .lb-spectro{grid-template-columns:1fr}
   .lb-hero{flex-direction:column;text-align:center}
@@ -316,3 +316,8 @@
 .lb-dose{display:flex;align-items:center;gap:10px;margin:8px 0}
 .lb-dose-b{width:46px;min-height:46px;padding:0;font-size:24px;line-height:1}
 .lb-dose-v{min-width:96px;text-align:center;font:700 20px/1.2 "Nunito",sans-serif;color:#3b2a1a;background:#fbf3e4;border:2px solid #d9c3a0;border-radius:12px;padding:8px 10px}
+
+/* Personnages en image (planche de persos) */
+.lp-img{display:block;height:auto;max-width:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18));user-select:none;-webkit-user-drag:none}
+.lb-chat-btn .lp-img{border-radius:0}
+@media (prefers-reduced-motion:reduce){.lb-anim-prof,.lb-chat-btn{animation:none}}
