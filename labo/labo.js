@@ -285,6 +285,7 @@ window.Labo = (function () {
   /* ---------- navigation entre les étapes ---------- */
   function allerEtape(n) {
     S.etape = n; majEtapes();
+    const rac = $(".lb"); if (rac) rac.classList.remove("lb-mode-manip");
     const w = $("#lbWork"), dr = $("#lbDroite");
     $("#lbAppel").hidden = n === 3 || S.fini; $("#lbFeu").hidden = !S.feuVert || n === 3; $("#lbPasser").hidden = !S.feuVert || n === 3;
     if (n === 0) {
@@ -407,27 +408,100 @@ window.Labo = (function () {
     };
   }
 
-  /* ----- étape 2b : la manipulation simulée ----- */
+  /* ----- étape 2b : la manipulation simulée, dans la salle de TP (maquette « Réalise la manipulation ») ----- */
+  /* Pour chaque sujet : numéros des étapes du protocole (sj.ordre) réalisées pendant la manip.
+     Les autres étapes sont déjà faites (cochées) quand la manip commence. */
+  const ACTIONS_MANIP = { "titrage-vinaigre": [4, 5], "dilution": [1, 2, 3, 4, 5], "etalonnage-sirop": [0, 1, 2, 3, 4, 5], "celerite-ultrasons": [2, 3, 4, 5],
+    "focale-lentille": [1, 2, 3, 4, 5], "titrage-ph": [0, 4, 5], "titrage-conducti": [0, 4, 5], "cinetique-spectro": [2, 3, 4, 5], "condensateur-rc": [3, 4, 5], "diffraction-cheveu": [2, 3, 4, 5] };
+  const LAB_DECOR = `<svg class="lb-lab-decor" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="lbMur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f9"/><stop offset="1" stop-color="#e2e7ef"/></linearGradient>
+      <linearGradient id="lbCiel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ee"/><stop offset="1" stop-color="#cfe6fb"/></linearGradient>
+      <linearGradient id="lbPail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset=".08" stop-color="#4b5563"/><stop offset="1" stop-color="#3a414d"/></linearGradient>
+      <radialGradient id="lbLum" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1000" height="560" fill="url(#lbMur)"/>
+    <g><rect x="575" y="10" width="425" height="345" fill="url(#lbCiel)"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="660" cy="70" rx="40" ry="16"/><ellipse cx="690" cy="62" rx="30" ry="18"/><ellipse cx="900" cy="95" rx="46" ry="15"/><ellipse cx="930" cy="86" rx="28" ry="16"/></g>
+      <g><rect x="790" y="170" width="130" height="150" fill="#e9d9c6"/><path d="M780 172l75-40 75 40z" fill="#c9785a"/>${[0, 1, 2].map(i => `<rect x="${805 + i * 40}" y="${195}" width="24" height="30" fill="#9cc3e6"/><rect x="${805 + i * 40}" y="245" width="24" height="30" fill="#9cc3e6"/>`).join("")}</g>
+      <g fill="#5fa34a"><circle cx="620" cy="260" r="55"/><circle cx="680" cy="230" r="48"/><circle cx="735" cy="270" r="46"/><circle cx="960" cy="240" r="58"/></g>
+      <g fill="#78bd5c"><circle cx="640" cy="240" r="34"/><circle cx="700" cy="215" r="28"/><circle cx="975" cy="222" r="32"/></g>
+      <rect x="575" y="300" width="425" height="55" fill="#8fc26d"/>
+      <g fill="#d6dde8"><rect x="566" y="0" width="16" height="362"/><rect x="725" y="0" width="12" height="362"/><rect x="866" y="0" width="12" height="362"/><rect x="566" y="170" width="434" height="10"/><rect x="560" y="352" width="440" height="14" rx="3"/></g>
+      <g transform="translate(600 330)"><path d="M0 0h40l-6 22h-28z" fill="#c9785a"/><circle cx="12" cy="-8" r="12" fill="#5fa34a"/><circle cx="28" cy="-10" r="13" fill="#6fb455"/></g>
+      <g transform="translate(910 330)"><path d="M0 0h40l-6 22h-28z" fill="#c9785a"/><circle cx="14" cy="-9" r="13" fill="#5fa34a"/><circle cx="28" cy="-6" r="10" fill="#6fb455"/></g></g>
+    <g transform="translate(330 70)"><rect width="150" height="150" rx="8" fill="#fff" stroke="#c7d0de" stroke-width="3"/><text x="75" y="40" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="22" fill="#3d6fb5">SCIENCES</text>
+      <g transform="translate(75 95)" fill="none" stroke="#4f86cf" stroke-width="4"><ellipse rx="42" ry="14"/><ellipse rx="42" ry="14" transform="rotate(60)"/><ellipse rx="42" ry="14" transform="rotate(-60)"/><circle r="7" fill="#4f86cf"/></g></g>
+    <g>${[150, 255].map(y => `<rect x="0" y="${y}" width="290" height="10" rx="3" fill="#d4d9e2"/><rect x="0" y="${y + 10}" width="290" height="6" fill="#bcc3cf"/>`).join("")}
+      ${[[30, 150, "#4aa3df"], [70, 150, "#5b8def"], [112, 150, "#9b6ad6"], [150, 150, "#4aa3df"], [195, 150, "#e75ca6"], [236, 150, "#69c0e8"], [40, 255, "#9b6ad6"], [85, 255, "#3f8fe0"], [128, 255, "#e75ca6"], [172, 255, "#56b6c2"], [218, 255, "#5b8def"]].map(([x, y, c], i) => `<g transform="translate(${x} ${y})"><rect x="-13" y="${-(i % 3 ? 52 : 64)}" width="26" height="${i % 3 ? 52 : 64}" rx="6" fill="#f4f7fb" opacity=".95" stroke="#b9c3d1" stroke-width="2"/><rect x="-11" y="${-(i % 3 ? 30 : 36)}" width="22" height="${i % 3 ? 28 : 34}" rx="4" fill="${c}" opacity=".85"/><rect x="-7" y="${-(i % 3 ? 60 : 72)}" width="14" height="9" rx="2" fill="#7b8494"/></g>`).join("")}</g>
+    <g transform="translate(40 330)"><path d="M0 0h50l-7 30h-36z" fill="#d9a066"/><g fill="#4f9a45"><ellipse cx="10" cy="-30" rx="10" ry="32" transform="rotate(-25 10 -30)"/><ellipse cx="26" cy="-38" rx="10" ry="38"/><ellipse cx="42" cy="-30" rx="10" ry="32" transform="rotate(25 42 -30)"/></g></g>
+    <rect width="1000" height="560" fill="url(#lbLum)"/>
+    <rect x="0" y="392" width="1000" height="168" fill="url(#lbPail)"/><rect x="0" y="388" width="1000" height="8" fill="#9aa3b0"/>
+  </svg>`;
+
   function etapeManip() {
     astuce(S.sj.astuces[2] || "Note tes mesures au fur et à mesure.");
     barre(.45, "Manipulation en cours…");
-    const w = $("#lbWork");
-    w.innerHTML = `<div class="lb-carte lb-manip"><h2><span aria-hidden="true">🔬</span> Réalise la manipulation</h2><div id="lbZone"></div><div class="lb-msg" id="lbMsg" role="status"></div></div>`;
-    $("#lbDroite").innerHTML = `<div class="lb-carte"><h3><span aria-hidden="true">📞</span> Appel au prof</h3><p class="lb-petit">Quand ton résultat est noté dans « Mes notes », clique sur <b>Appeler le prof</b> : il vérifie que tes résultats sont plausibles et te donne le feu vert pour les questions.</p>
+    const rac = $(".lb"); if (rac) rac.classList.add("lb-mode-manip");
+    const w = $("#lbWork"), sj = S.sj, ordre = sj.ordre || [];
+    const aFaire = (ACTIONS_MANIP[sj.id] || [Math.max(0, ordre.length - 2), ordre.length - 1]).filter(i => i < ordre.length);
+    const tete = `<img src="labo/eleve-tete.webp?v=20261207" alt="" width="64" height="52" decoding="async">`;
+    w.innerHTML = `<div class="lb-labo">${LAB_DECOR}
+      <div class="lb-lab-haut">
+        <div class="lb-lab-toi"><span class="lb-lab-av">${tete}</span>
+          <div class="lb-lab-bulle"><span class="lb-lab-tag">Toi</span><p id="lbToi"></p><i class="lb-lab-pointe" aria-hidden="true">▼</i></div></div>
+        <ol class="lb-lab-pas" aria-label="Étapes du TP">${ETAPES.map((e, i) => `<li class="${i === 0 ? "fait" : i === 1 ? "cours" : ""}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
+      </div>
+      <div class="lb-lab-milieu">
+        <div class="lb-lab-eleve" aria-hidden="true">${perso("eleve", 150)}</div>
+        <div class="lb-manip lb-lab-paillasse"><h2 class="lb-sr">Réalise la manipulation</h2><div id="lbZone"></div></div>
+        <div class="lb-lab-actions"><h3>Actions en cours…</h3><ul id="lbActions"></ul></div>
+      </div>
+      <div class="lb-lab-bas">
+        <button type="button" class="lb-lab-rond" id="lbMaison" aria-label="Quitter le TP et revenir au labo" title="Revenir au labo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" fill="#fff"/></svg></button>
+        <div class="lb-lab-retour" role="status"><span class="lb-lab-ic" id="lbMsgIc" aria-hidden="true">💬</span><span class="lb-msg" id="lbMsg"></span></div>
+        <button type="button" class="lb-lab-rond" id="lbSuite" aria-label="Appeler le prof pour valider tes mesures" title="Appeler le prof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z" fill="#fff"/></svg></button>
+      </div></div>`;
+    $("#lbDroite").innerHTML = `<div class="lb-carte"><h3><span aria-hidden="true">📞</span> Appel au prof</h3><p class="lb-petit">Quand ton résultat est noté dans « Mes notes », clique sur <b>⏩</b> (ou <b>Appeler le prof</b>) : il vérifie que tes résultats sont plausibles et te donne le feu vert pour les questions.</p>
       <button class="lb-btn lb-btn-violet" id="lbAppel2" type="button">📞 Appeler le prof</button></div>
       <div class="lb-carte"><h3><span aria-hidden="true">🥼</span> Ta paillasse</h3><ul class="lb-mini">${[...S.choix].map(id => `<li>${icone(id)}<span>${esc(MAT[id].nom)}</span></li>`).join("")}</ul></div>`;
     $("#lbAppel2").onclick = appelerProf;
+
+    /* --- « Actions en cours… » : étapes du protocole, cochées au fil de la manip --- */
+    let pos = 0, fini = false; const vus = new Set();
+    const majActions = () => {
+      const cur = fini ? -1 : aFaire[pos];
+      $("#lbActions").innerHTML = ordre.map((t, i) => {
+        const fait = fini || !aFaire.includes(i) || aFaire.indexOf(i) < pos, enCours = i === cur;
+        return `<li class="${fait ? "fait" : enCours ? "cours" : "attente"}"><span class="lb-lab-puce" aria-hidden="true"></span><span class="lb-lab-txt">${esc(t)}</span>${fait ? `<span class="lb-lab-ok" aria-label="fait">✓</span>` : ""}</li>`;
+      }).join("");
+      $("#lbToi").textContent = fini ? "Mon résultat est noté : j'appelle le prof pour qu'il le vérifie !" : (ordre[cur] || sj.mission);
+      const ul = $("#lbActions"), c = ul.querySelector(".cours") || ul.lastElementChild; if (c) ul.scrollTop = Math.max(0, c.offsetTop - ul.clientHeight + c.offsetHeight + 8);
+    };
+    const avancer = () => { if (!fini && pos < aFaire.length - 1) { pos++; majActions(); return true; } return false; };
+    const ICONES = { ok: "✓", ko: "!", "": "💬" };
     const ctx = {
       d: S.d, fr, son, lireNombre, alea, bruit,
-      msg(t, type) { const m = $("#lbMsg"); if (m) { m.className = "lb-msg " + (type || ""); m.innerHTML = t; } },
+      msg(t, type) { const m = $("#lbMsg"); if (!m) return; if (!t) { t = "Parfait ! Continue comme indiqué."; type = "ok"; } m.className = "lb-msg " + (type || ""); m.innerHTML = t; const ic = $("#lbMsgIc"); ic.textContent = ICONES[type || ""] || "💬"; ic.className = "lb-lab-ic " + (type || ""); },
       noter(res, lignes) {
         S.res = res; S.feuVert = false; $("#lbFeu").hidden = $("#lbPasser").hidden = true;
         S.notes = S.notes.filter(n => !n.startsWith("🔬")); if (res && lignes) lignes.forEach(l => S.notes.push("🔬 " + l)); majNotes();
         barre(res ? .7 : .45, res ? "Résultat noté : appelle le prof !" : "Manipulation en cours…");
-        if (res) { son("ok"); const a = $("#lbAppel"); a.classList.remove("lb-pulse"); void a.offsetWidth; a.classList.add("lb-pulse"); }
+        if (res) { fini = true; son("ok"); const a = $("#lbAppel"); a.classList.remove("lb-pulse"); void a.offsetWidth; a.classList.add("lb-pulse"); $("#lbSuite").classList.add("lb-pulse"); }
+        else { fini = false; pos = 0; vus.clear(); $("#lbSuite").classList.remove("lb-pulse"); }
+        majActions();
       }
     };
-    S.sj.manip($("#lbZone"), ctx);
+    /* chaque nouveau geste de l'élève (un bouton pas encore utilisé) fait avancer la liste d'une étape */
+    $("#lbZone").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b || b.disabled || b.dataset.d || b.getAttribute("role") === "radio" || /^(tMoins|tPlus|tg)$/.test(b.id)) return;   // réglages du doseur et goutte : même action
+      const cle = b.id || b.dataset.v || b.dataset.j || b.textContent.trim().slice(0, 14);
+      if (/tRe|Nouvel|Recommencer/.test(cle)) return;
+      if (!vus.has(cle)) { const premier = !vus.size; vus.add(cle); if (!premier) avancer(); }   // le 1er geste réalise l'action en cours, les suivants font avancer
+    }, true);
+    $("#lbMaison").onclick = () => { if (confirm("Quitter ce TP ? Ta progression sur ce sujet sera perdue.")) location.hash = "#labo"; };
+    $("#lbSuite").onclick = () => { if (S.feuVert) allerEtape(3); else appelerProf(); };
+    sj.manip($("#lbZone"), ctx);
+    majActions();
+    if (!$("#lbMsg").textContent) ctx.msg("Suis les actions en cours, à droite : je te dis au fur et à mesure si c'est bon !", "");
   }
 
   function appelerProf() {
@@ -445,6 +519,7 @@ window.Labo = (function () {
         S.feuVert = true; son("fin");
         bulle(`✅ <b>Résultats plausibles !</b> ${v.msg || ""} Tu as le feu vert : passe aux questions.`);
         $("#lbFeu").hidden = false; $("#lbPasser").hidden = false; $("#lbPasser").focus();
+        const su = $("#lbSuite"); if (su) { su.setAttribute("aria-label", "Passer aux questions"); su.title = "Passer aux questions"; }
         barre(.8, "Feu vert du prof !");
         S.notes.push(`✅ Feu vert du prof (appel n° ${S.appels})`); majNotes();
       } else {
