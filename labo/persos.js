@@ -2,7 +2,7 @@
    Personnages du Labo ECE (dessins originaux en SVG, d'après la maquette) :
    - panda(t) : Pr Bambou, le prof panda à lunettes rondes, en blouse
    - chat(t)  : Pr Minou, le chat gris-mauve du labo, en blouse
-   - eleve(t) : l'élève de face, cheveux châtains, grands yeux bruns, blouse blanche, mains sur son cahier
+   - eleve(t) : l'élève de la maquette (image détourée labo/eleve.webp), cheveux châtains, blouse blanche
    t = largeur en pixels. Les bras qui saluent ont la classe « lb-coucou ».
    ===================================================================== */
 window.LaboPersos = (function () {
@@ -66,33 +66,9 @@ window.LaboPersos = (function () {
     </svg>`;
   }
 
-  /* ---------- l'élève, de face, à sa paillasse ---------- */
+  /* ---------- l'élève : l'image de la maquette, détourée (labo/eleve.webp) ---------- */
   function eleve(t = 150) {
-    const u = id();
-    const oeil = x => `<ellipse cx="${x}" cy="104" rx="11" ry="14" fill="#3a2216"/><ellipse cx="${x}" cy="107" rx="8" ry="10" fill="#7a4626"/><ellipse cx="${x}" cy="110" rx="5" ry="5" fill="#a8683a" opacity=".8"/>
-      <circle cx="${x - 3}" cy="98" r="4.2" fill="#fff"/><circle cx="${x + 4}" cy="111" r="2" fill="#fff"/>`;
-    return `<svg class="lp lp-eleve" viewBox="0 0 200 210" width="${t}" height="${Math.round(t * 1.05)}" role="img" aria-label="Toi, l'élève, à ta paillasse">
-      <defs>${defsBlouse(u)}<radialGradient id="${u}h" cx=".45" cy=".2" r=".9"><stop offset="0" stop-color="#a26b42"/><stop offset=".55" stop-color="#7a4a2a"/><stop offset="1" stop-color="#55311a"/></radialGradient>
-        <radialGradient id="${u}p" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffe3cf"/><stop offset="1" stop-color="#f3c3a2"/></radialGradient></defs>
-      <path d="M36 210c0-40 26-62 64-64c38 2 64 24 64 64z" fill="url(#${u}b)"/>
-      <path d="M100 148l-16 4 16 34 16-34z" fill="#2f3b57"/><path d="M100 150l-22 6 10 22 12 20M100 150l22 6-10 22-12 20" fill="none" stroke="#d5d9e6" stroke-width="3"/>
-      <path d="M44 196q10-26 28-30M156 196q-10-26-28-30" stroke="#eceef5" stroke-width="20" stroke-linecap="round" fill="none"/>
-      <rect x="58" y="184" width="84" height="26" rx="3" fill="#fffdf6" stroke="#d9cfb8" stroke-width="2"/><path d="M100 184v26M66 192h26M66 199h22M108 192h26M108 199h20" stroke="#c9bfa8" stroke-width="1.5"/>
-      <ellipse cx="66" cy="190" rx="10" ry="8" fill="#ffe0c9"/><ellipse cx="134" cy="190" rx="10" ry="8" fill="#ffe0c9"/>
-      <rect x="90" y="132" width="20" height="18" rx="6" fill="#f3c3a2"/>
-      <ellipse cx="42" cy="104" rx="10" ry="13" fill="#f3c3a2"/><ellipse cx="158" cy="104" rx="10" ry="13" fill="#f3c3a2"/>
-      <ellipse cx="100" cy="98" rx="58" ry="52" fill="url(#${u}p)"/>
-      <path d="M36 102C26 54 56 14 100 14S174 54 164 102Q160 90 156 80Q152 90 146 94Q144 78 138 66Q132 82 122 90Q120 74 112 62Q106 78 98 88Q94 72 86 62Q80 80 70 90Q70 76 64 66Q58 82 48 92Q44 86 42 78Q40 92 36 102z" fill="url(#${u}h)" stroke="#55311a" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M98 18q-6-14 6-16q-4 8 2 14z" fill="#7a4a2a"/>
-      <path d="M38 96q-6 10 0 20q2-12 6-18zM164 96q6 10 0 20q-2-12-6-18z" fill="#6b3f22"/>
-      <path d="M60 36q20-16 50-14q-26 6-40 22zM118 26q22 6 30 26q-14-12-30-16z" fill="#c08a5c" opacity=".55"/>
-      <path d="M86 62q-4 14-14 24M112 62q0 14-8 22M138 66q2 12-6 20" stroke="#5e381f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
-      <path d="M66 86q9-5 18-1M116 85q9-4 18 1" stroke="#6b3f22" stroke-width="3" stroke-linecap="round" fill="none"/>
-      ${oeil(76)}${oeil(124)}
-      <ellipse cx="62" cy="122" rx="10" ry="6" fill="#ff9fae" opacity=".6"/><ellipse cx="138" cy="122" rx="10" ry="6" fill="#ff9fae" opacity=".6"/>
-      <path d="M98 117q2 2 4 0" stroke="#d99a7a" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <path class="lp-bouche" d="M90 126q10 9 20 0q-10 3-20 0z" fill="#b5484f"/><path d="M90 126q10 9 20 0" stroke="#7a2f33" stroke-width="2" fill="none" stroke-linecap="round"/>
-    </svg>`;
+    return `<img class="lp lp-eleve" src="labo/eleve.webp" width="${t}" height="${Math.round(t * 540 / 234)}" alt="Toi, l'élève, en blouse blanche" decoding="async">`;
   }
 
   return { panda, chat, eleve };

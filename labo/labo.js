@@ -163,7 +163,7 @@ window.Labo = (function () {
       </div>
       <div class="lb-scene">${DECOR}
         <div class="lb-perso lb-perso-prof"><div class="lb-anim-prof">${perso("panda", 175)}</div><div class="lb-bulle lb-bulle-prof" id="lbBulleProf" aria-live="polite"></div></div>
-        <div class="lb-perso lb-perso-eleve">${perso("eleve", 170)}</div>
+        <div class="lb-perso lb-perso-eleve">${perso("eleve", 160)}</div>
         <div class="lb-perso lb-perso-chat">
           <div class="lb-bulle lb-bulle-chat">Besoin d'un coup de main ?<br>Appelle-moi ! <span aria-hidden="true">🐾</span></div>
           <button class="lb-chat-btn" id="lbChatBtn" type="button" aria-label="Ouvrir la discussion avec Pr Minou, le chat du labo">${perso("chat", 125)}</button>

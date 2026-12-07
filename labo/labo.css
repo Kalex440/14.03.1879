@@ -66,7 +66,8 @@
 .lb-bulle.pop{animation:lbPop .3s ease-out}
 @keyframes lbPop{from{transform:scale(.85);opacity:.3}to{transform:none;opacity:1}}
 .lb-perso-eleve{justify-content:center;align-self:end;z-index:2}
-.lb-perso-eleve svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.18));margin-bottom:-4px}
+.lb-perso-eleve{height:250px;overflow:hidden;align-items:flex-start}
+.lb-perso-eleve img{display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
 .lb-perso-chat{flex-direction:column;align-items:flex-end;gap:6px;padding-bottom:8px}
 .lb-bulle-chat{margin:0;font-weight:700;color:var(--lb-brun);text-align:center}
 .lb-bulle-chat::after{content:"";position:absolute;right:36px;bottom:-11px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
