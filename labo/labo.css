@@ -51,20 +51,22 @@
 .lb-pastilles li.fait span{background:var(--lb-vert);border-color:var(--lb-vert);color:#fff}
 
 /* ---- la scène : décor + prof + élève + chat ---- */
-.lb-scene{position:relative;display:grid;grid-template-columns:1.2fr .7fr 1fr;align-items:end;gap:8px;min-height:250px;border-radius:24px;overflow:hidden;border:3px solid var(--lb-bord);padding:14px 16px 0;margin-bottom:12px;box-shadow:0 10px 24px rgba(60,35,10,.15)}
+.lb-scene{position:relative;display:grid;grid-template-columns:1.2fr .7fr 1fr;align-items:end;gap:8px;min-height:280px;border-radius:24px;overflow:hidden;border:3px solid var(--lb-bord);padding:14px 16px 0;margin-bottom:12px;box-shadow:0 10px 24px rgba(60,35,10,.15)}
 .lb-decor{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .lb-perso{position:relative;z-index:1;display:flex;align-items:flex-end;gap:6px}
 .lb-perso-prof{align-items:flex-end}
 .lb-anim-prof{flex:none;animation:lbFlotte 3.5s ease-in-out infinite;transform-origin:bottom center}
-.lb-anim-prof .pf-bras{animation:lbBras 2.6s ease-in-out infinite;transform-origin:150px 170px}
+.lb .lb-coucou,.lb-hero .lb-coucou{animation:lbBras 1.6s ease-in-out infinite;transform-box:view-box}
 @keyframes lbFlotte{50%{transform:translateY(-4px) rotate(-1deg)}}
-@keyframes lbBras{50%{transform:rotate(-8deg)}}
+@keyframes lbBras{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+.lp-chat .lb-coucou{animation-name:lbBras2}
+@keyframes lbBras2{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
 .lb-bulle{position:relative;background:#fff;border:2px solid var(--lb-bord);border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.4;box-shadow:0 4px 12px rgba(60,35,10,.15);align-self:flex-start;margin-bottom:60px;max-width:330px}
 .lb-bulle-prof::before{content:"";position:absolute;left:-12px;bottom:20px;border:10px solid transparent;border-right-color:#fff;border-left:0}
 .lb-bulle.pop{animation:lbPop .3s ease-out}
 @keyframes lbPop{from{transform:scale(.85);opacity:.3}to{transform:none;opacity:1}}
-.lb-perso-eleve{justify-content:center;align-self:end}
-.lb-perso-eleve svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));margin-bottom:-4px}
+.lb-perso-eleve{justify-content:center;align-self:end;z-index:2}
+.lb-perso-eleve svg{filter:drop-shadow(0 -2px 8px rgba(0,0,0,.18));margin-bottom:-26px}
 .lb-perso-chat{flex-direction:column;align-items:flex-end;gap:6px;padding-bottom:8px}
 .lb-bulle-chat{margin:0;font-weight:700;color:var(--lb-brun);text-align:center}
 .lb-bulle-chat::after{content:"";position:absolute;right:36px;bottom:-11px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
@@ -220,6 +222,7 @@
 /* fenêtre de discussion avec Pr Minou */
 .lb-chat{position:fixed;right:16px;bottom:16px;z-index:60;width:min(360px,calc(100vw - 32px));max-height:min(540px,calc(100vh - 90px));display:flex;flex-direction:column;background:var(--lb-creme);border:3px solid var(--lb-bord);border-radius:22px;box-shadow:0 18px 40px rgba(40,20,5,.35);overflow:hidden;animation:lbPop .25s ease-out}
 .lb-chat[hidden]{display:none}
+.lb-chat-tete svg{flex:none}
 .lb-chat-tete{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#efe2ff;border-bottom:2px solid #d8c8f7}
 .lb-chat-tete b{font-family:"Fredoka",sans-serif;color:#4b2fa8;font-size:18px}
 .lb-x{margin-left:auto;background:#fff;border:2px solid #d8c8f7;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:800;color:#4b2fa8}
@@ -239,7 +242,7 @@
 /* ---- accueil du labo ---- */
 .lb-accueil{margin-top:10px}
 .lb-hero{display:flex;gap:16px;align-items:center;background:var(--lb-creme);border:2px solid var(--lb-bord);border-radius:24px;padding:14px 20px;box-shadow:0 4px 0 #e4cfae,0 10px 24px rgba(60,35,10,.12)}
-.lb-hero svg{flex:none}.lb-hero h1{margin:0 0 4px;font-size:30px}.lb-hero p{margin:4px 0}
+.lb-hero svg{flex:none}.lb-hero .lb-anim-prof{display:block}.lb-hero h1{margin:0 0 4px;font-size:30px}.lb-hero p{margin:4px 0}
 .lb-accueil>h2{display:inline-block;color:var(--lb-brun);background:var(--lb-creme);border:2px solid var(--lb-bord);border-radius:99px;padding:2px 16px;margin:18px 0 10px;font-size:20px}
 .lb-tags{display:flex;gap:4px;flex-wrap:wrap;padding-right:44px}
 .lb-profs{display:flex;flex-wrap:wrap;gap:10px}

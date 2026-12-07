@@ -109,8 +109,7 @@ window.Labo = (function () {
   /* ---------- état de la séance ---------- */
   let S = null, A = {};
   const ETAPES = ["Préparer son matériel", "Réaliser la manipulation", "Répondre aux questions"];
-  const profChoisi = () => { const p = LSget("labo:prof", "panda"); return window.Profs && Profs.ESP[p] && p !== "chat" ? p : "panda"; };
-  const nomProf = () => window.Profs ? Profs.ESP[profChoisi()].nom : "Le prof";
+  const perso = (qui, t) => window.LaboPersos ? LaboPersos[qui](t) : "";
 
   function page(main, cid, outils) {
     A = outils || {};
@@ -123,17 +122,14 @@ window.Labo = (function () {
   /* ---------- la page d'accueil du labo : choix du prof et du sujet ---------- */
   function accueil(main) {
     S = null;
-    const SJ = window.LaboSujets || [], prof = profChoisi();
-    const profs = window.Profs ? Profs.LISTE.filter(p => p !== "chat") : [];
+    const SJ = window.LaboSujets || [];
     const etoiles = n => `<span class="lb-et" role="img" aria-label="${n} étoile${n > 1 ? "s" : ""} sur 3">${"★".repeat(n)}<span>${"★".repeat(3 - n)}</span></span>`;
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["ECE", "#physique-chimie/@ece"], ["Labo virtuel", ""]]) : ""}
       <div class="lb-accueil">
-        <div class="lb-hero">${window.Profs ? Profs.svg(prof, 120, "montre") : ""}
+        <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 120)}</span>
           <div><h1>🧪 Labo virtuel ECE</h1><p>Entraîne-toi à l'épreuve pratique : ton prof te donne un sujet, le <b>chrono de 60 s</b> démarre. Équipe-toi avec le bon matériel, réalise la manip, appelle le prof pour obtenir son <b>feu vert</b>, puis réponds aux questions.</p>
-          <p class="lb-petit">Besoin d'aide ? <b>Pr Minou</b>, le chat du labo, répond à tes questions pendant le TP.</p></div></div>
-        <h2>1. Choisis ton prof</h2>
-        <div class="lb-profs" role="radiogroup" aria-label="Choix du prof">${profs.map(p => `<button type="button" role="radio" aria-checked="${p === prof}" data-p="${p}" class="lb-prof-choix">${Profs.svg(p, 64)}<span>${esc(Profs.ESP[p].nom)}</span></button>`).join("")}</div>
-        <h2>2. Choisis ton sujet</h2>
+          <p class="lb-petit">Ton prof, c'est <b>Pr Bambou</b> 🐼. Besoin d'aide ? <b>Pr Minou</b>, le chat du labo, répond à tes questions pendant le TP.</p></div></div>
+        <h2>Choisis ton sujet</h2>
         <div class="lb-sujets">${SJ.map(s => { const b = LSget("labo:" + s.id, null); return `
           <a class="lb-sujet" href="#labo/${esc(s.id)}">
             <span class="lb-sujet-ic" aria-hidden="true">${s.emoji}</span>
@@ -148,17 +144,14 @@ window.Labo = (function () {
           <p class="lb-petit">Les valeurs changent à chaque essai : tu peux refaire un sujet autant de fois que tu veux. Ta meilleure note compte pour ton XP.</p>
           <p><button class="lb-btn lb-btn-clair" id="lbSon" type="button">${LSget("labo:son", true) ? "🔊 Sons activés" : "🔇 Sons coupés"}</button></p></div>
       </div>`;
-    main.querySelectorAll(".lb-prof-choix").forEach(b => b.onclick = () => { LSset("labo:prof", b.dataset.p); son("clic"); accueil(main); main.querySelector(`[data-p="${b.dataset.p}"]`).focus(); });
     main.querySelector("#lbHasard").onclick = () => { const s = SJ[Math.floor(Math.random() * SJ.length)]; location.hash = "#labo/" + s.id; };
     main.querySelector("#lbSon").onclick = e => { LSset("labo:son", !LSget("labo:son", true)); e.target.textContent = LSget("labo:son", true) ? "🔊 Sons activés" : "🔇 Sons coupés"; };
   }
 
   /* ---------- une séance de TP ---------- */
   function seance(main, sj) {
-    const prof = profChoisi();
     S = { sj, d: sj.init(), etape: 0, choix: new Set(), essaisMat: 0, essaisOrdre: 0, ordre: [], ordreOk: false, res: null, appels: 0, feuVert: false,
       qs: null, qi: 0, bonnes: 0, aides: 0, aideIdx: {}, bonus: 0, chrono: null, main, notes: [], fini: false };
-    const av = window.Avatar ? Avatar.svg(LSget("avatar", ""), 92, "Toi") : "";
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["Labo virtuel ECE", "#labo"], [sj.titre, ""]]) : ""}
     <div class="lb" style="--c:#b54708">
       <div class="lb-top">
@@ -169,11 +162,11 @@ window.Labo = (function () {
         <ol class="lb-pastilles" aria-label="Étapes">${ETAPES.map((e, i) => `<li data-i="${i + 1}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
       </div>
       <div class="lb-scene">${DECOR}
-        <div class="lb-perso lb-perso-prof"><div class="lb-anim-prof">${window.Profs ? Profs.svg(prof, 130, "montre") : ""}</div><div class="lb-bulle lb-bulle-prof" id="lbBulleProf" aria-live="polite"></div></div>
-        <div class="lb-perso lb-perso-eleve">${av}</div>
+        <div class="lb-perso lb-perso-prof"><div class="lb-anim-prof">${perso("panda", 175)}</div><div class="lb-bulle lb-bulle-prof" id="lbBulleProf" aria-live="polite"></div></div>
+        <div class="lb-perso lb-perso-eleve">${perso("eleve", 200)}</div>
         <div class="lb-perso lb-perso-chat">
           <div class="lb-bulle lb-bulle-chat">Besoin d'un coup de main ?<br>Appelle-moi ! <span aria-hidden="true">🐾</span></div>
-          <button class="lb-chat-btn" id="lbChatBtn" type="button" aria-label="Ouvrir la discussion avec Pr Minou, le chat du labo">${window.Profs ? Profs.svg("chat", 96) : "🐱"}</button>
+          <button class="lb-chat-btn" id="lbChatBtn" type="button" aria-label="Ouvrir la discussion avec Pr Minou, le chat du labo">${perso("chat", 125)}</button>
           <div class="lb-actions"><button class="lb-btn lb-btn-violet" id="lbAppel" type="button">📞 Appeler le prof</button>
             <div class="lb-feu" id="lbFeu" hidden><span aria-hidden="true">✅</span> <b>Prof :</b> résultats plausibles !</div>
             <button class="lb-btn lb-btn-vert" id="lbPasser" type="button" hidden>Passer aux questions ›</button></div>
@@ -188,7 +181,7 @@ window.Labo = (function () {
       <div class="lb-bas"><div class="lb-prog"><span aria-hidden="true">⚗️</span><div class="lb-barre"><i id="lbBarre"></i><b id="lbBarreTxt">En attente du sujet</b></div></div>
         <div class="lb-astuce"><span aria-hidden="true">💡</span><div><b>Astuce du prof</b><p id="lbAstuce"></p></div></div></div>
       <div class="lb-chat" id="lbChat" role="dialog" aria-modal="false" aria-labelledby="lbChatT" hidden>
-        <div class="lb-chat-tete">${window.Profs ? Profs.svg("chat", 40) : ""}<b id="lbChatT">Pr Minou</b><span class="lb-petit">assistant du labo</span><button type="button" class="lb-x" id="lbChatX" aria-label="Fermer la discussion">✕</button></div>
+        <div class="lb-chat-tete">${perso("chat", 40)}<b id="lbChatT">Pr Minou</b><span class="lb-petit">assistant du labo</span><button type="button" class="lb-x" id="lbChatX" aria-label="Fermer la discussion">✕</button></div>
         <div class="lb-chat-fil" id="lbChatFil" aria-live="polite"></div>
         <div class="lb-chat-rapide" id="lbChatRapide"></div>
         <form class="lb-chat-saisie" id="lbChatForm"><label class="lb-sr" for="lbChatIn">Ta question</label><input id="lbChatIn" autocomplete="off" placeholder="Pose ta question… (ex. « équivalence »)"><button class="lb-btn" type="submit">Envoyer</button></form>
