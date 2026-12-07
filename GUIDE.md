@@ -302,3 +302,11 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 - **📄 Sujets blancs** : `contenu/sujets-blancs/liste.txt` (un nom par ligne) + un fichier `.md` par sujet : en-tête `titre:`, `matiere:`, `duree:` (en minutes), `niveau:`, `consignes:`, puis `---`, puis une section `## Exercice …` par exercice avec l'énoncé, `Correction :`, puis `Barème :` et des lignes `- 1,5 | ce qui rapporte les points`.
 - **🆕 Nouveautés** : `contenu/nouveautes.md`, une ligne `- AAAA-MM-JJ · texte` par nouveauté. Les 4 plus récentes s'affichent sur l'accueil.
 - **🔎 Recherche** : rien à faire, elle cherche automatiquement dans tous les chapitres.
+
+## Appli installable et hors ligne
+
+- Le site s'installe comme une appli (icône de Ti Kamé, plein écran) : guide élèves sur la page `#installer` (lien « 📲 Installer l'appli » en bas de chaque page, visible même sans être connecté).
+- Fichiers : `manifest.webmanifest` (nom, couleurs, icônes), `sw.js` (mode hors ligne), `appli/` (icônes, `appli.js`, `appli.css`, `generer-icones.py`).
+- Rien à faire quand tu ajoutes un chapitre : l'appli lit `matieres.txt` et chaque `chapitres.txt`, et se met à jour toute seule quand l'élève est connecté (les cours viennent toujours d'Internet en priorité).
+- Pour forcer tout le monde à repartir de zéro : changer `VERSION` en haut de `sw.js`.
+- Les audios (`contenu/voix/`, podcasts) ne sont pas copiés hors ligne (trop lourds).
