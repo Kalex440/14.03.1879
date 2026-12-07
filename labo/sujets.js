@@ -482,5 +482,396 @@ window.LaboSujets = (function () {
     }
   };
 
-  return [titrage, dilution, spectro, ultrasons, lentille];
+  /* ================= outils communs aux nouvelles manips ================= */
+  /* petit graphique SVG : axes gradués + points + options (droites, repères) */
+  function graphe(svg, o) {
+    const W = 340, H = 220, x0 = 44, y0 = 186, w = 282, h = 168, xmin = o.xmin || 0, ymin = o.ymin || 0;
+    const X = x => x0 + (x - xmin) / (o.xmax - xmin) * w, Y = y => y0 - (y - ymin) / (o.ymax - ymin) * h;
+    const pasX = o.pasX || (o.xmax - xmin) / 5, pasY = o.pasY || (o.ymax - ymin) / 5;
+    let g = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+    for (let x = xmin; x <= o.xmax + 1e-9; x += pasX) g += `<line x1="${X(x)}" x2="${X(x)}" y1="${y0}" y2="${y0 - h}" stroke="#e3ebf6"/><text x="${X(x)}" y="${y0 + 13}" font-size="9" fill="#40618f" text-anchor="middle">${fr(x, o.decX || 0)}</text>`;
+    for (let y = ymin; y <= o.ymax + 1e-9; y += pasY) g += `<line x1="${x0}" x2="${x0 + w}" y1="${Y(y)}" y2="${Y(y)}" stroke="#e3ebf6"/><text x="${x0 - 4}" y="${Y(y) + 3}" font-size="9" fill="#40618f" text-anchor="end">${fr(y, o.decY || 0)}</text>`;
+    g += `<path d="M${x0} ${y0 - h - 4}V${y0}H${x0 + w + 4}" fill="none" stroke="#1b2840" stroke-width="1.5"/>
+      <text x="${x0 + w}" y="${H - 2}" font-size="10" fill="#1b2840" text-anchor="end">${o.xl}</text><text x="${x0 + 2}" y="10" font-size="10" fill="#1b2840">${o.yl}</text>`;
+    if (o.avant) g += o.avant(X, Y);
+    g += (o.pts || []).map(([x, y]) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(Math.max(ymin, Math.min(o.ymax, y))).toFixed(1)}" r="3.2" fill="${o.couleur || "#1d4796"}"/>`).join("");
+    if (o.apres) g += o.apres(X, Y);
+    svg.innerHTML = g;
+    return { X, Y };
+  }
+  /* droite des moindres carrés y = a x + b */
+  const droite = P => { const n = P.length, sx = P.reduce((s, p) => s + p[0], 0), sy = P.reduce((s, p) => s + p[1], 0), sxx = P.reduce((s, p) => s + p[0] * p[0], 0), sxy = P.reduce((s, p) => s + p[0] * p[1], 0); const a = (n * sxy - sx * sy) / (n * sxx - sx * sx); return { a, b: (sy - a * sx) / n }; };
+  /* commandes de burette : appelle verse(dv) */
+  const burette = (pas) => `<div class="lb-btns">${pas.map(p => `<button type="button" class="lb-btn" data-v="${p}">Verser ${fr(p, p < 1 ? 1 : 0)} mL</button>`).join("")}</div>`;
+
+  /* ================= 6. Titrage pH-métrique ================= */
+  const titragePH = {
+    id: "titrage-ph", titre: "Combien de vitamine C dans ce comprimé ?", emoji: "🍊", domaine: "Chimie", niveau: "Terminale",
+    resume: "Titrage pH-métrique : étalonner le pH-mètre, tracer pH = f(V) et repérer le saut de pH.",
+    mission: "Réaliser le titrage pH-métrique, déterminer le volume équivalent et répondre aux questions.",
+    init() { const CA = alea(.045, .065), VA = 20, cB = .100; return { CA, VA, cB, Veq: CA * VA / cB, pKa: 4.10, Veau: 30 }; },
+    contexte: () => `<p>Un comprimé de vitamine C a été dissous dans de l'eau : on obtient la solution S d'acide ascorbique (un acide faible, noté AH).</p><p>Tu dois déterminer la concentration c<sub>A</sub> de S par un <b>titrage pH-métrique</b> avec une solution d'hydroxyde de sodium, et vérifier la valeur du pK<sub>A</sub> du couple.</p>`,
+    donnees: () => liste(["Prise d'essai : V<sub>A</sub> = 20,0 mL de S, à laquelle on ajoute environ 30 mL d'eau distillée pour immerger la sonde", "Soude : c<sub>B</sub> = 1,00 × 10⁻¹ mol/L (corrosive)", "Réaction support : AH + HO⁻ → A⁻ + H₂O", "Couple AH / A⁻ : pK<sub>A</sub> voisin de 4", "Le pH-mètre s'étalonne avec des solutions tampons (pH 4 et pH 7)"]),
+    requis: ["burette", "statif", "pipette_jaugee", "propipette", "becher", "agitateur_mag", "phmetre", "sol_titrante", ["pissette", "eau_dist"]],
+    securite: ["blouse", "lunettes", "gants"],
+    acceptes: ["pissette", "eau_dist", "erlenmeyer", "papier_abs", "etiquettes", "bidons", "eprouvette", "phenol", "bbt"],
+    pieges: { conductimetre: "on suit le pH du mélange, pas sa conductivité.", spectro: "inutile ici : on mesure un pH, pas une absorbance.", papier_ph: "trop imprécis pour tracer une courbe de titrage : il faut un pH-mètre.", pipette_graduee: "pour prélever exactement 20,0 mL, la pipette jaugée est plus précise." },
+    ordre: ["Étalonner le pH-mètre avec les solutions tampons", "Rincer et remplir la burette avec la soude, ajuster le zéro", "Prélever 20,0 mL de S à la pipette jaugée, les verser dans un bécher et ajouter de l'eau distillée", "Placer le barreau aimanté et la sonde du pH-mètre, lancer l'agitation", "Verser la soude mL par mL en notant le pH, et resserrer les ajouts près du saut", "Tracer pH = f(V) et déterminer le volume équivalent"],
+    astuces: ["Un titrage pH-métrique, c'est une burette + un pH-mètre (étalonné !) + de l'agitation.", "On étalonne le pH-mètre avant toute mesure.", "Près du saut de pH, ajoute la soude par petits volumes : c'est là que se cache l'équivalence.", "À la demi-équivalence, pH = pK<sub>A</sub> : lis-le sur ta courbe."],
+    aide: {
+      materiel: ["Il te faut tout le matériel d'un titrage (burette, statif, pipette jaugée, agitateur), plus l'appareil qui mesure le pH.", "La liste : burette + statif, pipette jaugée + propipette, bécher, agitateur magnétique, pH-mètre, soude, eau distillée, et blouse, lunettes, gants."],
+      protocole: ["L'étalonnage du pH-mètre se fait tout au début, avant de remplir la burette.", "Le tracé de la courbe et la lecture de V<sub>E</sub> viennent à la fin."],
+      manip: ["Commence par « Étalonner le pH-mètre ». Puis verse 1 mL à la fois : le pH monte doucement…", "Quand le pH se met à monter vite, passe à 0,2 mL : il faut au moins 3 points dans le saut.", "Clique sur « Afficher dpH/dV » : V<sub>E</sub> correspond au pic de la dérivée. Continue quelques mL après le saut."],
+      questions: ["À l'équivalence : n(AH) = n(HO⁻ versés), donc c<sub>A</sub> = c<sub>B</sub> × V<sub>E</sub> / V<sub>A</sub>.", "À la demi-équivalence (V = V<sub>E</sub>/2), [AH] = [A⁻], donc pH = pK<sub>A</sub>."]
+    },
+    manip(z, ctx) {
+      const d = ctx.d; let V = 0, etal = false, pts = [], deriv = false;
+      const pHvrai = v => {
+        const Vt = d.VA + d.Veau + v, Ct = d.CA * d.VA / Vt, Na = d.cB * v / Vt, Ka = 10 ** -d.pKa;
+        const f = h => Na + h - Ct * Ka / (Ka + h) - 1e-14 / h;
+        let lo = -14, hi = 0; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; f(10 ** m) > 0 ? hi = m : lo = m; } return -(lo + hi) / 2;
+      };
+      const mesure = v => pHvrai(v) + (etal ? 0 : .45) + ctx.bruit(.02);
+      z.innerHTML = `<div class="lb-manip-r">
+        <div class="lb-afficheur"><span>V versé = <b id="pV">0,0 mL</b></span><span>pH = <b id="pP">—</b></span></div>
+        <div class="lb-btns"><button type="button" class="lb-btn" id="pEtal">🧪 Étalonner le pH-mètre</button></div>
+        ${burette([1, .5, .2])}
+        <div class="lb-btns"><button type="button" class="lb-btn lb-btn-clair" id="pDer">📈 Afficher dpH/dV</button><button type="button" class="lb-btn lb-btn-clair" id="pRe">🔁 Recommencer</button></div></div>
+        <div class="lb-manip-g"><svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="pG" role="img" aria-label="Courbe pH en fonction du volume versé"></svg>
+          <div class="lb-ligne"><label for="pVE">V<sub>E</sub> lu sur la courbe :</label><input id="pVE" inputmode="decimal" size="6" placeholder="ex. 11,2"><span>mL</span><button type="button" class="lb-btn lb-btn-vert" id="pNote">📝 Noter</button></div></div>`;
+      const q = s => z.querySelector(s);
+      const trace = () => graphe(q("#pG"), { xmax: 25, ymax: 14, pasY: 2, xl: "V (mL)", yl: "pH", pts,
+        apres: (X, Y) => { if (!deriv || pts.length < 3) return ""; const D = []; for (let i = 1; i < pts.length; i++) { const dv = pts[i][0] - pts[i - 1][0]; if (dv > 0) D.push([(pts[i][0] + pts[i - 1][0]) / 2, (pts[i][1] - pts[i - 1][1]) / dv]); } const m = Math.max(1, ...D.map(p => p[1])); return `<path d="${D.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1] / m * 13).toFixed(1)).join("")}" fill="none" stroke="#d0247a" stroke-width="2"/><text x="320" y="24" font-size="9" fill="#d0247a" text-anchor="end">dpH/dV (échelle libre)</text>`; } });
+      const maj = () => { q("#pV").textContent = fr(V, 1) + " mL"; q("#pP").textContent = pts.length || V === 0 && etal ? fr(mesure(V), 2) : "—"; trace(); };
+      q("#pEtal").onclick = () => { etal = true; ctx.son("clic"); q("#pEtal").classList.add("fait"); q("#pEtal").textContent = "✓ pH-mètre étalonné"; ctx.msg("pH-mètre étalonné avec les solutions tampons pH 4 et pH 7.", "ok"); };
+      z.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+        if (V + +b.dataset.v > 25.001) { ctx.msg("La burette est vide !", "ko"); return; }
+        if (!pts.length) pts.push([0, mesure(0)]);
+        V = Math.round((V + +b.dataset.v) * 10) / 10; const p = mesure(V); pts.push([V, p]);
+        q("#pP").textContent = fr(p, 2); q("#pV").textContent = fr(V, 1) + " mL"; trace(); ctx.son("clic");
+      });
+      q("#pDer").onclick = () => { deriv = !deriv; q("#pDer").textContent = deriv ? "📈 Masquer dpH/dV" : "📈 Afficher dpH/dV"; trace(); };
+      q("#pRe").onclick = () => { V = 0; pts = []; ctx.noter(null); maj(); ctx.msg("Nouveau prélèvement : on recommence.", ""); };
+      q("#pNote").onclick = () => {
+        const VE = ctx.lireNombre(q("#pVE").value);
+        if (pts.length < 5) { ctx.msg("Fais d'abord le titrage : il faut des points sur la courbe.", "ko"); return; }
+        if (isNaN(VE)) { ctx.msg("Écris la valeur de V<sub>E</sub> lue sur ta courbe.", "ko"); return; }
+        ctx.noter({ VE, etal, pts: pts.slice() }, [`${pts.length} mesures de pH`, `V<sub>E</sub> = ${fr(VE, 1)} mL`]);
+        ctx.msg("Résultat noté : appelle le prof !", "ok");
+      };
+      maj();
+    },
+    verifier(r, d) {
+      if (!r.etal) return { ok: false, msg: "Tes valeurs de pH semblent décalées : as-tu étalonné le pH-mètre avant de commencer ?" };
+      const pres = r.pts.filter(p => Math.abs(p[0] - d.Veq) < 1.5).length, max = Math.max(...r.pts.map(p => p[0]));
+      if (max < d.Veq + 2) return { ok: false, msg: "Ta courbe s'arrête trop tôt : continue à verser quelques mL après le saut de pH pour bien le voir." };
+      if (pres < 3) return { ok: false, msg: "Il y a trop peu de points dans le saut de pH : refais le titrage en versant par 0,2 mL près de l'équivalence." };
+      if (Math.abs(r.VE - d.Veq) > .35) return { ok: false, msg: `Ta valeur V<sub>E</sub> = ${fr(r.VE, 1)} mL ne correspond pas au milieu du saut de ta courbe. Aide-toi de la courbe dérivée : V<sub>E</sub> est au pic.` };
+      return { ok: true, msg: "Ta courbe est bien construite et V<sub>E</sub> est au milieu du saut." };
+    },
+    questions(r, d) {
+      const cA = d.cB * r.VE / d.VA;
+      return [
+        { q: "Comment repère-t-on l'équivalence sur la courbe pH = f(V) ?", opts: ["Au milieu du saut de pH, là où la dérivée dpH/dV est maximale", "Au point où pH = 7", "Au début de la courbe", "Là où le pH ne varie plus"], ok: 0, expl: "L'équivalence correspond au saut de pH : on la repère par la méthode des tangentes ou au maximum de la dérivée dpH/dV. Pour un acide faible titré par une base forte, le pH à l'équivalence est supérieur à 7." },
+        { q: `Avec ton résultat (V<sub>E</sub> = ${fr(r.VE, 1)} mL), calcule la concentration c<sub>A</sub> de S.`, num: cA, unite: "mol/L", tol: .02, affiche: sci(cA), expl: `c<sub>A</sub> = c<sub>B</sub> × V<sub>E</sub> / V<sub>A</sub> = 1,00 × 10⁻¹ × ${fr(r.VE, 1)} / 20,0 = ${sci(cA)} mol/L.` },
+        { q: "Que vaut le pH à la demi-équivalence (V = V<sub>E</sub> / 2) ?", opts: ["Le pK<sub>A</sub> du couple AH / A⁻", "7", "Le pH initial", "La moitié du pH à l'équivalence"], ok: 0, expl: "À la demi-équivalence, la moitié de AH a été transformée en A⁻ : [AH] = [A⁻], donc pH = pK<sub>A</sub> + log([A⁻]/[AH]) = pK<sub>A</sub>." },
+        { q: "Lis sur ta courbe le pH à la demi-équivalence : quelle valeur de pK<sub>A</sub> trouves-tu ?", num: d.pKa, unite: "", tol: .04, affiche: fr(d.pKa, 1), expl: `On lit pH ≈ ${fr(d.pKa, 1)} pour V = ${fr(r.VE / 2, 1)} mL : c'est la valeur tabulée du pK<sub>A</sub> de l'acide ascorbique (4,1).` }
+      ];
+    }
+  };
+
+  /* ================= 7. Titrage conductimétrique ================= */
+  const titrageCond = {
+    id: "titrage-conducti", titre: "Le sérum physiologique est-il bien dosé ?", emoji: "💉", domaine: "Chimie", niveau: "Terminale",
+    resume: "Titrage conductimétrique des ions chlorure : tracer σ = f(V) et trouver l'intersection des deux droites.",
+    mission: "Réaliser le titrage conductimétrique, déterminer le volume équivalent et répondre aux questions.",
+    init() { const C = alea(.145, .163), VA = 5.0, cB = .0500; return { C, VA, cB, Veq: C * VA / cB, Veau: 150 }; },
+    contexte: () => `<p>Le sérum physiologique est une solution de chlorure de sodium. Sa notice indique « 0,9 % », soit environ 9 g de NaCl par litre.</p><p>Tu dois vérifier cette valeur en dosant les ions chlorure Cl⁻ par un <b>titrage conductimétrique</b> avec une solution de nitrate d'argent.</p>`,
+    donnees: () => liste(["Prise d'essai : V<sub>A</sub> = 5,0 mL de sérum, dans environ 150 mL d'eau distillée", "Nitrate d'argent (Ag⁺ + NO₃⁻) : c<sub>B</sub> = 5,00 × 10⁻² mol/L (tache la peau)", "Réaction support : Ag⁺ + Cl⁻ → AgCl (précipité blanc)", "Conductivités molaires ioniques (mS·m²/mol) : Cl⁻ 7,6 ; NO₃⁻ 7,1 ; Ag⁺ 6,2 ; Na⁺ 5,0", "M(NaCl) = 58,5 g/mol"]),
+    requis: ["burette", "statif", "pipette_jaugee", "propipette", "becher", "agitateur_mag", "conductimetre", "sol_titrante", ["pissette", "eau_dist", "eprouvette"]],
+    securite: ["blouse", "lunettes", "gants"],
+    acceptes: ["pissette", "eau_dist", "eprouvette", "papier_abs", "etiquettes", "bidons"],
+    pieges: { phmetre: "on suit la conductivité de la solution, pas son pH.", phenol: "pas d'indicateur coloré ici : l'équivalence se lit sur la courbe σ = f(V).", spectro: "inutile ici : on mesure une conductivité.", pipette_graduee: "pour prélever exactement 5,0 mL, la pipette jaugée est plus précise." },
+    ordre: ["Étalonner le conductimètre", "Rincer et remplir la burette de nitrate d'argent, ajuster le zéro", "Prélever 5,0 mL de sérum à la pipette jaugée et les verser dans un grand bécher avec environ 150 mL d'eau", "Placer la cellule du conductimètre et le barreau aimanté, lancer l'agitation", "Verser le nitrate d'argent mL par mL en notant la conductivité σ", "Tracer σ = f(V), modéliser par deux droites et lire le volume équivalent à leur intersection"],
+    astuces: ["Un titrage conductimétrique se fait avec un conductimètre et sa cellule, sans indicateur coloré.", "On ajoute beaucoup d'eau pour que la dilution due aux ajouts soit négligeable.", "Mesure régulièrement, de part et d'autre de l'équivalence : il faut deux belles droites.", "Concentration massique : t = c × M."],
+    aide: {
+      materiel: ["Il te faut le matériel d'un titrage (burette, statif, pipette jaugée, agitateur) et l'appareil qui mesure la conductivité.", "La liste : burette + statif, pipette jaugée + propipette, grand bécher, agitateur magnétique, conductimètre, nitrate d'argent, eau distillée, et blouse, lunettes, gants."],
+      protocole: ["Comme pour le pH-mètre, on étalonne le conductimètre en premier.", "On trace les deux droites et on lit leur intersection tout à la fin."],
+      manip: ["Verse 1 mL à la fois jusqu'à au moins 25 mL : tu dois voir σ baisser un peu, puis remonter franchement.", "Écris une estimation de V<sub>E</sub> (le « coude » de la courbe), puis clique sur « Tracer les droites » : le site trace une droite de chaque côté et donne l'intersection.", "Il faut au moins 3 points de chaque côté du coude."],
+      questions: ["À l'équivalence : n(Cl⁻) = n(Ag⁺ versés), donc c = c<sub>B</sub> × V<sub>E</sub> / V<sub>A</sub>.", "Concentration en masse : t = c × M(NaCl), en g/L."]
+    },
+    manip(z, ctx) {
+      const d = ctx.d; let V = 0, etal = false, pts = [], inter = null;
+      const sigma = v => { const Vt = (d.VA + d.Veau + v) / 1000, n0 = d.C * d.VA / 1000, nB = d.cB * v / 1000, na = n0, cl = Math.max(0, n0 - nB), ag = Math.max(0, nB - n0), no3 = nB;
+        return (5.01 * na + 7.63 * cl + 6.19 * ag + 7.14 * no3) / Vt * 1000 / 100; };
+      const mesure = v => sigma(v) * (etal ? 1 : 1.08) * (1 + ctx.bruit(.004));
+      z.innerHTML = `<div class="lb-manip-r">
+        <div class="lb-afficheur"><span>V versé = <b id="cV">0,0 mL</b></span><span>σ = <b id="cS">—</b> mS/cm</span></div>
+        <div class="lb-btns"><button type="button" class="lb-btn" id="cEtal">🧪 Étalonner le conductimètre</button></div>
+        ${burette([1, .5])}
+        <div class="lb-btns"><button type="button" class="lb-btn lb-btn-clair" id="cRe">🔁 Recommencer</button></div></div>
+        <div class="lb-manip-g"><svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="cG" role="img" aria-label="Courbe de la conductivité en fonction du volume versé"></svg>
+          <div class="lb-ligne"><label for="cEst">Coude vers :</label><input id="cEst" inputmode="decimal" size="5" placeholder="ex. 15"><span>mL</span><button type="button" class="lb-btn" id="cDr">📐 Tracer les droites</button></div>
+          <div class="lb-ligne"><span>V<sub>E</sub> (intersection) = <b id="cVE">—</b></span><button type="button" class="lb-btn lb-btn-vert" id="cNote">📝 Noter</button></div></div>`;
+      const q = s => z.querySelector(s);
+      let dr = null;
+      const trace = () => { const smax = Math.max(1, ...pts.map(p => p[1])) * 1.15;
+        graphe(q("#cG"), { xmax: 30, ymax: Math.ceil(smax * 5) / 5, pasY: .2, decY: 1, xl: "V (mL)", yl: "σ (mS/cm)", pts,
+          apres: (X, Y) => !dr ? "" : `<line x1="${X(0)}" y1="${Y(dr[0].b)}" x2="${X(inter[0] + 3)}" y2="${Y(dr[0].a * (inter[0] + 3) + dr[0].b)}" stroke="#2e7d32" stroke-width="1.8"/><line x1="${X(inter[0] - 3)}" y1="${Y(dr[1].a * (inter[0] - 3) + dr[1].b)}" x2="${X(30)}" y2="${Y(dr[1].a * 30 + dr[1].b)}" stroke="#2e7d32" stroke-width="1.8"/><line x1="${X(inter[0])}" x2="${X(inter[0])}" y1="${Y(inter[1])}" y2="186" stroke="#d0247a" stroke-dasharray="4 3"/>` }); };
+      q("#cEtal").onclick = () => { etal = true; ctx.son("clic"); q("#cEtal").classList.add("fait"); q("#cEtal").textContent = "✓ Conductimètre étalonné"; ctx.msg("Conductimètre étalonné avec la solution étalon.", "ok"); };
+      z.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+        if (V + +b.dataset.v > 30.001) { ctx.msg("Tu as assez de points (30 mL maximum).", ""); return; }
+        if (!pts.length) pts.push([0, mesure(0)]);
+        V = Math.round((V + +b.dataset.v) * 10) / 10; const s = mesure(V); pts.push([V, s]); dr = null; inter = null; q("#cVE").textContent = "—";
+        q("#cV").textContent = fr(V, 1) + " mL"; q("#cS").textContent = fr(s, 3); trace(); ctx.son("clic");
+      });
+      q("#cDr").onclick = () => {
+        const e = ctx.lireNombre(q("#cEst").value);
+        if (isNaN(e)) { ctx.msg("Écris d'abord où se trouve à peu près le coude de la courbe.", "ko"); return; }
+        const A = pts.filter(p => p[0] < e - .4), B = pts.filter(p => p[0] > e + .4);
+        if (A.length < 3 || B.length < 3) { ctx.msg("Il faut au moins 3 points de chaque côté du coude.", "ko"); return; }
+        dr = [droite(A), droite(B)]; const x = (dr[1].b - dr[0].b) / (dr[0].a - dr[1].a); inter = [x, dr[0].a * x + dr[0].b];
+        q("#cVE").textContent = fr(x, 1) + " mL"; trace(); ctx.son("clic");
+      };
+      q("#cRe").onclick = () => { V = 0; pts = []; dr = null; inter = null; q("#cVE").textContent = "—"; ctx.noter(null); trace(); };
+      q("#cNote").onclick = () => {
+        if (!inter) { ctx.msg("Trace d'abord les deux droites pour lire V<sub>E</sub> à leur intersection.", "ko"); return; }
+        const A = pts.filter(p => p[0] < inter[0] - .4).length, B = pts.filter(p => p[0] > inter[0] + .4).length;
+        ctx.noter({ VE: inter[0], etal, A, B }, [`${pts.length} mesures de conductivité`, `V<sub>E</sub> = ${fr(inter[0], 1)} mL (intersection des droites)`]);
+        ctx.msg("Résultat noté : appelle le prof !", "ok");
+      };
+      trace();
+    },
+    verifier(r, d) {
+      if (r.A < 3 || r.B < 3) return { ok: false, msg: "Une de tes droites repose sur trop peu de points : il en faut au moins 3 de chaque côté de l'équivalence." };
+      if (Math.abs(r.VE - d.Veq) > .5) return { ok: false, msg: `L'intersection de tes droites (${fr(r.VE, 1)} mL) ne tombe pas au coude de la courbe : vérifie ton estimation et retrace les droites.` };
+      return { ok: true, msg: `Deux belles droites, et l'intersection donne V<sub>E</sub>.${r.etal ? "" : " (Pense quand même à étalonner le conductimètre la prochaine fois.)"}` };
+    },
+    questions(r, d) {
+      const c = d.cB * r.VE / d.VA, t = c * 58.5;
+      return [
+        { q: "Pourquoi la conductivité diminue-t-elle légèrement avant l'équivalence ?", opts: ["Les ions Cl⁻ qui précipitent sont remplacés par des ions NO₃⁻, un peu moins conducteurs", "Les ions Ag⁺ s'accumulent dans la solution", "La solution est diluée par l'eau ajoutée", "Le précipité AgCl conduit le courant"], ok: 0, expl: "Avant l'équivalence, chaque ion Cl⁻ consommé est remplacé par un ion NO₃⁻ (λ plus faible) : σ baisse un peu. Après l'équivalence, on ajoute des ions Ag⁺ et NO₃⁻ qui ne réagissent plus : σ augmente nettement." },
+        { q: `Avec V<sub>E</sub> = ${fr(r.VE, 1)} mL, calcule la concentration c en ions chlorure du sérum.`, num: c, unite: "mol/L", tol: .02, affiche: sci(c), expl: `c = c<sub>B</sub> × V<sub>E</sub> / V<sub>A</sub> = 5,00 × 10⁻² × ${fr(r.VE, 1)} / 5,0 = ${sci(c)} mol/L.` },
+        { q: "Déduis-en la concentration en masse t de chlorure de sodium du sérum.", num: t, unite: "g/L", tol: .03, affiche: fr(t, 2), expl: `t = c × M(NaCl) = ${sci(c)} × 58,5 = ${fr(t, 2)} g/L, soit ${fr(t / 10, 2)} % : ${Math.abs(t - 9) < .4 ? "c'est conforme à la notice (0,9 %)" : "c'est un peu éloigné des 0,9 % annoncés"}.` },
+        { q: "Pourquoi ajoute-t-on environ 150 mL d'eau avant le titrage ?", opts: ["Pour que la dilution due à la solution versée soit négligeable et que les portions de courbe soient des droites", "Pour accélérer la réaction", "Pour éviter la formation du précipité", "Pour diminuer la conductivité à zéro"], ok: 0, expl: "Avec un grand volume d'eau, le volume total change peu pendant le titrage : la conductivité varie de façon affine avec V, ce qui donne deux droites bien nettes." }
+      ];
+    }
+  };
+
+  /* ================= 8. Suivi cinétique par spectrophotométrie ================= */
+  const cinetique = {
+    id: "cinetique-spectro", titre: "Un colorant qui pâlit", emoji: "🟣", domaine: "Chimie", niveau: "Terminale",
+    resume: "Suivi cinétique au spectrophotomètre : mesurer A(t), trouver t½ et vérifier l'ordre 1.",
+    mission: "Suivre la décoloration au spectrophotomètre, déterminer le temps de demi-réaction et répondre aux questions.",
+    init() { const t12 = alea(90, 170, 1); return { t12, k: Math.LN2 / t12, A0: alea(1.0, 1.3), lam: 590 }; },
+    contexte: () => `<p>Le cristal violet est un colorant qui se décolore lentement en milieu basique : la solution passe du violet à l'incolore.</p><p>Tu dois suivre cette transformation au <b>spectrophotomètre</b>, déterminer le <b>temps de demi-réaction</b> t<sub>1/2</sub> et vérifier si la réaction est d'ordre 1 par rapport au colorant.</p>`,
+    donnees: () => liste(["Le cristal violet absorbe à λ = 590 nm ; les autres espèces n'absorbent pas", "Loi de Beer-Lambert : A = k × [colorant]", "Soude : corrosive", "Ordre 1 : la concentration décroît exponentiellement, ln(A) est une fonction affine du temps et t<sub>1/2</sub> ne dépend pas de la concentration initiale"]),
+    requis: ["spectro", "cuves", "chrono", "becher", ["pissette", "eau_dist"]],
+    securite: ["blouse", "lunettes", "gants"],
+    acceptes: ["pissette", "eau_dist", "pipette_graduee", "pipette_jaugee", "propipette", "eprouvette", "papier_abs", "agitateur_verre", "bidons", "interface"],
+    pieges: { burette: "il n'y a pas de titrage ici : on suit une absorbance au cours du temps.", phmetre: "on suit la couleur du colorant, pas le pH.", plaque: "on travaille à température constante : la chauffer changerait la vitesse de réaction.", phenol: "inutile : c'est le colorant lui-même qui sert de témoin." },
+    ordre: ["Régler le spectrophotomètre à 590 nm et faire le blanc", "Préparer les volumes de colorant et de soude séparément", "Mélanger les deux solutions et déclencher le chronomètre", "Remplir rapidement une cuve et la placer dans le spectrophotomètre", "Mesurer l'absorbance à intervalles réguliers", "Tracer A = f(t) et déterminer t1/2"],
+    astuces: ["Spectrophotomètre + cuves + chronomètre : le trio du suivi cinétique.", "Le chronomètre démarre au moment du mélange, pas à la première mesure.", "Mesure régulièrement pendant au moins 2 ou 3 temps de demi-réaction.", "k = ln 2 / t<sub>1/2</sub> pour une réaction d'ordre 1."],
+    aide: {
+      materiel: ["Il faut l'appareil qui mesure l'absorbance, ses récipients, de quoi mesurer le temps, et de l'eau distillée pour le blanc.", "La liste : spectrophotomètre, cuves, chronomètre, bécher, eau distillée, et blouse, lunettes, gants (soude)."],
+      protocole: ["Comme toujours au spectrophotomètre : on règle λ et on fait le blanc avant tout.", "Le chronomètre se déclenche au moment du mélange."],
+      manip: ["Fais le blanc, puis clique sur « Mélanger et lancer le chrono ». Le temps défile en accéléré : mesure A toutes les 30 s environ.", "Continue jusqu'à ce que A soit nettement plus faible (au moins 2 à 3 t<sub>1/2</sub>), avec au moins 6 mesures.", "t<sub>1/2</sub> : c'est la date où A vaut la moitié de A<sub>0</sub>. Le bouton « ln A » te montre si les points s'alignent (ordre 1)."],
+      questions: ["Si ln(A) = f(t) est une droite, la réaction est d'ordre 1, et k = ln 2 / t<sub>1/2</sub>."]
+    },
+    manip(z, ctx) {
+      const d = ctx.d; let blanc = false, t0 = null, pts = [], lnA = false, id = null;
+      const tSim = () => t0 === null ? 0 : Math.min(600, (Date.now() - t0) / 1000 * 10);
+      const A = t => d.A0 * Math.exp(-d.k * t) + (blanc ? 0 : .1) + ctx.bruit(.006);
+      z.innerHTML = `<div class="lb-manip-r">
+        <div class="lb-afficheur"><span>λ = 590 nm</span><span>t = <b id="kT">0 s</b></span><span>A = <b id="kA">—</b></span></div>
+        <div class="lb-btns"><button type="button" class="lb-btn" id="kBl">⚪ Faire le blanc</button><button type="button" class="lb-btn lb-btn-violet" id="kGo">🧪 Mélanger et lancer le chrono</button></div>
+        <div class="lb-btns"><button type="button" class="lb-btn lb-btn-vert" id="kMes" disabled>📏 Mesurer A</button><button type="button" class="lb-btn lb-btn-clair" id="kLn">📉 Tracer ln A = f(t)</button><button type="button" class="lb-btn lb-btn-clair" id="kRe">🔁 Recommencer</button></div>
+        <p class="lb-petit">Le temps défile 10 fois plus vite qu'en vrai (10 minutes de réaction en 1 minute).</p></div>
+        <div class="lb-manip-g"><svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="kG" role="img" aria-label="Absorbance en fonction du temps"></svg>
+          <div class="lb-ligne"><label for="kT12">t<sub>1/2</sub> lu sur la courbe :</label><input id="kT12" inputmode="decimal" size="5" placeholder="ex. 120"><span>s</span><button type="button" class="lb-btn lb-btn-vert" id="kNote">📝 Noter</button></div></div>`;
+      const q = s => z.querySelector(s);
+      const trace = () => {
+        if (lnA) { const P = pts.filter(p => p[1] > 0).map(p => [p[0], Math.log(p[1])]); const dd = P.length >= 3 ? droite(P) : null;
+          graphe(q("#kG"), { xmax: 600, ymin: -3, ymax: .5, pasX: 100, pasY: .5, decY: 1, xl: "t (s)", yl: "ln A", pts: P, couleur: "#6d4fd1",
+            apres: (X, Y) => dd ? `<line x1="${X(0)}" y1="${Y(dd.b)}" x2="${X(600)}" y2="${Y(dd.a * 600 + dd.b)}" stroke="#2e7d32" stroke-width="1.8"/>` : "" }); }
+        else graphe(q("#kG"), { xmax: 600, ymax: 1.4, pasX: 100, pasY: .2, decY: 1, xl: "t (s)", yl: "A", pts,
+          apres: (X, Y) => pts.length ? `<line x1="44" x2="326" y1="${Y(pts[0][1] / 2)}" y2="${Y(pts[0][1] / 2)}" stroke="#d0247a" stroke-dasharray="4 3"/><text x="324" y="${Y(pts[0][1] / 2) - 4}" font-size="9" fill="#d0247a" text-anchor="end">A₀ / 2</text>` : "" });
+      };
+      const tic = () => { if (!document.body.contains(z)) { clearInterval(id); return; } const t = tSim(); q("#kT").textContent = Math.round(t) + " s"; if (t >= 600) { clearInterval(id); q("#kMes").disabled = true; ctx.msg("Fin du suivi (10 minutes).", ""); } };
+      q("#kBl").onclick = () => { if (t0 !== null) { ctx.msg("Le blanc se fait avant de lancer la réaction.", "ko"); return; } blanc = true; q("#kBl").classList.add("fait"); q("#kBl").textContent = "✓ Blanc fait"; ctx.son("clic"); };
+      q("#kGo").onclick = () => { if (t0 !== null) return; t0 = Date.now(); pts = [[0, A(0)]]; q("#kA").textContent = fr(pts[0][1], 3); q("#kMes").disabled = false; q("#kGo").disabled = true; id = setInterval(tic, 200); trace(); ctx.son("ok"); ctx.msg("C'est parti ! Mesure A régulièrement.", ""); };
+      q("#kMes").onclick = () => { const t = Math.round(tSim()); const a = A(t); pts.push([t, a]); q("#kA").textContent = fr(a, 3); trace(); ctx.son("clic"); };
+      q("#kLn").onclick = () => { lnA = !lnA; q("#kLn").textContent = lnA ? "📈 Revenir à A = f(t)" : "📉 Tracer ln A = f(t)"; trace(); };
+      q("#kRe").onclick = () => { clearInterval(id); t0 = null; pts = []; q("#kMes").disabled = true; q("#kGo").disabled = false; q("#kT").textContent = "0 s"; q("#kA").textContent = "—"; ctx.noter(null); trace(); };
+      q("#kNote").onclick = () => {
+        const t12 = ctx.lireNombre(q("#kT12").value);
+        if (pts.length < 2) { ctx.msg("Lance d'abord la réaction et fais des mesures.", "ko"); return; }
+        if (isNaN(t12)) { ctx.msg("Écris la valeur de t<sub>1/2</sub> lue sur ta courbe.", "ko"); return; }
+        ctx.noter({ t12, blanc, n: pts.length, tmax: Math.max(...pts.map(p => p[0])) }, [`${pts.length} mesures d'absorbance`, `t<sub>1/2</sub> = ${fr(t12, 0)} s`]);
+        ctx.msg("Résultat noté : appelle le prof !", "ok");
+      };
+      trace();
+    },
+    verifier(r, d) {
+      if (!r.blanc) return { ok: false, msg: "Ton absorbance ne tend pas vers 0 alors que la solution se décolore : as-tu fait le blanc ?" };
+      if (r.n < 6) return { ok: false, msg: "Trop peu de mesures pour tracer une courbe fiable : il en faut au moins 6." };
+      if (r.tmax < 1.8 * d.t12) return { ok: false, msg: "Tu as arrêté trop tôt : suis la réaction pendant au moins 2 à 3 temps de demi-réaction." };
+      if (Math.abs(r.t12 - d.t12) / d.t12 > .12) return { ok: false, msg: `Avec t<sub>1/2</sub> = ${fr(r.t12, 0)} s, l'absorbance n'est pas égale à A<sub>0</sub>/2 sur ta courbe : relis l'abscisse du point où la courbe croise la ligne « A₀ / 2 ».` };
+      return { ok: true, msg: "Ta courbe est complète et t<sub>1/2</sub> est bien lu." };
+    },
+    questions(r) {
+      const k = Math.LN2 / r.t12;
+      return [
+        { q: "Comment vérifier que la réaction est d'ordre 1 par rapport au colorant ?", opts: ["ln(A) = f(t) est une droite (et t<sub>1/2</sub> ne dépend pas de la concentration initiale)", "A = f(t) est une droite", "A augmente au cours du temps", "La solution change de couleur"], ok: 0, expl: "Pour un ordre 1, [colorant] = [colorant]₀ × e<sup>−kt</sup>. Comme A est proportionnelle à la concentration, ln(A) = ln(A₀) − k t : c'est une fonction affine du temps." },
+        { q: "Pourquoi peut-on suivre la concentration du colorant avec l'absorbance ?", opts: ["Le colorant est la seule espèce qui absorbe à 590 nm et A est proportionnelle à sa concentration", "L'absorbance mesure la vitesse de la réaction", "La soude absorbe aussi à 590 nm", "L'absorbance est toujours égale à 1"], ok: 0, expl: "Loi de Beer-Lambert : A = k × [colorant], valable car seul le cristal violet absorbe à cette longueur d'onde." },
+        { q: `Avec t<sub>1/2</sub> = ${fr(r.t12, 0)} s, calcule la constante de vitesse k.`, num: k, unite: "s⁻¹", tol: .03, affiche: sci(k), expl: `k = ln 2 / t<sub>1/2</sub> = 0,693 / ${fr(r.t12, 0)} = ${sci(k)} s⁻¹.` },
+        { q: "Si on refait l'expérience à une température plus élevée, le temps de demi-réaction…", opts: ["diminue : la température est un facteur cinétique", "augmente", "ne change pas", "devient nul"], ok: 0, expl: "Une température plus élevée augmente la vitesse de réaction : la décoloration est plus rapide et t<sub>1/2</sub> diminue." }
+      ];
+    }
+  };
+
+  /* ================= 9. Charge d'un condensateur (dipôle RC) ================= */
+  const rc = {
+    id: "condensateur-rc", titre: "La temporisation du plafonnier", emoji: "💡", domaine: "Physique", niveau: "Terminale",
+    resume: "Charge d'un condensateur : enregistrer u_C(t), déterminer τ et en déduire la capacité C.",
+    mission: "Enregistrer la charge du condensateur, déterminer la constante de temps τ et en déduire C.",
+    init() { const C = [47, 100, 220][Math.floor(Math.random() * 3)] * alea(.93, 1.07) * 1e-6, R = 10e3; return { C, R, E: 5.0, tau: R * C }; },
+    contexte: () => `<p>Dans une voiture, le plafonnier reste allumé quelques secondes après la fermeture de la portière : c'est un circuit RC qui fixe cette durée.</p><p>L'étiquette du condensateur est illisible. Tu dois enregistrer sa <b>charge</b> à travers une résistance connue, déterminer la <b>constante de temps τ</b> et en déduire sa capacité C.</p>`,
+    donnees: () => liste(["Générateur de tension continue : E = 5,0 V", "Résistance : R = 10,0 kΩ", "Constante de temps : τ = R × C", "À t = τ, la tension aux bornes du condensateur vaut 63 % de E"]),
+    requis: ["generateur", "resistance", "condensateur", "interrupteur", "fils", ["interface", "oscillo"]],
+    securite: [],
+    acceptes: ["interface", "oscillo", "multimetre", "plaquette", "gbf"],
+    pieges: { bobine: "le circuit étudié est un dipôle RC, pas RL.", phmetre: "rien à voir : on mesure une tension électrique.", chrono: "la charge dure parfois moins d'une seconde : un chronomètre à main est trop imprécis, il faut une acquisition.", lentille_cv: "inutile : c'est un TP d'électricité." },
+    ordre: ["Réaliser le circuit série : générateur, interrupteur, résistance, condensateur", "Brancher l'interface d'acquisition aux bornes du condensateur", "Vérifier que le condensateur est déchargé", "Fermer l'interrupteur en lançant l'acquisition", "Repérer la tension 0,63 × E sur la courbe et lire τ", "Calculer C = τ / R"],
+    astuces: ["Il faut de quoi alimenter, les deux dipôles R et C, et de quoi enregistrer une tension qui varie vite.", "On câble le circuit avant de brancher la mesure.", "τ se lit à l'abscisse du point où u<sub>C</sub> = 0,63 × E.", "Attention aux unités : C = τ / R, avec τ en s et R en Ω, donne C en F."],
+    aide: {
+      materiel: ["Il faut un générateur, la résistance, le condensateur, un interrupteur, des fils et une interface d'acquisition (ou un oscilloscope).", "Pas de blouse ici : c'est un TP d'électricité en basse tension."],
+      protocole: ["On câble d'abord le circuit, puis on branche l'acquisition aux bornes du condensateur.", "On calcule C tout à la fin, avec τ."],
+      manip: ["Clique sur « Fermer l'interrupteur » pour enregistrer la charge, puis affiche la ligne u = 0,63 E.", "Déplace le curseur jusqu'au point où la courbe croise la ligne 0,63 E : son abscisse, c'est τ.", "Tu peux aussi utiliser la tangente à l'origine : elle coupe la droite u = E à t = τ."],
+      questions: ["u<sub>C</sub>(τ) = E × (1 − e<sup>−1</sup>) ≈ 0,63 E.", "C = τ / R : convertis en µF à la fin (1 µF = 10⁻⁶ F)."]
+    },
+    manip(z, ctx) {
+      const d = ctx.d, tmax = Math.ceil(d.tau * 6 * 2) / 2; let charge = false, ligne = false, tCur = 0, dessin = 0, id = null;
+      const u = t => d.E * (1 - Math.exp(-t / d.tau));
+      z.innerHTML = `<div class="lb-manip-g"><svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="rG" role="img" aria-label="Tension aux bornes du condensateur en fonction du temps"></svg>
+        <div class="lb-ligne"><label for="rT">Curseur :</label><input type="range" id="rT" min="0" max="${tmax}" step="${(tmax / 300).toFixed(4)}" value="0"><b id="rLec">t = 0 s · u = 0 V</b></div></div>
+        <div class="lb-manip-r">
+        <div class="lb-btns"><button type="button" class="lb-btn lb-btn-violet" id="rGo">⚡ Fermer l'interrupteur (acquisition)</button><button type="button" class="lb-btn lb-btn-clair" id="rL">➖ Tracer u = 0,63 E</button><button type="button" class="lb-btn lb-btn-clair" id="rRe">🔁 Décharger et recommencer</button></div>
+        <div class="lb-ligne"><label for="rTau">τ lu sur la courbe :</label><input id="rTau" inputmode="decimal" size="6" placeholder="ex. 1,0"><span>s</span><button type="button" class="lb-btn lb-btn-vert" id="rNote">📝 Noter</button></div></div>`;
+      const q = s => z.querySelector(s);
+      const trace = () => graphe(q("#rG"), { xmax: tmax, ymax: 6, pasY: 1, pasX: tmax / 5, decX: tmax / 5 < 1 ? 2 : 1, decY: 0, xl: "t (s)", yl: "u_C (V)",
+        apres: (X, Y) => { let p = ""; const n = Math.round(200 * dessin); for (let i = 0; i <= n; i++) { const t = tmax * i / 200; p += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(u(t) + (i % 7 ? 0 : 0)).toFixed(1); }
+          let s = n ? `<path d="${p}" fill="none" stroke="#1d4796" stroke-width="2.2"/>` : "";
+          s += `<line x1="44" x2="326" y1="${Y(d.E)}" y2="${Y(d.E)}" stroke="#9aa3b2" stroke-dasharray="3 3"/><text x="326" y="${Y(d.E) - 3}" font-size="9" fill="#6b7486" text-anchor="end">E</text>`;
+          if (ligne) s += `<line x1="44" x2="326" y1="${Y(.63 * d.E)}" y2="${Y(.63 * d.E)}" stroke="#d0247a" stroke-dasharray="4 3"/><text x="326" y="${Y(.63 * d.E) - 3}" font-size="9" fill="#d0247a" text-anchor="end">0,63 E</text>`;
+          if (charge) s += `<line x1="${X(tCur)}" x2="${X(tCur)}" y1="18" y2="186" stroke="#e0a400" stroke-width="1.5"/><circle cx="${X(tCur)}" cy="${Y(u(tCur))}" r="4" fill="#e0a400"/>`;
+          return s; } });
+      const lec = () => { q("#rLec").textContent = `t = ${fr(tCur, 2)} s · u = ${charge ? fr(u(tCur), 2) : "0"} V`; };
+      q("#rGo").onclick = () => { if (charge) return; charge = true; dessin = 0; ctx.son("ok"); id = setInterval(() => { dessin = Math.min(1, dessin + .05); trace(); if (dessin >= 1) clearInterval(id); }, 50); };
+      q("#rL").onclick = () => { ligne = !ligne; trace(); };
+      q("#rT").oninput = e => { tCur = +e.target.value; lec(); trace(); };
+      q("#rRe").onclick = () => { clearInterval(id); charge = false; dessin = 0; ctx.noter(null); lec(); trace(); ctx.msg("Condensateur déchargé (court-circuit) : prêt pour une nouvelle acquisition.", ""); };
+      q("#rNote").onclick = () => {
+        const tau = ctx.lireNombre(q("#rTau").value);
+        if (!charge) { ctx.msg("Enregistre d'abord la charge du condensateur.", "ko"); return; }
+        if (isNaN(tau)) { ctx.msg("Écris la valeur de τ lue sur la courbe.", "ko"); return; }
+        ctx.noter({ tau }, [`Charge enregistrée (E = 5,0 V ; R = 10,0 kΩ)`, `τ = ${fr(tau, 2)} s`]);
+        ctx.msg("Résultat noté : appelle le prof !", "ok");
+      };
+      lec(); trace();
+    },
+    verifier(r, d) {
+      if (Math.abs(r.tau - d.tau) / d.tau > .06) return { ok: false, msg: `À t = ${fr(r.tau, 2)} s, la tension n'est pas égale à 0,63 × E sur ta courbe. Trace la ligne 0,63 E et place le curseur sur son intersection avec la courbe.` };
+      return { ok: true, msg: "τ est bien lu à 63 % de la tension finale." };
+    },
+    questions(r, d) {
+      const C = r.tau / d.R * 1e6;
+      return [
+        { q: "Que vaut la tension u<sub>C</sub> à la date t = τ pendant la charge ?", opts: ["Environ 63 % de E", "E / 2", "E", "Environ 37 % de E"], ok: 0, expl: "u<sub>C</sub>(t) = E (1 − e<sup>−t/τ</sup>), donc u<sub>C</sub>(τ) = E (1 − e<sup>−1</sup>) ≈ 0,63 E." },
+        { q: `Avec τ = ${fr(r.tau, 2)} s et R = 10,0 kΩ, calcule la capacité C du condensateur (en µF).`, num: C, unite: "µF", tol: .02, affiche: fr(C, 0), expl: `C = τ / R = ${fr(r.tau, 2)} / (10,0 × 10³) = ${sci(C * 1e-6)} F = ${fr(C, 0)} µF.` },
+        { q: "Au bout de combien de temps considère-t-on que le condensateur est chargé ?", opts: ["Environ 5τ (u<sub>C</sub> atteint 99 % de E)", "τ", "τ / 2", "Il n'est jamais chargé"], ok: 0, expl: "À t = 5τ, u<sub>C</sub> = E (1 − e<sup>−5</sup>) ≈ 0,99 E : on considère que le régime permanent est atteint." },
+        { q: "Pour que le plafonnier reste allumé deux fois plus longtemps, on peut…", opts: ["doubler la résistance R (ou la capacité C)", "doubler la tension E", "diviser R par deux", "enlever le condensateur"], ok: 0, expl: "La durée est proportionnelle à τ = R × C : doubler R ou C double τ. La tension E ne change pas τ." }
+      ];
+    }
+  };
+
+  /* ================= 10. Diffraction : le diamètre d'un cheveu ================= */
+  const diffraction = {
+    id: "diffraction-cheveu", titre: "Le diamètre d'un cheveu", emoji: "💇", domaine: "Physique", niveau: "Terminale",
+    resume: "Diffraction d'un laser par des fils calibrés : courbe d'étalonnage puis mesure du diamètre d'un cheveu.",
+    mission: "Mesurer la largeur de la tache centrale pour des fils calibrés et un cheveu, et en déduire le diamètre du cheveu.",
+    init: () => ({ lam: 650e-9, D: 2.00, ac: alea(55, 95, 1), fils: [50, 75, 100, 125, 150] }),
+    contexte: () => `<p>Un laboratoire de cosmétique veut mesurer l'effet d'un shampooing « épaississant » sur le diamètre des cheveux.</p><p>Tu dois éclairer des <b>fils calibrés</b> puis un <b>cheveu</b> avec un laser, mesurer la largeur L de la tache centrale de diffraction sur l'écran, et en déduire le diamètre a du cheveu.</p>`,
+    donnees: () => liste(["Laser rouge : λ = 650 nm (ne jamais regarder le faisceau, ni directement ni par réflexion)", "Distance fil–écran : D = 2,00 m", "Fils calibrés : a = 50, 75, 100, 125 et 150 µm", "Écart angulaire : θ = λ / a et, pour les petits angles, θ ≈ L / (2D)"]),
+    requis: ["laser", "fentes", "ecran", ["metre", "reglet"]],
+    securite: [],
+    acceptes: ["metre", "reglet", "banc_optique", "pied_coulisse"],
+    pieges: { lanterne: "la diffraction s'observe avec une lumière monochromatique et directive : c'est le rôle du laser.", lentille_cv: "inutile : on ne forme pas d'image, on observe une figure de diffraction.", prisme: "il disperse la lumière, il ne sert pas à mesurer une figure de diffraction.", reseau: "le sujet porte sur la diffraction par un fil, pas par un réseau." },
+    ordre: ["Placer le laser, le support du fil et l'écran, et mesurer D = 2,00 m", "Allumer le laser en orientant le faisceau vers le mur, jamais vers les yeux", "Placer un fil calibré et mesurer la largeur L de la tache centrale", "Recommencer pour les autres fils calibrés", "Tracer L = f(1/a) (courbe d'étalonnage)", "Placer le cheveu, mesurer L et en déduire son diamètre"],
+    astuces: ["Laser + fils + écran + de quoi mesurer : c'est tout !", "Sécurité laser : le faisceau ne doit jamais croiser les yeux de personne.", "Mesure L d'un bord sombre à l'autre de la tache centrale, en millimètres.", "Plus le fil est fin, plus la tache centrale est large : L est proportionnelle à 1/a."],
+    aide: {
+      materiel: ["Il faut une source de lumière monochromatique, les objets diffractants (fils calibrés et cheveu), un écran et de quoi mesurer.", "La liste : laser, fentes et fils de diffraction, écran, mètre ruban (ou réglet). Pas de blouse ici."],
+      protocole: ["On installe et on mesure D d'abord, puis on allume le laser en sécurité.", "On mesure d'abord les fils calibrés (pour l'étalonnage), le cheveu en dernier."],
+      manip: ["Choisis un fil, puis lis la largeur L de la tache centrale sur la règle (d'une extinction à l'autre) et écris-la dans le tableau.", "Mesure au moins 3 fils, puis le cheveu. La droite L = f(1/a) se trace toute seule.", "Pour le cheveu : a = 2λD / L, ou lis 1/a sur la droite d'étalonnage."],
+      questions: ["θ = λ / a et θ ≈ L / (2D), donc a = 2 λ D / L. Attention aux unités : λ en m, D en m, L en m."]
+    },
+    manip(z, ctx) {
+      const d = ctx.d; let obj = 50; const L = {}, vrai = a => 2 * d.lam * d.D / (a * 1e-6) * 1000;
+      z.innerHTML = `<div class="lb-diff">
+        <div class="lb-btns" role="radiogroup" aria-label="Objet diffractant">${d.fils.map(a => `<button type="button" class="lb-btn lb-btn-petit" role="radio" data-a="${a}">Fil ${a} µm</button>`).join("")}<button type="button" class="lb-btn lb-btn-petit" role="radio" data-a="c">💇 Cheveu</button></div>
+        <svg viewBox="0 0 440 120" class="lb-svg lb-ecran-laser" id="dE" role="img" aria-label="Figure de diffraction sur l'écran, avec une règle graduée en millimètres"></svg>
+        <div class="lb-ligne"><label for="dL">L mesurée pour <b id="dNom">le fil 50 µm</b> :</label><input id="dL" inputmode="decimal" size="5" placeholder="ex. 26"><span>mm</span><button type="button" class="lb-btn" id="dOk">✔ Écrire dans le tableau</button></div>
+        <div class="lb-diff-bas"><table class="lb-tab"><thead><tr><th>Objet</th><th>a (µm)</th><th>L (mm)</th></tr></thead><tbody id="dTab"></tbody></table>
+          <svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="dG" role="img" aria-label="Courbe d'étalonnage L en fonction de 1/a"></svg></div>
+        <div class="lb-ligne"><label for="dAc">Diamètre du cheveu :</label><input id="dAc" inputmode="decimal" size="5" placeholder="ex. 70"><span>µm</span><button type="button" class="lb-btn lb-btn-vert" id="dNote">📝 Noter</button></div></div>`;
+      const q = s => z.querySelector(s);
+      const ecran = () => {
+        const a = obj === "c" ? d.ac : obj, Lv = vrai(a), px = 6, cx = 220; let s = `<rect width="440" height="120" fill="#11151c"/>`;
+        for (let i = -210; i <= 210; i += 2) { const x = i / px / 1000, b = Math.PI * a * 1e-6 * x / (d.lam * d.D), I = b === 0 ? 1 : (Math.sin(b) / b) ** 2; s += `<rect x="${cx + i - 1}" y="18" width="2.2" height="54" fill="#ff2a2a" opacity="${Math.min(1, Math.sqrt(I) * 1.05).toFixed(3)}"/>`; }
+        s += `<rect x="10" y="84" width="420" height="30" fill="#ffe9a8"/>`;
+        for (let mm = -35; mm <= 35; mm++) { const x = cx + mm * px; s += `<line x1="${x}" x2="${x}" y1="84" y2="${mm % 10 ? (mm % 5 ? 89 : 93) : 97}" stroke="#7a5a12"/>`; if (mm % 10 === 0) s += `<text x="${x}" y="109" font-size="9" text-anchor="middle" fill="#7a5a12">${mm}</text>`; }
+        s += `<text x="426" y="109" font-size="9" text-anchor="end" fill="#7a5a12">mm</text>`;
+        q("#dE").innerHTML = s;
+        q("#dNom").textContent = obj === "c" ? "le cheveu" : `le fil ${obj} µm`;
+        z.querySelectorAll("[data-a]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.a === String(obj))));
+        return Lv;
+      };
+      const tab = () => {
+        q("#dTab").innerHTML = d.fils.concat(["c"]).filter(a => L[a] !== undefined).map(a => `<tr><td>${a === "c" ? "Cheveu" : "Fil"}</td><td>${a === "c" ? "?" : a}</td><td>${fr(L[a], 1)}</td></tr>`).join("") || `<tr><td colspan="3" class="lb-petit">Aucune mesure</td></tr>`;
+        const P = d.fils.filter(a => L[a] !== undefined).map(a => [1000 / a, L[a]]);
+        const k = P.length >= 2 ? P.reduce((s, p) => s + p[0] * p[1], 0) / P.reduce((s, p) => s + p[0] * p[0], 0) : null;
+        graphe(q("#dG"), { xmax: 25, ymax: 60, pasX: 5, pasY: 10, xl: "1/a (mm⁻¹)", yl: "L (mm)", pts: P,
+          apres: (X, Y) => (k ? `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(Math.min(25, 60 / k))}" y2="${Y(Math.min(60, 25 * k))}" stroke="#2e7d32" stroke-width="1.8"/><text x="322" y="30" font-size="10" fill="#2e7d32" text-anchor="end">L = ${fr(k, 2)} × (1/a)</text>` : "") + (k && L.c !== undefined ? `<line x1="44" x2="${X(L.c / k)}" y1="${Y(L.c)}" y2="${Y(L.c)}" stroke="#d0247a" stroke-dasharray="4 3"/><line x1="${X(L.c / k)}" x2="${X(L.c / k)}" y1="${Y(L.c)}" y2="186" stroke="#d0247a" stroke-dasharray="4 3"/>` : "") });
+      };
+      z.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { obj = b.dataset.a === "c" ? "c" : +b.dataset.a; ecran(); q("#dL").value = L[obj] !== undefined ? fr(L[obj], 1) : ""; ctx.son("clic"); });
+      q("#dOk").onclick = () => { const x = ctx.lireNombre(q("#dL").value); if (isNaN(x) || x <= 0) { ctx.msg("Écris la largeur L lue sur la règle, en mm.", "ko"); return; } L[obj] = x; tab(); ctx.son("clic"); ctx.msg(`L = ${fr(x, 1)} mm pour ${obj === "c" ? "le cheveu" : "le fil de " + obj + " µm"}.`, ""); };
+      q("#dNote").onclick = () => {
+        const ac = ctx.lireNombre(q("#dAc").value), nf = d.fils.filter(a => L[a] !== undefined).length;
+        if (nf < 3) { ctx.msg("Mesure au moins 3 fils calibrés pour tracer la courbe d'étalonnage.", "ko"); return; }
+        if (L.c === undefined) { ctx.msg("Mesure aussi la tache du cheveu.", "ko"); return; }
+        if (isNaN(ac)) { ctx.msg("Écris le diamètre du cheveu que tu trouves.", "ko"); return; }
+        ctx.noter({ L: Object.assign({}, L), ac, nf }, [`${nf} fils calibrés mesurés`, `Cheveu : L = ${fr(L.c, 1)} mm`, `Diamètre du cheveu : a = ${fr(ac, 0)} µm`]);
+        ctx.msg("Résultat noté : appelle le prof !", "ok");
+      };
+      ecran(); tab();
+    },
+    verifier(r, d) {
+      const vrai = a => 2 * d.lam * d.D / (a * 1e-6) * 1000;
+      for (const a of d.fils) if (r.L[a] !== undefined && Math.abs(r.L[a] - vrai(a)) / vrai(a) > .09) return { ok: false, msg: `Pour le fil de ${a} µm, la largeur ${fr(r.L[a], 1)} mm ne correspond pas à la tache centrale : mesure d'une extinction (zone sombre) à l'autre, autour du centre.` };
+      if (Math.abs(r.L.c - vrai(d.ac)) / vrai(d.ac) > .09) return { ok: false, msg: "Ta mesure de la tache du cheveu est imprécise : remesure d'une extinction à l'autre." };
+      if (Math.abs(r.ac - d.ac) / d.ac > .1) return { ok: false, msg: `Un diamètre de ${fr(r.ac, 0)} µm n'est pas cohérent avec ta mesure de L : utilise ta droite d'étalonnage (ou a = 2λD / L).` };
+      return { ok: true, msg: "Mesures cohérentes avec la courbe d'étalonnage." };
+    },
+    questions(r, d) {
+      const a = 2 * d.lam * d.D / (r.L.c / 1000) * 1e6;
+      return [
+        { q: "Quelle relation donne l'écart angulaire θ de la tache centrale ?", opts: ["θ = λ / a", "θ = a / λ", "θ = λ × a", "θ = L × D"], ok: 0, expl: "θ = λ / a (θ en rad, λ et a en m) : plus l'objet est fin, plus la diffraction est importante." },
+        { q: `Avec ta mesure (L = ${fr(r.L.c, 1)} mm), calcule le diamètre du cheveu à partir de a = 2λD / L.`, num: a, unite: "µm", tol: .03, affiche: fr(a, 0), expl: `a = 2 × 650 × 10⁻⁹ × 2,00 / (${fr(r.L.c, 1)} × 10⁻³) = ${fr(a, 0)} × 10⁻⁶ m = ${fr(a, 0)} µm.` },
+        { q: "Si on éloigne l'écran (D plus grand), la tache centrale…", opts: ["s'élargit (L est proportionnelle à D)", "rétrécit", "ne change pas", "disparaît"], ok: 0, expl: "L = 2 D θ = 2 λ D / a : L est proportionnelle à D. Éloigner l'écran rend la mesure plus précise." },
+        { q: "Pourquoi utilise-t-on un laser plutôt qu'une lampe ordinaire ?", opts: ["Sa lumière est monochromatique et très directive", "Il chauffe le fil", "Il éclaire plus de couleurs", "Il ne présente aucun danger"], ok: 0, expl: "La figure de diffraction n'est nette qu'avec une lumière monochromatique et un faisceau étroit. Le laser reste dangereux pour les yeux !" }
+      ];
+    }
+  };
+
+  return [titrage, dilution, spectro, ultrasons, lentille, titragePH, titrageCond, cinetique, rc, diffraction];
 })();

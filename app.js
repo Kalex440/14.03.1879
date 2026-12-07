@@ -241,7 +241,7 @@
     const bt = main.querySelector("#ajout"); if (bt) bt.onclick = () => formAjout(m);
   }
 
-  const LABO_INVIT = `<a class="lb-invit" href="#labo"><span class="lb-invit-ic" aria-hidden="true">🧪</span><span><b>Labo virtuel ECE : entraîne-toi à manipuler !</b><span class="note">Un prof animal te donne un sujet, chrono de 60 minutes, matériel à choisir, manip simulée et feu vert du prof.</span></span></a>`;
+  const LABO_INVIT = `<a class="lb-invit" href="#labo"><span class="lb-invit-ic" aria-hidden="true">🧪</span><span><b>Labo virtuel ECE : entraîne-toi à manipuler !</b><span class="note">10 TP simulés avec chrono de 60 minutes et feu vert du prof, et la banque des sujets officiels 2023 → 2026.</span></span></a>`;
   /* page d'une matière découpée en modules : une carte par module (thème) */
   async function pageModules(m, mods) {
     const infos = await Promise.all(mods.map(async x => {

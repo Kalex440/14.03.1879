@@ -114,6 +114,7 @@ window.Labo = (function () {
   function page(main, cid, outils) {
     A = outils || {};
     arreterChrono();
+    if (cid === "banque") return banque(main);
     const sj = cid && window.LaboSujets && LaboSujets.find(x => x.id === cid);
     if (sj) return seance(main, sj);
     return accueil(main);
@@ -136,7 +137,7 @@ window.Labo = (function () {
             <span class="lb-tags"><span class="lb-tag ${s.domaine === "Chimie" ? "ch" : "ph"}">${esc(s.domaine)}</span> <span class="lb-tag">${esc(s.niveau)}</span></span>
             <b>${esc(s.titre)}</b><span class="lb-petit">${esc(s.resume)}</span>
             <span class="lb-sujet-bas">${b ? `${etoiles(b.etoiles)} meilleure note : ${fr(b.best, 1).replace(/,0$/, "")}/20` : "Pas encore tenté"}</span></a>`; }).join("")}</div>
-        <p><button class="lb-btn lb-btn-or" id="lbHasard" type="button">🎲 Sujet surprise (comme le jour de l'épreuve)</button></p>
+        <p class="lb-btns"><button class="lb-btn lb-btn-or" id="lbHasard" type="button">🎲 Sujet surprise (comme le jour de l'épreuve)</button><a class="lb-btn lb-btn-violet" href="#labo/banque">📚 Banque des sujets ECE 2023 → 2026${window.LaboBanque ? ` (${LaboBanque.SUJETS.length})` : ""}</a></p>
         <div class="lb-carte lb-regles"><h2>Comment c'est noté ?</h2><ul>
           <li>🧰 <b>Matériel</b> : 5 pts (moins si tu dois t'y reprendre)</li><li>📋 <b>Protocole dans l'ordre</b> : 3 pts</li>
           <li>🔬 <b>Manipulation</b> : 4 pts si le prof valide tes résultats au premier appel</li><li>❓ <b>Questions</b> : 8 pts</li>
@@ -146,6 +147,45 @@ window.Labo = (function () {
       </div>`;
     main.querySelector("#lbHasard").onclick = () => { const s = SJ[Math.floor(Math.random() * SJ.length)]; location.hash = "#labo/" + s.id; };
     main.querySelector("#lbSon").onclick = e => { LSset("labo:son", !LSget("labo:son", true)); e.target.textContent = LSget("labo:son", true) ? "🔊 Sons activés" : "🔇 Sons coupés"; };
+  }
+
+  /* ---------- la banque des sujets officiels (2023 → 2026), avec liens et entraînement ---------- */
+  function banque(main) {
+    S = null;
+    const B = window.LaboBanque, SJ = window.LaboSujets || [];
+    if (!B) { main.innerHTML = `<div class="lb-carte">La banque des sujets n'a pas pu être chargée.</div>`; return; }
+    const nomSim = id => { const s = SJ.find(x => x.id === id); return s ? s.titre : ""; };
+    const f = LSget("labo:filtres", { an: "", dom: "", sim: "", txt: "" });
+    main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["Labo virtuel ECE", "#labo"], ["Banque des sujets", ""]]) : ""}
+      <div class="lb-accueil">
+        <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 100)}</span><div><h1>📚 Banque des sujets ECE</h1>
+          <p>Tous les sujets d'ECE de physique-chimie de <b>2023 à 2026</b> (banque nationale du ministère). Pour chacun : le <b>sujet en PDF</b>, le <b>corrigé en vidéo</b> quand il existe, et un bouton <b>🧪 S'entraîner</b> qui ouvre la manip simulée la plus proche dans le labo.</p>
+          <p class="lb-petit">Sujets et corrigés hébergés par e-profs (eprofs.fr). Le jour de l'épreuve, les valeurs peuvent différer de celles des corrigés.</p></div></div>
+        <div class="lb-carte lb-filtres">
+          <label>Année <select id="bAn"><option value="">Toutes</option>${B.ANNEES.map(a => `<option ${String(a) === f.an ? "selected" : ""}>${a}</option>`).join("")}</select></label>
+          <label>Domaine <select id="bDom"><option value="">Tous</option><option value="C" ${f.dom === "C" ? "selected" : ""}>Chimie</option><option value="P" ${f.dom === "P" ? "selected" : ""}>Physique</option></select></label>
+          <label>Manip <select id="bSim"><option value="">Toutes</option><option value="oui" ${f.sim === "oui" ? "selected" : ""}>Avec entraînement dans le labo</option>${SJ.map(s => `<option value="${s.id}" ${f.sim === s.id ? "selected" : ""}>${esc(s.titre)}</option>`).join("")}</select></label>
+          <label class="lb-filtre-txt">Recherche <input id="bTxt" value="${esc(f.txt)}" placeholder="titrage, lentille, n° 42…" autocomplete="off"></label>
+        </div>
+        <p class="lb-petit" id="bNb" aria-live="polite"></p>
+        <div class="lb-banque" id="bListe"></div>
+      </div>`;
+    const q = s => main.querySelector(s);
+    const liste = () => {
+      const F = { an: q("#bAn").value, dom: q("#bDom").value, sim: q("#bSim").value, txt: q("#bTxt").value };
+      LSset("labo:filtres", F);
+      const t = sans(F.txt.trim()), L = B.SUJETS.filter(x => (!F.an || String(x.an) === F.an) && (!F.dom || x.dom.includes(F.dom)) && (!F.sim || (F.sim === "oui" ? x.simu : x.simu === F.sim))
+        && (!t || sans(x.titre + " " + x.manips + " pc " + x.n + " pc" + x.n + " " + x.an).includes(t)));
+      q("#bNb").textContent = `${L.length} sujet${L.length > 1 ? "s" : ""}${L.length ? ` · ${L.filter(x => x.simu).length} avec entraînement dans le labo` : ""}`;
+      q("#bListe").innerHTML = L.slice(0, 400).map(x => `<article class="lb-bq">
+        <div class="lb-bq-tete"><span class="lb-tag">${x.an}</span><span class="lb-tag">PC ${esc(x.n)}</span><span class="lb-tag ${x.dom === "P" ? "ph" : "ch"}">${x.dom === "P" ? "Physique" : x.dom === "C" ? "Chimie" : "Physique-chimie"}</span></div>
+        <b>${esc(x.titre)}</b><span class="lb-petit">${esc(x.manips)}</span>
+        <div class="lb-bq-liens">${x.pdf ? `<a href="${esc(x.pdf)}" target="_blank" rel="noopener">📄 Sujet (PDF)</a>` : ""}<a href="${esc(x.video || x.page)}" target="_blank" rel="noopener">${x.video ? "🎬 Corrigé vidéo" : "🎬 Corrigé sur e-profs"}</a>
+          ${x.simu ? `<a class="lb-bq-sim" href="#labo/${x.simu}" title="Manip simulée : ${esc(nomSim(x.simu))}">🧪 S'entraîner</a>` : ""}</div></article>`).join("") || `<p class="lb-carte">Aucun sujet ne correspond. Essaie un autre mot-clé.</p>`;
+    };
+    ["#bAn", "#bDom", "#bSim"].forEach(s => q(s).onchange = liste);
+    q("#bTxt").oninput = liste;
+    liste();
   }
 
   /* ---------- une séance de TP ---------- */

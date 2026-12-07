@@ -1,5 +1,6 @@
 # Journal des nouveautés (affiché sur l'accueil)
 # Une ligne par nouveauté : - AAAA-MM-JJ · texte (le plus récent peut être en haut ou en bas)
+- 2026-12-07 · 📚 **Banque des sujets ECE 2023 → 2026** dans le Labo : tous les sujets officiels avec PDF et corrigé vidéo, et 5 nouvelles manips à simuler (titrages pH-métrique et conductimétrique, cinétique, condensateur, diffraction).
 - 2026-12-07 · 🧪 **Labo virtuel ECE** : un prof animal te donne un sujet, 60 minutes comme le jour de l'épreuve, manip simulée et feu vert du prof avant les questions (menu Physique-Chimie).
 - 2026-12-06 · 🌶️ **Défi de la semaine** : un problème pimenté chaque lundi, le plus rapide de la classe gagne !
 - 2026-12-06 · 📝 Une **fiche condensée** dans chaque chapitre, à imprimer pour la veille d'un contrôle.

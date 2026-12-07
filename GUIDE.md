@@ -307,15 +307,17 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 
 Adresse : `#labo` (une carte y mène depuis la page Physique-Chimie et depuis le module ECE). L'élève choisit son prof animal, puis un sujet :
 
-1. Le prof donne le sujet, le **chrono de 60 minutes** démarre pour tout le TP, comme le jour de l'épreuve (à 0 il passe en rouge sans rien bloquer : l'élève peut finir mais perd 1 point).
+1. Le prof (Pr Bambou, le panda) donne le sujet, le **chrono de 60 minutes** démarre pour tout le TP, comme le jour de l'épreuve (à 0 il passe en rouge sans rien bloquer : l'élève peut finir mais perd 1 point).
 2. **Préparer son matériel** : l'élève prend ce qu'il faut dans « Matériel disponible » (toute la liste de la salle de TP, par catégories). Le site signale le matériel piège, ce qui manque et la sécurité.
 3. **Réaliser la manipulation** : remettre le protocole dans l'ordre, puis la manip simulée (burette, fiole jaugée, spectrophotomètre, oscilloscope, banc d'optique). Les mesures ont un peu de « bruit », comme en vrai, et changent à chaque essai.
 4. **Appeler le prof** : il vérifie que les résultats sont plausibles et donne le feu vert pour les questions.
 5. **Questions** calculées avec les mesures de l'élève, puis une note sur 20 (matériel 5 · protocole 3 · manip 4 · questions 8 ; −1 pt si les 60 minutes sont dépassées), des étoiles et de l'XP.
 
+**📚 Banque des sujets** (`#labo/banque`) : les sujets officiels d'ECE de 2023 à 2026 (environ 330), avec filtres par année, domaine et manip, le lien vers le sujet PDF et le corrigé vidéo d'e-profs, et un bouton « 🧪 S'entraîner » vers la manip simulée la plus proche. Les données sont dans `labo/banque.js` (une ligne par sujet : pour ajouter la session 2027, demande à Claude).
+
 **Pr Minou**, le chat du labo, répond aux questions de l'élève (boutons ou mots-clés, sans IA) : 2 coups de main gratuits, puis −0,25 pt chacun.
 
-Les 5 sujets (titrage du vinaigre, dilution, étalonnage au spectrophotomètre, célérité des ultrasons, distance focale d'une lentille) sont dans `labo/sujets.js` ; le fonctionnement est dans `labo/labo.js` et le style dans `labo/labo.css`. Pour un nouveau sujet (pile, chimie organique, RC…), demande à Claude : chaque sujet a sa propre manip simulée. Les meilleures notes restent sur l'appareil de l'élève et comptent dans son XP.
+Les 10 sujets simulés (titrage colorimétrique du vinaigre, dilution, étalonnage au spectrophotomètre, célérité des ultrasons, distance focale d'une lentille, titrage pH-métrique, titrage conductimétrique, suivi cinétique, charge d'un condensateur RC, diffraction par un cheveu) sont dans `labo/sujets.js` ; le fonctionnement est dans `labo/labo.js` et le style dans `labo/labo.css`. Pour un nouveau sujet (pile, chimie organique, RC…), demande à Claude : chaque sujet a sa propre manip simulée. Les meilleures notes restent sur l'appareil de l'élève et comptent dans son XP.
 
 ## Appli installable et hors ligne
 
