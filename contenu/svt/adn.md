@@ -212,6 +212,192 @@ Correction :
 - la digestion
 > Un gène transféré dans un autre organisme peut y être lu et exprimé.
 
+? Chez les eucaryotes, les chromosomes se trouvent :
++ dans le noyau
+- dans le cytoplasme seulement
+- dans la membrane
+> Les eucaryotes ont un noyau.
+
+? Une cellule humaine (non reproductrice) contient :
++ 46 chromosomes
+- 23 chromosomes
+- 92 chromosomes
+> Soit 23 paires.
+
+? ADN signifie :
++ acide désoxyribonucléique
+- acide double nucléaire
+- azote de noyau
+> C'est le nom de la molécule.
+
+? La molécule d'ADN a la forme :
++ d'une double hélice
+- d'un simple anneau
+- d'une sphère
+> Deux brins enroulés.
+
+? Chaque brin d'ADN est une suite de :
++ nucléotides
+- acides aminés
+- glucides simples
+> Chaque nucléotide porte une base.
+
+? Les quatre bases de l'ADN sont :
++ A, T, C, G
+- A, U, C, G
+- A, B, C, D
+> U (uracile) est dans l'ARN, pas dans l'ADN.
+
+? La base complémentaire de A est :
++ T
+- C
+- G
+> A s'associe avec T.
+
+? La base complémentaire de G est :
++ C
+- A
+- T
+> G s'associe avec C.
+
+? Le brin complémentaire de ATGC est :
++ TACG
+- ATGC
+- GCAT
+> On remplace A↔T et C↔G.
+
+? Le brin complémentaire de GGTA est :
++ CCAT
+- GGTA
+- TTGC
+> G→C, G→C, T→A, A→T.
+
+? Si un ADN contient 30 % de A, il contient :
++ 30 % de T
+- 20 % de T
+- 70 % de T
+> A = T par complémentarité.
+
+? Si un ADN contient 30 % de A, il contient en C :
++ 20 %
+- 30 %
+- 40 %
+> A + T = 60 %, donc C + G = 40 %, soit 20 % chacun.
+
+? Un gène est :
++ une portion d'ADN qui porte l'information d'un caractère
+- un chromosome entier
+- une protéine
+> Exemple : le gène du groupe sanguin.
+
+? Les allèles d'un gène diffèrent par :
++ leur séquence de nucléotides
+- leur nombre de brins
+- leur forme en hélice
+> Ils sont apparus par mutations.
+
+? Une mutation est :
++ une modification de la séquence de l'ADN
+- un changement de chromosome entier toujours
+- une maladie forcément
+> Elle peut créer un nouvel allèle.
+
+? Deux allèles d'un même gène occupent :
++ la même place sur le chromosome
+- des chromosomes différents au hasard
+- le cytoplasme
+> Le même locus.
+
+? Le groupe sanguin A, B ou O dépend :
++ des allèles d'un gène
+- du nombre de chromosomes
+- de l'alimentation
+> Plusieurs allèles d'un même gène.
+
+? L'ADN est construit avec les mêmes 4 bases :
++ chez tous les êtres vivants
+- seulement chez l'humain
+- seulement chez les bactéries
+> C'est l'universalité de l'ADN.
+
+? L'universalité de l'ADN est un argument en faveur :
++ d'une origine commune des êtres vivants
+- d'une origine différente pour chaque espèce
+- de l'absence d'évolution
+> Tous partagent la même molécule.
+
+? La transgenèse consiste à :
++ transférer un gène d'une espèce dans une autre
+- changer de groupe sanguin
+- fabriquer de l'ADN sans bases
+> Possible grâce à l'universalité de l'ADN.
+
+? Une bactérie peut produire de l'insuline humaine car :
++ elle peut exprimer un gène humain
+- elle possède un pancréas
+- elle mange de l'insuline
+> Le gène humain est « lu » par la bactérie.
+
+? Les animaux, végétaux et champignons sont des :
++ eucaryotes
+- bactéries
+- virus
+> Leurs cellules ont un noyau.
+
+? Les chromosomes sont formés :
++ d'ADN
+- de glycogène
+- d'actine
+> L'ADN y est condensé.
+
+? Les deux brins d'ADN sont :
++ complémentaires
+- identiques
+- sans lien
+> A face à T, C face à G.
+
+? Un moyen mnémotechnique du cours pour la complémentarité :
++ « Animal Territorial, Chat Gourmand »
+- « Actine Tire Calcium »
+- « Glucose Contre Tout »
+> A-T, C-G.
+
+? Combien de paires de chromosomes chez l'humain ?
++ 23
+- 46
+- 12
+> 46 chromosomes = 23 paires.
+
+? Dans un ADN double brin, la quantité de C est égale à celle de :
++ G
+- A
+- T
+> Par complémentarité.
+
+? Une séquence de 12 nucléotides sur un brin a un brin complémentaire de :
++ 12 nucléotides
+- 6 nucléotides
+- 24 nucléotides
+> Une base face à chaque base.
+
+? Deux personnes du même groupe sanguin ont :
++ des allèles qui donnent le même caractère
+- exactement le même ADN
+- aucun gène commun
+> Le reste de leur ADN diffère.
+
+? L'information génétique est portée par :
++ l'enchaînement des nucléotides
+- la taille de la cellule
+- la quantité d'eau
+> C'est la séquence qui compte.
+
+? L'ADN d'une bactérie et celui d'un humain :
++ utilisent les mêmes 4 bases
+- n'ont rien en commun
+- ont des bases différentes
+> Universalité.
+
 ## Flashcards
 
 ADN :: Acide désoxyribonucléique, molécule en double hélice qui porte l'information génétique

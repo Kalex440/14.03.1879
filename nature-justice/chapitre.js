@@ -41,15 +41,37 @@ var CHAP = (function () {
   cours.forEach(l => { terms(l).forEach(w => add(w, clean(l).replace(/^[-> 💡]+/, "").slice(0, 230))); });
   out.flash.forEach(f => add(f.f, f.b));
   out.mots = mots.slice(0, 14);
-  const cartes = [];
-  parts.forEach(p => {
+  /* Cartes mentales : chaque section du cours donne une ou deux branches (notions en gras).
+     On vise au moins 3 cartes de 3 à 5 branches ; si le cours est court, branches de 2 notions puis cartes de 2 branches. */
+  const branches = taille => parts.map(p => {
     const br = [];
-    p.secs.forEach(s => {
+    p.secs.filter(s => !/^(Sujets? de bac|Pour la dissertation)/i.test(s.nom)).forEach(s => {
       const lt = s.lines.flatMap(l => terms(l).map(t => ({ t, l }))), u = [];
-      lt.forEach(x => { if (!u.some(y => y.t === x.t) && u.length < 3) u.push(x); });
-      if (u.length >= 2) br.push({ nom: s.nom.slice(0, 40), f: u.map((x, i) => { const sen = clean(x.l.replace("**" + x.t + "**", "…")).replace(/^[-> 💡]+/, ""); const at = Math.max(0, sen.indexOf("…")); const a = sen.length > 70 ? sen.slice(Math.max(0, at - 30), at + 40).trim() : sen; return { a, r: x.t, b: i < 2 ? 1 : 0 }; }) });
+      lt.forEach(x => { if (!u.some(y => y.t === x.t) && u.length < 6) u.push(x); });
+      const lots = []; for (let i = 0; i < u.length; i += taille) lots.push(u.slice(i, i + taille));
+      if (lots.length > 1 && lots[lots.length - 1].length < 2) lots[lots.length - 2].push(...lots.pop());
+      lots.forEach((u, li) => { if (u.length >= 2) br.push({ sec: s.nom, nom: s.nom.slice(0, li ? 32 : 40) + (li ? " (suite)" : ""), f: u.map((x, i) => { const sen = clean(x.l.replace("**" + x.t + "**", "…")).replace(/^[-> 💡]+/, ""); const at = Math.max(0, sen.indexOf("…")); const a = sen.length > 70 ? sen.slice(Math.max(0, at - 30), at + 40).trim() : sen; return { a, r: x.t, b: i < 2 ? 1 : 0 }; }) }); });
     });
-    if (br.length >= 3) cartes.push({ id: "c" + (cartes.length + 1), titre: p.titre, centre: p.titre.toUpperCase(), temps: 150, branches: br.slice(0, 5), pieges: ["logos", "raison", "essence"] });
+    return { titre: p.titre, br };
+  }).filter(g => g.br.length);
+  const repartir = (gs, min) => {
+    /* petites parties regroupées avec la suivante */
+    const pg = []; gs.forEach(g => { const d = pg[pg.length - 1]; if (d && d.br.length < min) d.br.push(...g.br); else pg.push({ titre: g.titre, br: [...g.br] }); });
+    if (pg.length > 1 && pg[pg.length - 1].br.length < min) { const d = pg.pop(); pg[pg.length - 1].br.push(...d.br); }
+    const ok = pg.filter(g => g.br.length >= min); if (!ok.length) return [];
+    const k = ok.map(g => Math.ceil(g.br.length / 5));
+    for (;;) { if (k.reduce((s, x) => s + x, 0) >= 3) break; let best = -1; ok.forEach((g, i) => { if (Math.floor(g.br.length / (k[i] + 1)) >= min && (best < 0 || g.br.length / (k[i] + 1) > ok[best].br.length / (k[best] + 1))) best = i; }); if (best < 0) break; k[best]++; }
+    return ok.flatMap((g, i) => { const n = g.br.length, out2 = []; let d = 0; for (let j = 0; j < k[i]; j++) { const f = Math.round((j + 1) * n / k[i]); out2.push({ titre: g.titre, br: g.br.slice(d, f), part: [j + 1, k[i]] }); d = f; } return out2; });
+  };
+  let grands = repartir(branches(3), 3);
+  if (grands.length < 3) { const g2 = repartir(branches(2), 3); if (g2.length > grands.length) grands = g2; }
+  if (grands.length < 3) { const g3 = repartir(branches(2), 2); if (g3.length > grands.length) grands = g3; }
+  const tousMots = grands.flatMap(g => g.br.flatMap(b => b.f.map(f => f.r)));
+  const cartes = grands.map((g, i) => {
+    const siens = g.br.flatMap(b => b.f.map(f => f.r));
+    let pieges = [...new Set(tousMots.filter(w => !siens.includes(w)))].sort(() => Math.random() - .5).slice(0, 3);
+    if (pieges.length < 3) pieges = pieges.concat(["logos", "raison", "essence"]).slice(0, 3);
+    return { id: "c" + (i + 1), titre: g.part[1] > 1 ? (() => { const court = x => x.replace(/^Introduction\s*:\s*/, "").replace(/\s*[:(].*$/, ""), noms = [...new Set(g.br.map(b => court(b.sec)))].map(x => x.length > 34 ? x.slice(0, 34).replace(/\s+\S*$/, "") + "…" : x); const s = noms.slice(0, 2).join(" · ") + (noms.length > 2 && !noms[1].endsWith("…") ? "…" : ""); return s.charAt(0).toUpperCase() + s.slice(1); })() : g.titre, centre: g.titre.toUpperCase(), temps: 30 * g.br.length, branches: g.br, pieges };
   });
   out.cartes = cartes;
   const swap = (arr, nv) => { arr.length = 0; nv.forEach(x => arr.push(x)); };

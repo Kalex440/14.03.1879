@@ -208,6 +208,24 @@ Un prof animal (6 au choix) présente le cours devant une salle de 10 tables, av
 - L'hôte (celui qui ouvre la salle) doit garder la page ouverte : s'il la quitte, le cours se termine.
 - Pour ajouter un PDF de façon durable, le plus simple reste de l'ouvrir depuis ton ordinateur au moment du cours.
 
+## 3 quater. Modules, fiches TP et animations (SVT)
+
+**Modules (un thème = un module).** Dans `chapitres.txt`, une ligne qui commence par `==` ouvre un module ; les chapitres écrits dessous en font partie :
+
+```
+== corps-humain | Thème 1 · Corps humain et santé | 🫀 | Système nerveux, muscle, glycémie, stress
+mouvement-systeme-nerveux
+glycemie
+== terre-vie | Thème 2 · La Terre, la vie… | 🌍 | Le temps et les roches
+temps-roches
+```
+
+La page de la matière affiche alors une carte par module. Sans ligne `==`, rien ne change (maths, physique, philo).
+
+**Fiches TP.** Une partie `## TP` dans le chapitre, une fiche par `### Titre du TP`, avec des lignes `Type :`, `Durée :`, `Problème :`, `Objectif :`, puis des sous-parties `#### Matériel` (liste à cocher), `#### Étapes` (liste numérotée, mode « une étape à la fois »), `#### Pièges à éviter`, `#### Correction` (cachée), `#### Sujets similaires` (un `##### Sujet` chacun, avec une ligne `Pistes :` cachée). Un bouton imprime la fiche seule.
+
+**Animations.** Une ligne `<div data-anim="nom"></div>` dans le cours ou dans une partie `## Animations`. Noms disponibles : `arc-reflexe`, `potentiel-action`, `synapse`, `sommation`, `sarcomere`, `voies-atp`, `glycemie`, `stress`, `chronologie-relative`, `radioactivite`, `isochrone` (code dans `svt/svt.js`).
+
 ## 4. Ajouter une image
 
 1. Dans `contenu/images/`, clique sur **Add file → Upload files** et dépose ton image (nom en minuscules, sans espace : `cellule.png`). Garde-la légère (moins de 300 Ko si possible).
