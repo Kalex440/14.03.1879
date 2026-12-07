@@ -311,3 +311,8 @@
 .lb-bq-liens a{font-size:13px;font-weight:800;text-decoration:none;background:#fff;border:1.5px solid #d9c3a0;border-radius:99px;padding:3px 10px;color:#3b2a1a}
 .lb-bq-liens a:hover{background:#fff6e5}
 .lb-bq-liens .lb-bq-sim{background:#3f9b4a;border-color:#2f7a38;color:#fff}
+
+/* Doseur − / + de la burette (titrage colorimétrique) */
+.lb-dose{display:flex;align-items:center;gap:10px;margin:8px 0}
+.lb-dose-b{width:46px;min-height:46px;padding:0;font-size:24px;line-height:1}
+.lb-dose-v{min-width:96px;text-align:center;font:700 20px/1.2 "Nunito",sans-serif;color:#3b2a1a;background:#fbf3e4;border:2px solid #d9c3a0;border-radius:12px;padding:8px 10px}

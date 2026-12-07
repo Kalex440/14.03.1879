@@ -63,7 +63,9 @@ window.LaboSujets = (function () {
         </svg></div>
         <div class="lb-manip-r">
           <div class="lb-lecture">Volume de soude versé<br><b id="tV">0,00 mL</b></div>
-          <div class="lb-btns">${bt("t1", "Verser 1 mL")}${bt("t05", "Verser 0,5 mL")}${bt("tg", "💧 1 goutte (0,05 mL)")}</div>
+          <p class="lb-petit">Règle la quantité à verser avec <b>−</b> et <b>+</b>, puis ouvre le robinet.</p>
+          <div class="lb-dose"><button type="button" class="lb-btn lb-dose-b" id="tMoins" aria-label="Diminuer la quantité à verser">−</button><span class="lb-dose-v" id="tDose" aria-live="polite">1,00 mL</span><button type="button" class="lb-btn lb-dose-b" id="tPlus" aria-label="Augmenter la quantité à verser">+</button></div>
+          <div class="lb-btns">${bt("tVerse", "🚰 Verser 1,00 mL", "lb-btn-violet")}${bt("tg", "💧 1 goutte (0,05 mL)")}</div>
           <div class="lb-btns">${bt("tNote", "📝 Noter le volume", "lb-btn-vert")}${bt("tRe", "🔁 Nouvel essai", "lb-btn-clair")}</div>
           <p class="lb-petit">Essai n° <b id="tEs">1</b> · Burette de 25 mL · L'agitation est en marche.</p></div>`;
       const q = s => z.querySelector(s);
@@ -81,7 +83,12 @@ window.LaboSujets = (function () {
         maj(proche);
         ctx.msg(V >= d.Veq ? (V - d.Veq < .16 ? "La solution est rose pâle et la couleur reste…" : "La solution est rose fuchsia.") : proche ? "Une teinte rose apparaît… puis disparaît avec l'agitation." : "", "");
       };
-      q("#t1").onclick = () => verse(1); q("#t05").onclick = () => verse(.5); q("#tg").onclick = () => verse(.05);
+      const doses = [.05, .1, .2, .5, 1, 2, 5]; let iDose = 4;
+      const majDose = () => { const v = doses[iDose]; q("#tDose").textContent = ctx.fr(v) + " mL"; q("#tVerse").textContent = `🚰 Verser ${ctx.fr(v)} mL`; q("#tMoins").disabled = iDose === 0; q("#tPlus").disabled = iDose === doses.length - 1; };
+      q("#tMoins").onclick = () => { if (iDose > 0) { iDose--; majDose(); } };
+      q("#tPlus").onclick = () => { if (iDose < doses.length - 1) { iDose++; majDose(); } };
+      q("#tVerse").onclick = () => verse(doses[iDose]); q("#tg").onclick = () => verse(.05);
+      majDose();
       q("#tNote").onclick = () => { if (!V) { ctx.msg("Verse d'abord de la soude !", "ko"); return; } ctx.noter({ V, essai }, [`Essai ${essai} : V<sub>E</sub> = ${ctx.fr(V)} mL`]); ctx.msg(`V<sub>E</sub> = ${ctx.fr(V)} mL est noté. Appelle le prof pour qu'il vérifie !`, "ok"); };
       q("#tRe").onclick = () => { V = 0; essai++; q("#tEs").textContent = essai; maj(false); ctx.noter(null); ctx.msg("Nouvelle prise d'essai de 10,0 mL, burette remplie et remise à zéro.", ""); };
     },
