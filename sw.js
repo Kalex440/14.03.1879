@@ -108,7 +108,9 @@ self.addEventListener("message", e => {
 /* Réseau d'abord (avec délai), sinon copie */
 async function reseauDabord(req, nomCache, ignoreSearch) {
   const cache = await caches.open(nomCache);
-  const reseau = fetch(req).then(r => { if (r.ok) cache.put(req, r.clone()); return r; });
+  /* pages : on redemande toujours au serveur (sinon le navigateur peut resservir une ancienne page pendant 10 min) */
+  const demande = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req);
+  const reseau = demande.then(r => { if (r.ok) cache.put(req, r.clone()); return r; });
   const delai = new Promise(res => setTimeout(res, DELAI_RESEAU));
   try {
     const r = await Promise.race([reseau, delai.then(() => { throw 0; })]);
