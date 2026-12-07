@@ -24,6 +24,99 @@ window.LaboSujets = (function () {
   const liste = L => `<ul>${L.map(x => `<li>${x}</li>`).join("")}</ul>`;
   const bt = (id, txt, cls = "") => `<button type="button" class="lb-btn ${cls}" id="${id}">${txt}</button>`;
 
+
+  /* ================= 0. Préparer une solution S (prélever à la pipette jaugée) — façon mini-jeu ================= */
+  const prelevement = {
+    id: "prelevement", titre: "Préparer une solution S", emoji: "🧪", domaine: "Chimie", niveau: "Seconde",
+    resume: "Prélever pile 10,0 mL à la pipette jaugée (maintiens pour aspirer !), verser, agiter et vérifier la concentration.",
+    mission: "Prélever exactement 10,0 mL de solution S, les verser dans le bécher, vérifier la concentration et répondre aux questions.",
+    init: () => ({ C: alea(.080, .120, .005), V: 10.0 }),
+    contexte: d => `<p>Pour un TP de chimie, le professeur a besoin d'un bécher contenant <b>exactement 10,0 mL</b> de la solution S.</p><p>La solution S a une concentration <b>C = ${sci(d.C)} mol/L</b>. Prélève-la avec la verrerie adaptée, verse-la dans le bécher puis vérifie la concentration à l'agitateur-mesureur.</p>`,
+    donnees: d => liste(["Solution S : C = " + sci(d.C) + " mol/L (irritante : gants et lunettes)", "Pipette jaugée de 10,0 mL (précision ± 0,02 mL), à utiliser avec une propipette", "Le volume est atteint quand le <b>bas du ménisque</b> est sur le trait de jauge, l'œil à la hauteur du trait", "Quantité de matière : n = C × V (V en litres)"]),
+    requis: ["pipette_jaugee", "propipette", "becher", "agitateur_mag"],
+    securite: ["blouse", "lunettes", "gants"],
+    acceptes: ["pissette", "eau_dist", "papier_abs", "etiquettes", "erlenmeyer"],
+    pieges: { eprouvette: "pas assez précise pour prélever exactement 10,0 mL : il faut une pipette jaugée.", pipette_graduee: "pour un volume fixe de 10,0 mL, la pipette jaugée est plus précise.", burette: "elle sert aux titrages, pas à prélever un volume fixe.", fiole_jaugee: "elle sert à préparer un volume précis de solution, pas à prélever." },
+    ordre: ["Mettre blouse, lunettes et gants", "Prendre la pipette jaugée de 10,0 mL et sa propipette", "Prélever la solution S jusqu'au trait de jauge (bas du ménisque sur le trait)", "Verser le prélèvement dans le bécher", "Lancer l'agitation et vérifier la concentration"],
+    astuces: ["Pour prélever un volume fixe et précis, on choisit une pipette jaugée… et jamais à la bouche : propipette !", "On s'équipe toujours avant de toucher aux produits.", "Aspire franchement, puis relâche dès que le liquide arrive au trait : le bas du ménisque doit toucher le trait.", "n = C × V : pense à convertir 10,0 mL en litres (0,0100 L)."],
+    aide: {
+      materiel: ["Il te faut de quoi prélever <b>exactement</b> 10,0 mL, un récipient pour recevoir le prélèvement et de quoi agiter.", "La liste : pipette jaugée de 10,0 mL + propipette, bécher, agitateur magnétique. Et blouse, lunettes, gants !"],
+      protocole: ["On s'équipe d'abord, puis on prend la verrerie, on prélève, on verse et on vérifie."],
+      manip: ["Maintiens le bouton « Aspirer » : le liquide monte dans la pipette. Relâche quand le bas du ménisque est sur le trait rouge.", "Si tu dépasses le trait, vide la pipette (bouton « Vider ») et recommence.", "Verse ensuite tout le prélèvement dans le bécher, puis lance l'agitation."],
+      questions: ["n = C × V avec V en litres : 10,0 mL = 1,00 × 10⁻² L."]
+    },
+    manip(z, ctx) {
+      const d = ctx.d; let st = 0, Vp = 0, Vb = 0, timer = null, mesure = 0;
+      const yTop = 40, yBas = 250, h = v => (yBas - yTop) * Math.min(15, v) / 15;   // la pipette contient au plus ~15 mL au-dessus de la pointe
+      const yTrait = yBas - h(10);
+      z.innerHTML = `<div class="lb-manip-l">
+        <svg viewBox="0 0 220 362" class="lb-svg lb-svg-tit" role="img" aria-label="Pipette jaugée munie d'une propipette, au-dessus d'un bécher posé sur un agitateur">
+          <ellipse cx="70" cy="22" rx="16" ry="18" fill="#2f5fd0"/><rect x="62" y="34" width="16" height="12" rx="3" fill="#2550b8"/>
+          <rect x="64" y="${yTop}" width="12" height="${yBas - yTop}" rx="5" fill="#f4fbff" stroke="#6f8fb8" stroke-width="2"/>
+          <rect id="pLiq" x="66" y="${yBas}" width="8" height="0" fill="#3f9cf0"/>
+          <line x1="56" x2="84" y1="${yTrait}" y2="${yTrait}" stroke="#e0306a" stroke-width="3"/><text x="90" y="${yTrait + 4}" font-size="11" fill="#e0306a" font-weight="700">10,0 mL</text>
+          <path d="M66 ${yBas}h8l-2 30h-4z" fill="#f4fbff" stroke="#6f8fb8" stroke-width="2"/>
+          <circle id="pGoutte" cx="70" cy="${yBas + 34}" r="3" fill="#7cc8ff" opacity="0"/>
+          <rect x="20" y="338" width="150" height="18" rx="5" fill="#4c5566"/><rect x="118" y="342" width="34" height="11" rx="2" fill="#1e2a3a"/><text id="pLcd" x="135" y="351" font-size="9" fill="#7fd1ff" text-anchor="middle" font-family="monospace">0.00</text>
+          <path d="M30 292h80l-3 44q0 3-3 3H36q-3 0-3-3z" fill="rgba(235,245,255,.7)" stroke="#6f8fb8" stroke-width="2.5"/>
+          <rect id="pBec" x="34" y="336" width="72" height="0" fill="#3f9cf0" opacity=".85"/>
+          <rect class="lb-barreau" x="62" y="332" width="16" height="4" rx="2" fill="#fff" stroke="#8a93a3"/>
+        </svg></div>
+        <div class="lb-manip-r">
+          <div class="lb-lecture">Volume dans la pipette<br><b id="pV">0,0 mL</b></div>
+          <div id="pCmd"></div>
+          <p class="lb-petit">Bécher : <b id="pVb">0,0 mL</b> · Solution S : ${sci(d.C)} mol/L</p></div>`;
+      const q = s => z.querySelector(s);
+      const dessine = () => {
+        q("#pLiq").setAttribute("y", yBas - h(Vp)); q("#pLiq").setAttribute("height", h(Vp)); q("#pV").textContent = ctx.fr(Vp, 1) + " mL";
+        q("#pBec").setAttribute("y", 336 - Vb * 2.2); q("#pBec").setAttribute("height", Vb * 2.2); q("#pVb").textContent = ctx.fr(Vb, 1) + " mL";
+      };
+      const cmd = html => { q("#pCmd").innerHTML = `<div class="lb-btns">${html}</div>`; };
+      const etape = () => {
+        if (ctx.etape) ctx.etape(Math.min(st, 3));
+        if (st === 0) { cmd(bt("pPrend", "🧪 Prendre la pipette jaugée + propipette", "lb-btn-violet")); q("#pPrend").onclick = () => { st = 1; ctx.son("clic"); ctx.msg("Parfait ! Pipette jaugée de 10,0 mL et propipette en main.", "ok"); etape(); }; }
+        else if (st === 1) {
+          cmd(`${bt("pAsp", "⬆ Maintiens pour aspirer", "lb-btn-or")}${bt("pVide", "↩ Vider la pipette", "lb-btn-clair")}`);
+          const b = q("#pAsp");
+          const stop = () => { if (!timer) return; clearInterval(timer); timer = null; window.dispatchEvent(new CustomEvent("lb-aspire", { detail: false }));
+            if (Vp > 10.25) ctx.msg(`Trop haut (${ctx.fr(Vp, 1)} mL) : le bas du ménisque a dépassé le trait. Vide la pipette et recommence.`, "ko");
+            else if (Vp >= 9.75) { st = 2; ctx.son("ok"); ctx.msg(`Bravo ! Le bas du ménisque est sur le trait : ${ctx.fr(Vp, 1)} mL. 🎯`, "ok"); etape(); }
+            else ctx.msg(`${ctx.fr(Vp, 1)} mL : pas encore au trait. Continue d'aspirer.`, ""); };
+          b.onpointerdown = e => { e.preventDefault(); if (timer) return; window.dispatchEvent(new CustomEvent("lb-aspire", { detail: true }));
+            timer = setInterval(() => { Vp = Math.min(15, Math.round((Vp + (Vp > 8.5 ? .05 : .25)) * 100) / 100); dessine(); if (Vp >= 15) stop(); }, 60); };
+          b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
+          b.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); Vp = Math.min(15, Math.round((Vp + .25) * 100) / 100); dessine(); } };
+          b.onkeyup = e => { if (e.key === " " || e.key === "Enter") { timer = 1; stop(); } };
+          q("#pVide").onclick = () => { Vp = 0; dessine(); ctx.msg("Pipette vidée : recommence l'aspiration.", ""); };
+        }
+        else if (st === 2) { cmd(bt("pVerse", "💧 Verser dans le bécher (clique plusieurs fois)", "lb-btn-violet"));
+          q("#pVerse").onclick = () => { const dv = Math.min(Vp, 2.5); Vp = Math.round((Vp - dv) * 100) / 100; Vb = Math.round((Vb + dv) * 100) / 100; dessine(); ctx.son("clic");
+            const g = q("#pGoutte"); g.classList.remove("tombe"); void g.getBoundingClientRect(); g.classList.add("tombe");
+            if (Vp <= 0) { st = 3; ctx.msg("Parfait ! Tout le prélèvement est dans le bécher.", "ok"); etape(); } else ctx.msg(`Encore ${ctx.fr(Vp, 1)} mL dans la pipette…`, ""); };
+        }
+        else if (st === 3) { cmd(bt("pAgit", "🔄 Lancer l'agitation et mesurer", "lb-btn-violet"));
+          q("#pAgit").onclick = () => { q("#pAgit").disabled = true; const t = setInterval(() => { mesure = Math.min(d.C, mesure + d.C / 14); q("#pLcd").textContent = mesure.toFixed(3);
+            if (mesure >= d.C) { clearInterval(t); st = 4; ctx.noter({ V: Vb, C: d.C }, [`V prélevé = ${ctx.fr(Vb, 1)} mL`, `C mesurée = ${sci(d.C)} mol/L`]); ctx.msg(`C = ${sci(d.C)} mol/L : c'est bien la concentration attendue ! ✨ Appelle le prof.`, "ok"); etape(); } }, 90); };
+        }
+        else cmd(bt("pRe", "🔁 Nouvel essai", "lb-btn-clair")), q("#pRe").onclick = () => { st = 0; Vp = Vb = mesure = 0; q("#pLcd").textContent = "0.00"; dessine(); ctx.noter(null); ctx.msg("Nouvel essai : bécher rincé, pipette vide.", ""); etape(); };
+      };
+      dessine(); etape();
+    },
+    verifier(r) {
+      if (Math.abs(r.V - 10) > .25) return { ok: false, msg: `Tu as versé ${fr(r.V, 1)} mL : il fallait exactement 10,0 mL (bas du ménisque sur le trait).` };
+      return { ok: true, msg: "10,0 mL prélevés à la pipette jaugée, c'est précis." };
+    },
+    questions(r, d) {
+      const n = d.C * r.V / 1000;
+      return [
+        { q: "Quel volume en litres as-tu prélevé ?", num: r.V / 1000, unite: "L", tol: .01, affiche: sci(r.V / 1000), expl: `${fr(r.V, 1)} mL = ${sci(r.V / 1000)} L (on divise par 1 000).` },
+        { q: "Calcule la quantité de matière de soluté contenue dans le bécher.", num: n, unite: "mol", tol: .02, affiche: sci(n), expl: `n = C × V = ${sci(d.C)} × ${sci(r.V / 1000)} = ${sci(n)} mol.` },
+        { q: "Pourquoi utilise-t-on une pipette jaugée plutôt qu'une éprouvette graduée ?", opts: ["Elle délivre un volume fixe beaucoup plus précis", "Elle est plus rapide à remplir", "Elle contient plus de liquide", "Elle résiste mieux à la chaleur"], ok: 0, expl: "Une pipette jaugée de 10,0 mL délivre son volume à ± 0,02 mL près, contre environ ± 0,2 mL pour une éprouvette." },
+        { q: "À quoi sert la propipette ?", opts: ["À aspirer le liquide sans jamais pipeter à la bouche", "À chauffer la pipette", "À mesurer la concentration", "À boucher le bécher"], ok: 0, expl: "On ne pipette jamais à la bouche : la propipette permet d'aspirer puis de laisser couler le liquide en toute sécurité." }
+      ];
+    }
+  };
+
   /* ================= 1. Titrage colorimétrique du vinaigre ================= */
   const titrage = {
     id: "titrage-vinaigre", titre: "Le vinaigre est-il conforme ?", emoji: "🍶", domaine: "Chimie", niveau: "Terminale",
@@ -893,5 +986,5 @@ window.LaboSujets = (function () {
     }
   };
 
-  return [titrage, dilution, spectro, ultrasons, lentille, titragePH, titrageCond, cinetique, rc, diffraction];
+  return [prelevement, titrage, dilution, spectro, ultrasons, lentille, titragePH, titrageCond, cinetique, rc, diffraction];
 })();

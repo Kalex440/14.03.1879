@@ -347,9 +347,21 @@
 .lb-lab-pas li.cours span{color:#fff;background:linear-gradient(#64aaf6,var(--bleu2));box-shadow:0 0 0 3px var(--bleu),0 4px 10px rgba(37,99,201,.45)}
 .lb-lab-pas li.fait span{color:#fff;background:linear-gradient(#6fcf7a,#3f9b4a)}
 /* milieu : élève + paillasse + actions */
-.lb-lab-milieu{flex:1;display:grid;grid-template-columns:150px minmax(0,1fr) 270px;gap:12px;align-items:end}
-.lb-lab-eleve{align-self:end;margin-bottom:-6px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-.lb-lab-eleve .lp-img{width:150px}
+.lb-lab-milieu{flex:1;display:grid;grid-template-columns:250px minmax(0,1fr) 270px;gap:12px;align-items:end}
+.lb-lab-eleve{position:relative;align-self:end;margin-bottom:-4px;transform-origin:50% 90%;animation:lbRespire 3s ease-in-out infinite}
+.lb-lab-eleve .lp-img{width:250px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+@keyframes lbRespire{50%{transform:translateY(-3px)}}
+.lb-lab-eleve.presse{animation:lbPresse .35s ease-in-out}
+@keyframes lbPresse{40%{transform:translateY(2px) rotate(-1.2deg)}}
+.lb-lab-eleve.aspire{animation:lbAspire .6s ease-in-out infinite}
+@keyframes lbAspire{50%{transform:translateY(-4px) rotate(.8deg)}}
+.lb-lab-lueur{position:absolute;left:23%;bottom:1%;width:22%;height:8%;border-radius:50%;background:radial-gradient(rgba(120,200,255,.9),rgba(120,200,255,0));opacity:0;transition:opacity .4s;z-index:1}
+.lb-lab-goutte{position:absolute;left:calc(36% - 4px);top:86%;width:9px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 35%,#bfe6ff,#2f8ae8);z-index:2;animation:lbTombe .52s ease-in forwards}
+@keyframes lbTombe{to{transform:translateY(calc(var(--h,22px)));opacity:.2}}
+.lb-lab-eleve .lb-lab-goutte{--h:28px}
+.lb-lab-rond-eau{position:absolute;left:36%;top:94.5%;border:2px solid rgba(255,255,255,.95);border-radius:50%;z-index:2;animation:lbRondEau .6s ease-out forwards}
+@keyframes lbRondEau{from{width:4px;height:2px;opacity:1}to{width:40px;height:10px;margin:-4px 0 0 -18px;opacity:0}}
+#pGoutte.tombe{animation:lbGoutte .45s ease-in}
 .lb-lab-paillasse{padding:0}
 .lb-lab-paillasse #lbZone{align-items:flex-end;gap:12px}
 .lb-lab-paillasse .lb-manip-l{filter:drop-shadow(0 10px 10px rgba(0,0,0,.3))}
@@ -393,4 +405,4 @@
   .lb-lab-rond{width:54px;height:54px}.lb-lab-rond svg{width:26px;height:26px}
   .lb-lab-retour .lb-msg{font-size:15px}
 }
-@media (prefers-reduced-motion:reduce){.lb-lab-pointe,.lb-lab-rond.lb-pulse{animation:none}}
+@media (prefers-reduced-motion:reduce){.lb-lab-pointe,.lb-lab-rond.lb-pulse,.lb-lab-eleve,.lb-lab-eleve.presse,.lb-lab-eleve.aspire{animation:none}}

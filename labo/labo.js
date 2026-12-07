@@ -411,7 +411,7 @@ window.Labo = (function () {
   /* ----- étape 2b : la manipulation simulée, dans la salle de TP (maquette « Réalise la manipulation ») ----- */
   /* Pour chaque sujet : numéros des étapes du protocole (sj.ordre) réalisées pendant la manip.
      Les autres étapes sont déjà faites (cochées) quand la manip commence. */
-  const ACTIONS_MANIP = { "titrage-vinaigre": [4, 5], "dilution": [1, 2, 3, 4, 5], "etalonnage-sirop": [0, 1, 2, 3, 4, 5], "celerite-ultrasons": [2, 3, 4, 5],
+  const ACTIONS_MANIP = { "prelevement": [1, 2, 3, 4], "titrage-vinaigre": [4, 5], "dilution": [1, 2, 3, 4, 5], "etalonnage-sirop": [0, 1, 2, 3, 4, 5], "celerite-ultrasons": [2, 3, 4, 5],
     "focale-lentille": [1, 2, 3, 4, 5], "titrage-ph": [0, 4, 5], "titrage-conducti": [0, 4, 5], "cinetique-spectro": [2, 3, 4, 5], "condensateur-rc": [3, 4, 5], "diffraction-cheveu": [2, 3, 4, 5] };
   const LAB_DECOR = `<svg class="lb-lab-decor" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <defs><linearGradient id="lbMur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f9"/><stop offset="1" stop-color="#e2e7ef"/></linearGradient>
@@ -451,7 +451,7 @@ window.Labo = (function () {
         <ol class="lb-lab-pas" aria-label="Étapes du TP">${ETAPES.map((e, i) => `<li class="${i === 0 ? "fait" : i === 1 ? "cours" : ""}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
       </div>
       <div class="lb-lab-milieu">
-        <div class="lb-lab-eleve" aria-hidden="true">${perso("eleve", 150)}</div>
+        <div class="lb-lab-eleve" id="lbLabEleve" aria-hidden="true"><div class="lb-lab-lueur" id="lbLueur"></div><img class="lp lp-img" src="labo/eleve-manip.webp?v=20261207" width="250" height="331" alt="" decoding="async" draggable="false"></div>
         <div class="lb-manip lb-lab-paillasse"><h2 class="lb-sr">Réalise la manipulation</h2><div id="lbZone"></div></div>
         <div class="lb-lab-actions"><h3>Actions en cours…</h3><ul id="lbActions"></ul></div>
       </div>
@@ -466,7 +466,7 @@ window.Labo = (function () {
     $("#lbAppel2").onclick = appelerProf;
 
     /* --- « Actions en cours… » : étapes du protocole, cochées au fil de la manip --- */
-    let pos = 0, fini = false; const vus = new Set();
+    let pos = 0, fini = false, auto = true; const vus = new Set();
     const majActions = () => {
       const cur = fini ? -1 : aFaire[pos];
       $("#lbActions").innerHTML = ordre.map((t, i) => {
@@ -480,13 +480,15 @@ window.Labo = (function () {
     const ICONES = { ok: "✓", ko: "!", "": "💬" };
     const ctx = {
       d: S.d, fr, son, lireNombre, alea, bruit,
+      /* un sujet peut piloter lui-même la liste « Actions en cours » : ctx.etape(k) = k-ième action de la manip */
+      etape(k) { auto = false; if (!fini) { pos = Math.max(0, Math.min(aFaire.length - 1, k)); majActions(); } },
       msg(t, type) { const m = $("#lbMsg"); if (!m) return; if (!t) { t = "Parfait ! Continue comme indiqué."; type = "ok"; } m.className = "lb-msg " + (type || ""); m.innerHTML = t; const ic = $("#lbMsgIc"); ic.textContent = ICONES[type || ""] || "💬"; ic.className = "lb-lab-ic " + (type || ""); },
       noter(res, lignes) {
         S.res = res; S.feuVert = false; $("#lbFeu").hidden = $("#lbPasser").hidden = true;
         S.notes = S.notes.filter(n => !n.startsWith("🔬")); if (res && lignes) lignes.forEach(l => S.notes.push("🔬 " + l)); majNotes();
         barre(res ? .7 : .45, res ? "Résultat noté : appelle le prof !" : "Manipulation en cours…");
         if (res) { fini = true; son("ok"); const a = $("#lbAppel"); a.classList.remove("lb-pulse"); void a.offsetWidth; a.classList.add("lb-pulse"); $("#lbSuite").classList.add("lb-pulse"); }
-        else { fini = false; pos = 0; vus.clear(); $("#lbSuite").classList.remove("lb-pulse"); }
+        else { fini = false; pos = 0; vus.clear(); auto = true; $("#lbSuite").classList.remove("lb-pulse"); }
         majActions();
       }
     };
@@ -495,8 +497,17 @@ window.Labo = (function () {
       const b = e.target.closest("button"); if (!b || b.disabled || b.dataset.d || b.getAttribute("role") === "radio" || /^(tMoins|tPlus|tg)$/.test(b.id)) return;   // réglages du doseur et goutte : même action
       const cle = b.id || b.dataset.v || b.dataset.j || b.textContent.trim().slice(0, 14);
       if (/tRe|Nouvel|Recommencer/.test(cle)) return;
-      if (!vus.has(cle)) { const premier = !vus.size; vus.add(cle); if (!premier) avancer(); }   // le 1er geste réalise l'action en cours, les suivants font avancer
+      if (auto && !vus.has(cle)) { const premier = !vus.size; vus.add(cle); if (!premier) avancer(); }   // le 1er geste réalise l'action en cours, les suivants font avancer
     }, true);
+    /* l'élève manipule : il presse la pipette et des gouttes tombent dans l'erlenmeyer à chaque geste */
+    const el = $("#lbLabEleve"), anim = cls => { el.classList.remove("presse", "aspire"); void el.offsetWidth; if (cls) el.classList.add(cls); };
+    let lueur = 0;
+    const gouttes = n => { if (!el.offsetWidth || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+      for (let i = 0; i < n; i++) setTimeout(() => { const g = document.createElement("i"); g.className = "lb-lab-goutte"; el.appendChild(g); setTimeout(() => { g.remove(); const r = document.createElement("i"); r.className = "lb-lab-rond-eau"; el.appendChild(r); setTimeout(() => r.remove(), 600); }, 520); }, i * 160);
+      lueur = Math.min(.7, lueur + .08); $("#lbLueur").style.opacity = lueur; };
+    $("#lbZone").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || b.getAttribute("role") === "radio" || b.dataset.d || /Note|Re$|Nouvel|Recommencer|Vide|Etal|Der|Dr$/.test(b.id + b.textContent)) return; anim("presse"); gouttes(/goutte|tg/i.test(b.id + b.textContent) ? 1 : 2); });
+    const surAspire = e => anim(e.detail ? "aspire" : ""); window.addEventListener("lb-aspire", surAspire);
+    new MutationObserver((m, o) => { if (!document.body.contains(el)) { window.removeEventListener("lb-aspire", surAspire); o.disconnect(); } }).observe(document.body, { childList: true, subtree: true });
     $("#lbMaison").onclick = () => { if (confirm("Quitter ce TP ? Ta progression sur ce sujet sera perdue.")) location.hash = "#labo"; };
     $("#lbSuite").onclick = () => { if (S.feuVert) allerEtape(3); else appelerProf(); };
     sj.manip($("#lbZone"), ctx);
