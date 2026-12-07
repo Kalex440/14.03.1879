@@ -411,3 +411,69 @@
 .lb-asp{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .lb-asp-l{display:flex;align-items:center;gap:10px}
 .lb-asp-v{min-width:110px;text-align:center;font:700 18px/1.2 "Nunito",sans-serif;color:#3b2a1a;background:#fbf3e4;border:2px solid #d9c3a0;border-radius:12px;padding:8px 10px}
+
+/* =====================================================================
+   Mode sombre du labo (bouton 🌙 en haut à droite) : labo de nuit, néons
+   ===================================================================== */
+.lb-mode{justify-self:end;display:inline-flex;align-items:center;gap:6px;font:700 14px "Nunito",sans-serif;color:#3b2a1a;background:#fff;border:2px solid #d9c3a0;border-radius:99px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 #e4cfae;white-space:nowrap}
+.lb-mode:hover{transform:translateY(-1px)}.lb-mode:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.lb-top{grid-template-columns:auto auto 1fr auto auto}
+.lb-mode-accueil{position:absolute;right:0;top:-4px;z-index:5}
+.lb-accueil{position:relative}
+.lb-nuit-decor{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.lb-labo .lb-nuit-decor{z-index:-1}
+.lb-sombre .lb-nuit-decor{display:block}
+.lb-sombre .lb-decor,.lb-sombre .lb-lab-decor{display:none}
+
+.lb-sombre{--lb-creme:#151b3d;--lb-bord:#3b4aa0;--lb-brun:#cfd6ff;--neon:#4fc3ff;--neon2:#b44dff;color:#e6e9ff}
+.lb-sombre::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1200px 600px at 70% 0,#2a1a5e 0,transparent 60%),linear-gradient(#0a0e26,#111840);pointer-events:none}
+.lb-sombre .lb-carte,.lb-sombre .lb-titre,.lb-sombre .lb-mission,.lb-sombre .lb-prog,.lb-sombre .lb-hero,.lb-sombre .lb-astuce,.lb-sombre .lb-sujet,.lb-sombre .lb-prof-choix,.lb-sombre>h2,.lb-sombre .lb-chat{
+  background:rgba(18,24,60,.88);border-color:#3b4aa0;color:#e6e9ff;box-shadow:0 0 0 1px rgba(79,195,255,.15),0 0 18px rgba(79,120,255,.25)}
+.lb-sombre h1,.lb-sombre h2,.lb-sombre h3,.lb-sombre b,.lb-sombre .lb-titre b{color:#f0f3ff}
+.lb-sombre .lb-titre small,.lb-sombre .lb-petit,.lb-sombre p{color:#b9c2ee}
+.lb-sombre .lb-carte-int,.lb-sombre .lb-ecran-vue,.lb-sombre .lb-donnees,.lb-sombre .lb-contexte{background:rgba(10,14,40,.7);border-color:#34428f;color:#dfe4ff}
+.lb-sombre .lb-scene{border-color:#3b4aa0;box-shadow:0 0 24px rgba(91,108,255,.35)}
+.lb-sombre .lb-bulle,.lb-sombre .lb-lab-bulle{background:rgba(14,19,52,.92);color:#e6e9ff;border:1.5px solid var(--neon);box-shadow:0 0 14px rgba(79,195,255,.35)}
+.lb-sombre .lb-bulle-prof::before{border-right-color:var(--neon)}
+.lb-sombre .lb-lab-bulle::before{border-right-color:rgba(14,19,52,.92)}
+.lb-sombre .lb-lab-bulle p{color:#eef1ff}
+.lb-sombre .lb-lab-tag,.lb-sombre .lb-lab-actions h3,.lb-sombre .lb-lab-rond{background:linear-gradient(#3a7bff,#2b3fcf);box-shadow:0 0 16px rgba(79,140,255,.6)}
+.lb-sombre .lb-btn{background:rgba(22,30,74,.95);color:#e6e9ff;border-color:#4a5ac0;box-shadow:0 0 10px rgba(79,140,255,.3)}
+.lb-sombre .lb-btn-vert{background:linear-gradient(#2f9d5a,#1f7a44);border-color:#5fe39a;color:#fff}
+.lb-sombre .lb-btn-violet{background:linear-gradient(#3a7bff,#2b3fcf);border-color:var(--neon);color:#fff;box-shadow:0 0 14px rgba(79,195,255,.55)}
+.lb-sombre .lb-btn-or{background:linear-gradient(#b44dff,#7a2fd0);border-color:#d79bff;color:#fff}
+.lb-sombre .lb-btn-clair{background:rgba(22,30,74,.95)}
+.lb-sombre .lb-dose-v,.lb-sombre .lb-asp-v{background:rgba(10,14,40,.8);color:#eef1ff;border-color:var(--neon);box-shadow:0 0 10px rgba(79,195,255,.35)}
+.lb-sombre .lb-lab-actions{background:rgba(14,19,52,.95);border-color:#3b4aa0}
+.lb-sombre .lb-lab-actions ul{background:transparent}
+.lb-sombre .lb-lab-actions li{color:#e6e9ff}.lb-sombre .lb-lab-actions li.attente{color:#8a93c8}
+.lb-sombre .lb-lab-actions li.cours{background:rgba(58,123,255,.18);box-shadow:inset 0 0 0 1.5px var(--neon)}
+.lb-sombre .lb-lab-paillasse .lb-manip-r,.lb-sombre .lb-lab-paillasse .lb-manip-g{background:rgba(14,19,52,.9);border-color:#3b4aa0;box-shadow:0 0 18px rgba(79,120,255,.35)}
+.lb-sombre .lb-lab-retour{background:rgba(14,19,52,.92);color:#eef1ff;box-shadow:0 0 0 1.5px var(--neon),0 0 18px rgba(79,195,255,.35)}
+.lb-sombre .lb-lab-retour .lb-msg,.lb-sombre .lb-msg{color:#eef1ff}
+.lb-sombre .lb-lab-pas{background:rgba(14,19,52,.7)}
+.lb-sombre .lb-lab-pas li span,.lb-sombre .lb-pastilles li span{background:#1a2150;color:#aab3e6;border-color:#4a58a8}
+.lb-sombre .lb-lab-pas li.cours span,.lb-sombre .lb-pastilles li.cours span{background:linear-gradient(#3a7bff,#2b3fcf);color:#fff;border-color:#fff;box-shadow:0 0 14px rgba(79,195,255,.8)}
+.lb-sombre .lb-lab-av{background:radial-gradient(#26306b,#141a44);box-shadow:0 0 0 3px var(--neon),0 0 18px rgba(79,195,255,.6)}
+.lb-sombre .lb-labo{box-shadow:0 0 30px rgba(91,108,255,.35),inset 0 0 0 2px rgba(79,195,255,.35)}
+.lb-sombre .lb-etapes li{color:#9aa4d6}.lb-sombre .lb-etapes li.cours{background:rgba(58,123,255,.2);color:#fff}
+.lb-sombre .lb-chat-tete{background:rgba(40,30,100,.9);border-color:#5a49c0}.lb-sombre .lb-chat-tete b{color:#e3d9ff}
+.lb-sombre .lb-m.chat{background:rgba(10,14,40,.85);border-color:#3b4aa0;color:#e6e9ff}
+.lb-sombre input,.lb-sombre .lb-cherche{background:#0d1233;color:#eef1ff;border-color:#3b4aa0}
+.lb-sombre .lb-lecture{box-shadow:0 0 0 1.5px var(--neon),0 0 14px rgba(79,195,255,.4)}
+.lb-sombre .lb-mode{background:linear-gradient(#1c2460,#121845);color:#fff;border-color:var(--neon);box-shadow:0 0 14px rgba(79,195,255,.55)}
+.lb-sombre .lb-objet,.lb-sombre .lb-item,.lb-sombre .lb-bloc,.lb-sombre .lb-opt,.lb-sombre .lb-ordre-choisi button,.lb-sombre .lb-tag{background:rgba(22,30,74,.95);color:#e6e9ff;border-color:#4a58a8}
+.lb-sombre .lb-svg text{fill:#cfe3ff}
+.lb-sombre .lb-chat-btn{filter:drop-shadow(0 0 10px rgba(180,77,255,.5))}
+.lb-sombre .lb-perso .lp-img{filter:drop-shadow(0 0 12px rgba(91,108,255,.45))}
+/* gouttes et lueur placées sur l'erlenmeyer de l'élève « nuit » */
+.lb-sombre .lb-lab-goutte{left:calc(54.5% - 4px);top:78%}
+.lb-sombre .lb-lab-rond-eau{left:54.5%;top:84%}
+.lb-sombre .lb-lab-lueur{left:44%;bottom:6%;width:22%}
+@media (max-width:700px){.lb-mode span{display:none}.lb-mode{padding:8px 10px}.lb-top{grid-template-columns:auto 1fr auto}}
+.lb-sombre .lb-chrono .fd{fill:#151b3d;stroke:#3b4aa0}
+.lb-sombre .lb-perso-eleve .lp-img{width:250px}
+.lb-sombre .lb-chat-btn .lp-img{width:118px}
+.lb-sombre .lb-perso-prof .lp-img{width:170px}
+body:has(.lb-sombre) .fil,body:has(.lb-sombre) .fil a{color:#cfd6ff}
+@media (max-width:700px){.lb-sombre .lb-chat-btn .lp-img{width:64px}}

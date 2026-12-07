@@ -121,6 +121,13 @@ window.Labo = (function () {
     return accueil(main);
   }
 
+  /* ---------- mode sombre (bouton 🌙 en haut à droite, retenu sur l'appareil) ---------- */
+  function modeSombre(racine) {
+    if (!window.LaboPersos || !LaboPersos.mode) return;
+    LaboPersos.mode();
+    racine.querySelectorAll(".lb-mode").forEach(b => b.onclick = () => { son("clic"); LaboPersos.mode(!LaboPersos.sombre()); });
+  }
+
   /* ---------- la page d'accueil du labo : choix du prof et du sujet ---------- */
   function accueil(main) {
     S = null;
@@ -128,6 +135,7 @@ window.Labo = (function () {
     const etoiles = n => `<span class="lb-et" role="img" aria-label="${n} étoile${n > 1 ? "s" : ""} sur 3">${"★".repeat(n)}<span>${"★".repeat(3 - n)}</span></span>`;
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["ECE", "#physique-chimie/@ece"], ["Labo virtuel", ""]]) : ""}
       <div class="lb-accueil">
+        <button type="button" class="lb-mode lb-mode-accueil" aria-pressed="false" title="Basculer le mode sombre du labo"></button>
         <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 92)}</span>
           <div><h1>🧪 Labo virtuel ECE</h1><p>Entraîne-toi à l'épreuve pratique : ton prof te donne un sujet, le <b>chrono de 60 minutes</b> démarre, comme le jour de l'épreuve. Équipe-toi avec le bon matériel, réalise la manip, appelle le prof pour obtenir son <b>feu vert</b>, puis réponds aux questions.</p>
           <p class="lb-petit">Ton prof, c'est <b>Pr Bambou</b> 🐼. Besoin d'aide ? <b>Pr Minou</b>, le chat du labo, répond à tes questions pendant le TP.</p></div></div>
@@ -146,6 +154,7 @@ window.Labo = (function () {
           <p class="lb-petit">Les valeurs changent à chaque essai : tu peux refaire un sujet autant de fois que tu veux. Ta meilleure note compte pour ton XP.</p>
           <p><button class="lb-btn lb-btn-clair" id="lbSon" type="button">${LSget("labo:son", true) ? "🔊 Sons activés" : "🔇 Sons coupés"}</button></p></div>
       </div>`;
+    modeSombre(main);
     main.querySelector("#lbHasard").onclick = () => { const s = SJ[Math.floor(Math.random() * SJ.length)]; location.hash = "#labo/" + s.id; };
     main.querySelector("#lbSon").onclick = e => { LSset("labo:son", !LSget("labo:son", true)); e.target.textContent = LSget("labo:son", true) ? "🔊 Sons activés" : "🔇 Sons coupés"; };
   }
@@ -201,8 +210,9 @@ window.Labo = (function () {
           <b id="lbTemps">60:00</b><small id="lbTempsTxt">Temps restant</small></div>
         <div class="lb-mission"><b><span aria-hidden="true">🎯</span> Ta mission</b><p>${esc(sj.mission)}</p></div>
         <ol class="lb-pastilles" aria-label="Étapes">${ETAPES.map((e, i) => `<li data-i="${i + 1}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
+        <button type="button" class="lb-mode" aria-pressed="false" title="Basculer le mode sombre du labo"></button>
       </div>
-      <div class="lb-scene">${DECOR}
+      <div class="lb-scene">${DECOR}${NUIT_DECOR.replace('viewBox="0 0 1000 560"', 'viewBox="0 70 1000 340"')}
         <div class="lb-perso lb-perso-prof"><div class="lb-anim-prof">${perso("panda", 135)}</div><div class="lb-bulle lb-bulle-prof" id="lbBulleProf" aria-live="polite"></div></div>
         <div class="lb-perso lb-perso-eleve">${perso("eleve", 160)}</div>
         <div class="lb-perso lb-perso-chat">
@@ -229,6 +239,7 @@ window.Labo = (function () {
       </div>
     </div>`;
     const q = s => main.querySelector(s);
+    modeSombre(main);
     q("#lbAppel").onclick = appelerProf;
     q("#lbPasser").onclick = () => allerEtape(3);
     q("#lbChatBtn").onclick = () => ouvrirChat(true);
@@ -437,21 +448,42 @@ window.Labo = (function () {
     <rect x="0" y="392" width="1000" height="168" fill="url(#lbPail)"/><rect x="0" y="388" width="1000" height="8" fill="#9aa3b0"/>
   </svg>`;
 
+  /* décor du mode sombre : labo de nuit, néons bleus et violets */
+  const NUIT_DECOR = `<svg class="lb-nuit-decor" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="lnMur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".7" stop-color="#121a45"/><stop offset="1" stop-color="#0a0f2a"/></linearGradient>
+      <linearGradient id="lnPail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2550"/><stop offset=".1" stop-color="#121838"/><stop offset="1" stop-color="#070a1c"/></linearGradient>
+      <radialGradient id="lnHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6b7bff" stop-opacity=".55"/><stop offset="1" stop-color="#6b7bff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lnHaloV" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b44dff" stop-opacity=".5"/><stop offset="1" stop-color="#b44dff" stop-opacity="0"/></radialGradient>
+      <filter id="lnFlou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <rect width="1000" height="560" fill="url(#lnMur)"/>
+    <ellipse cx="80" cy="40" rx="160" ry="90" fill="url(#lnHaloV)"/><ellipse cx="930" cy="60" rx="180" ry="100" fill="url(#lnHaloV)"/><ellipse cx="640" cy="230" rx="260" ry="150" fill="url(#lnHalo)"/>
+    ${[90, 260, 460, 720, 900].map(x => `<rect x="${x - 40}" y="0" width="80" height="6" rx="3" fill="#c58bff" opacity=".9"/><rect x="${x - 40}" y="0" width="80" height="6" rx="3" fill="#c58bff" filter="url(#lnFlou)"/>`).join("")}
+    ${[150, 260].map(y => `<rect x="0" y="${y}" width="330" height="8" rx="2" fill="#2a3470"/><rect x="0" y="${y + 8}" width="330" height="3" fill="#7c8cff" opacity=".35"/>`).join("")}
+    ${[[30, 150, "#3fa9ff"], [70, 150, "#5b6cff"], [112, 150, "#b44dff"], [155, 150, "#3fa9ff"], [200, 150, "#ff4fb8"], [245, 150, "#45d4ff"], [290, 150, "#8a5cff"], [45, 260, "#b44dff"], [95, 260, "#3fa9ff"], [145, 260, "#ff4fb8"], [195, 260, "#45d4ff"], [245, 260, "#5b6cff"]].map(([x, y, c], i) => `<g transform="translate(${x} ${y})"><rect x="-12" y="${-(i % 3 ? 50 : 62)}" width="24" height="${i % 3 ? 50 : 62}" rx="6" fill="#1a2150" stroke="#4a58a8" stroke-width="1.5"/><rect x="-10" y="${-(i % 3 ? 30 : 36)}" width="20" height="${i % 3 ? 28 : 34}" rx="4" fill="${c}" opacity=".9"/><rect x="-10" y="${-(i % 3 ? 30 : 36)}" width="20" height="${i % 3 ? 28 : 34}" rx="4" fill="${c}" filter="url(#lnFlou)" opacity=".7"/></g>`).join("")}
+    <g transform="translate(560 160)"><rect x="-12" y="-12" width="250" height="110" rx="14" fill="none" stroke="#4fc3ff" stroke-width="3" opacity=".9"/><rect x="-12" y="-12" width="250" height="110" rx="14" fill="none" stroke="#4fc3ff" stroke-width="8" filter="url(#lnFlou)" opacity=".6"/>
+      <path d="M30 10h22M36 10v22l-18 40q-3 8 6 8h44q9 0 6-8l-18-40V10" fill="none" stroke="#4fc3ff" stroke-width="4" stroke-linejoin="round"/><path d="M24 64h50" stroke="#4fc3ff" stroke-width="4"/>
+      <text x="155" y="68" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="62" fill="#9fe2ff" stroke="#4fc3ff" stroke-width="2">ECE</text>
+      <text x="155" y="68" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="62" fill="#4fc3ff" filter="url(#lnFlou)" opacity=".8">ECE</text></g>
+    <g transform="translate(880 330)"><path d="M0 0h44l-6 30h-32z" fill="#2a2f55"/><g fill="#2e7d5a"><ellipse cx="10" cy="-26" rx="9" ry="28" transform="rotate(-25 10 -26)"/><ellipse cx="24" cy="-34" rx="9" ry="34"/><ellipse cx="38" cy="-26" rx="9" ry="28" transform="rotate(25 38 -26)"/></g></g>
+    ${[[400, 300, "#45d4ff"], [430, 300, "#5b6cff"], [460, 300, "#b44dff"], [490, 300, "#ff4fb8"], [520, 300, "#45d4ff"]].map(([x, y, c]) => `<rect x="${x}" y="${y - 70}" width="14" height="70" rx="7" fill="#1a2150" stroke="#4a58a8"/><rect x="${x + 2}" y="${y - 38}" width="10" height="36" rx="5" fill="${c}"/><rect x="${x + 2}" y="${y - 38}" width="10" height="36" rx="5" fill="${c}" filter="url(#lnFlou)"/>`).join("")}
+    <rect x="0" y="392" width="1000" height="168" fill="url(#lnPail)"/><rect x="0" y="388" width="1000" height="5" fill="#6b7bff" opacity=".8"/><rect x="0" y="386" width="1000" height="9" fill="#6b7bff" filter="url(#lnFlou)" opacity=".7"/>
+  </svg>`;
+
   function etapeManip() {
     astuce(S.sj.astuces[2] || "Note tes mesures au fur et à mesure.");
     barre(.45, "Manipulation en cours…");
     const rac = $(".lb"); if (rac) rac.classList.add("lb-mode-manip");
     const w = $("#lbWork"), sj = S.sj, ordre = sj.ordre || [];
     const aFaire = (ACTIONS_MANIP[sj.id] || [Math.max(0, ordre.length - 2), ordre.length - 1]).filter(i => i < ordre.length);
-    const tete = `<img src="labo/eleve-tete.webp?v=20261207" alt="" width="64" height="52" decoding="async">`;
-    w.innerHTML = `<div class="lb-labo">${LAB_DECOR}
+    const tete = `<img src="${LaboPersos.src("eleve-tete.webp")}" data-jour="eleve-tete.webp" alt="" width="64" height="52" decoding="async">`;
+    w.innerHTML = `<div class="lb-labo">${LAB_DECOR}${NUIT_DECOR}
       <div class="lb-lab-haut">
         <div class="lb-lab-toi"><span class="lb-lab-av">${tete}</span>
           <div class="lb-lab-bulle"><span class="lb-lab-tag">Toi</span><p id="lbToi"></p><i class="lb-lab-pointe" aria-hidden="true">▼</i></div></div>
         <ol class="lb-lab-pas" aria-label="Étapes du TP">${ETAPES.map((e, i) => `<li class="${i === 0 ? "fait" : i === 1 ? "cours" : ""}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
       </div>
       <div class="lb-lab-milieu">
-        <div class="lb-lab-eleve" id="lbLabEleve" aria-hidden="true"><div class="lb-lab-lueur" id="lbLueur"></div><img class="lp lp-img" src="labo/eleve-manip.webp?v=20261207" width="250" height="331" alt="" decoding="async" draggable="false"></div>
+        <div class="lb-lab-eleve" id="lbLabEleve" aria-hidden="true"><div class="lb-lab-lueur" id="lbLueur"></div><img class="lp lp-img" src="${LaboPersos.src("eleve-manip.webp")}" data-jour="eleve-manip.webp" width="250" height="331" alt="" decoding="async" draggable="false"></div>
         <div class="lb-manip lb-lab-paillasse"><h2 class="lb-sr">Réalise la manipulation</h2><div id="lbZone"></div></div>
         <div class="lb-lab-actions"><h3>Actions en cours…</h3><ul id="lbActions"></ul></div>
       </div>
@@ -511,6 +543,7 @@ window.Labo = (function () {
     $("#lbMaison").onclick = () => { if (confirm("Quitter ce TP ? Ta progression sur ce sujet sera perdue.")) location.hash = "#labo"; };
     $("#lbSuite").onclick = () => { if (S.feuVert) allerEtape(3); else appelerProf(); };
     sj.manip($("#lbZone"), ctx);
+    if (window.LaboPersos && LaboPersos.mode) LaboPersos.mode();
     majActions();
     if (!$("#lbMsg").textContent) ctx.msg("Suis les actions en cours, à droite : je te dis au fur et à mesure si c'est bon !", "");
   }
