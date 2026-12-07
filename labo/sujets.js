@@ -509,7 +509,18 @@ window.LaboSujets = (function () {
   /* droite des moindres carrés y = a x + b */
   const droite = P => { const n = P.length, sx = P.reduce((s, p) => s + p[0], 0), sy = P.reduce((s, p) => s + p[1], 0), sxx = P.reduce((s, p) => s + p[0] * p[0], 0), sxy = P.reduce((s, p) => s + p[0] * p[1], 0); const a = (n * sxy - sx * sy) / (n * sxx - sx * sx); return { a, b: (sy - a * sx) / n }; };
   /* commandes de burette : appelle verse(dv) */
-  const burette = (pas) => `<div class="lb-btns">${pas.map(p => `<button type="button" class="lb-btn" data-v="${p}">Verser ${fr(p, p < 1 ? 1 : 0)} mL</button>`).join("")}</div>`;
+  /* Doseur − / + : l'élève règle la quantité, puis clique sur « Verser » (le bouton porte data-v, lu au moment du clic) */
+  const fmtDose = p => fr(p, p < .1 ? 2 : 1);
+  const burette = (pas, def = 1) => { const i = Math.max(0, pas.indexOf(def));
+    return `<p class="lb-petit">Règle la quantité à verser avec <b>−</b> et <b>+</b>, puis ouvre le robinet.</p>
+    <div class="lb-dose" data-pas="${pas.join(",")}" data-i="${i}"><button type="button" class="lb-btn lb-dose-b" data-d="-1" aria-label="Diminuer la quantité à verser">−</button><span class="lb-dose-v" aria-live="polite">${fmtDose(pas[i])} mL</span><button type="button" class="lb-btn lb-dose-b" data-d="1" aria-label="Augmenter la quantité à verser">+</button></div>
+    <div class="lb-btns"><button type="button" class="lb-btn lb-btn-violet" data-v="${pas[i]}">🚰 Verser ${fmtDose(pas[i])} mL</button></div>`; };
+  const doseur = z => z.querySelectorAll(".lb-dose").forEach(el => {
+    const pas = el.dataset.pas.split(",").map(Number), bv = el.nextElementSibling.querySelector("[data-v]");
+    const maj = () => { const i = +el.dataset.i, v = pas[i]; el.querySelector(".lb-dose-v").textContent = fmtDose(v) + " mL"; bv.dataset.v = v; bv.textContent = `🚰 Verser ${fmtDose(v)} mL`;
+      el.querySelector('[data-d="-1"]').disabled = i === 0; el.querySelector('[data-d="1"]').disabled = i === pas.length - 1; };
+    el.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { el.dataset.i = Math.min(pas.length - 1, Math.max(0, +el.dataset.i + +b.dataset.d)); maj(); });
+    maj(); });
 
   /* ================= 6. Titrage pH-métrique ================= */
   const titragePH = {
@@ -542,7 +553,7 @@ window.LaboSujets = (function () {
       z.innerHTML = `<div class="lb-manip-r">
         <div class="lb-afficheur"><span>V versé = <b id="pV">0,0 mL</b></span><span>pH = <b id="pP">—</b></span></div>
         <div class="lb-btns"><button type="button" class="lb-btn" id="pEtal">🧪 Étalonner le pH-mètre</button></div>
-        ${burette([1, .5, .2])}
+        ${burette([.1, .2, .5, 1, 2], 1)}
         <div class="lb-btns"><button type="button" class="lb-btn lb-btn-clair" id="pDer">📈 Afficher dpH/dV</button><button type="button" class="lb-btn lb-btn-clair" id="pRe">🔁 Recommencer</button></div></div>
         <div class="lb-manip-g"><svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="pG" role="img" aria-label="Courbe pH en fonction du volume versé"></svg>
           <div class="lb-ligne"><label for="pVE">V<sub>E</sub> lu sur la courbe :</label><input id="pVE" inputmode="decimal" size="6" placeholder="ex. 11,2"><span>mL</span><button type="button" class="lb-btn lb-btn-vert" id="pNote">📝 Noter</button></div></div>`;
@@ -551,6 +562,7 @@ window.LaboSujets = (function () {
         apres: (X, Y) => { if (!deriv || pts.length < 3) return ""; const D = []; for (let i = 1; i < pts.length; i++) { const dv = pts[i][0] - pts[i - 1][0]; if (dv > 0) D.push([(pts[i][0] + pts[i - 1][0]) / 2, (pts[i][1] - pts[i - 1][1]) / dv]); } const m = Math.max(1, ...D.map(p => p[1])); return `<path d="${D.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1] / m * 13).toFixed(1)).join("")}" fill="none" stroke="#d0247a" stroke-width="2"/><text x="320" y="24" font-size="9" fill="#d0247a" text-anchor="end">dpH/dV (échelle libre)</text>`; } });
       const maj = () => { q("#pV").textContent = fr(V, 1) + " mL"; q("#pP").textContent = pts.length || V === 0 && etal ? fr(mesure(V), 2) : "—"; trace(); };
       q("#pEtal").onclick = () => { etal = true; ctx.son("clic"); q("#pEtal").classList.add("fait"); q("#pEtal").textContent = "✓ pH-mètre étalonné"; ctx.msg("pH-mètre étalonné avec les solutions tampons pH 4 et pH 7.", "ok"); };
+      doseur(z);
       z.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
         if (V + +b.dataset.v > 25.001) { ctx.msg("La burette est vide !", "ko"); return; }
         if (!pts.length) pts.push([0, mesure(0)]);
@@ -615,7 +627,7 @@ window.LaboSujets = (function () {
       z.innerHTML = `<div class="lb-manip-r">
         <div class="lb-afficheur"><span>V versé = <b id="cV">0,0 mL</b></span><span>σ = <b id="cS">—</b> mS/cm</span></div>
         <div class="lb-btns"><button type="button" class="lb-btn" id="cEtal">🧪 Étalonner le conductimètre</button></div>
-        ${burette([1, .5])}
+        ${burette([.5, 1, 2], 1)}
         <div class="lb-btns"><button type="button" class="lb-btn lb-btn-clair" id="cRe">🔁 Recommencer</button></div></div>
         <div class="lb-manip-g"><svg viewBox="0 0 340 220" class="lb-svg lb-graphe" id="cG" role="img" aria-label="Courbe de la conductivité en fonction du volume versé"></svg>
           <div class="lb-ligne"><label for="cEst">Coude vers :</label><input id="cEst" inputmode="decimal" size="5" placeholder="ex. 15"><span>mL</span><button type="button" class="lb-btn" id="cDr">📐 Tracer les droites</button></div>
@@ -626,6 +638,7 @@ window.LaboSujets = (function () {
         graphe(q("#cG"), { xmax: 30, ymax: Math.ceil(smax * 5) / 5, pasY: .2, decY: 1, xl: "V (mL)", yl: "σ (mS/cm)", pts,
           apres: (X, Y) => !dr ? "" : `<line x1="${X(0)}" y1="${Y(dr[0].b)}" x2="${X(inter[0] + 3)}" y2="${Y(dr[0].a * (inter[0] + 3) + dr[0].b)}" stroke="#2e7d32" stroke-width="1.8"/><line x1="${X(inter[0] - 3)}" y1="${Y(dr[1].a * (inter[0] - 3) + dr[1].b)}" x2="${X(30)}" y2="${Y(dr[1].a * 30 + dr[1].b)}" stroke="#2e7d32" stroke-width="1.8"/><line x1="${X(inter[0])}" x2="${X(inter[0])}" y1="${Y(inter[1])}" y2="186" stroke="#d0247a" stroke-dasharray="4 3"/>` }); };
       q("#cEtal").onclick = () => { etal = true; ctx.son("clic"); q("#cEtal").classList.add("fait"); q("#cEtal").textContent = "✓ Conductimètre étalonné"; ctx.msg("Conductimètre étalonné avec la solution étalon.", "ok"); };
+      doseur(z);
       z.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
         if (V + +b.dataset.v > 30.001) { ctx.msg("Tu as assez de points (30 mL maximum).", ""); return; }
         if (!pts.length) pts.push([0, mesure(0)]);
