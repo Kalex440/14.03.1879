@@ -16,6 +16,7 @@ window.Labo = (function () {
   const LSset = (k, v) => { try { localStorage.setItem("rs:" + k, JSON.stringify(v)); } catch (e) {} };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sans = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const NB_QUESTIONS = 12;   // nombre de questions à l'étape 3
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* nombre écrit à la française : 0,145 ; 5,0 × 10⁻³ ; 5e-3 ; « 340 m/s » */
   function lireNombre(s) {
@@ -459,7 +460,9 @@ window.Labo = (function () {
     bulle(`À toi de jouer : réponds aux questions en utilisant <b>tes</b> résultats.`);
     astuce(S.sj.astuces[3] || "Écris toujours l'unité, et garde un nombre de chiffres significatifs cohérent avec tes mesures.");
     $("#lbDroite").innerHTML = `<div class="lb-carte"><h3><span aria-hidden="true">📒</span> Tes résultats</h3><ul class="lb-mini">${S.notes.filter(n => n.startsWith("🔬")).map(n => `<li>${n.slice(2)}</li>`).join("")}</ul></div>`;
-    S.qs = S.sj.questions(S.res, S.d).map(q => q.opts ? Object.assign({}, q, { ordre: melange(q.opts.map((o, i) => i)) }) : q);
+    /* 12 questions : celles du sujet (avec tes mesures) + des questions de cours tirées au hasard (labo/questions-plus.js) */
+    const base = S.sj.questions(S.res, S.d), plus = melange((window.LaboQuestionsPlus || {})[S.sj.id] || []);
+    S.qs = base.concat(plus).slice(0, Math.max(base.length, NB_QUESTIONS)).map(q => q.opts ? Object.assign({}, q, { ordre: melange(q.opts.map((o, i) => i)) }) : q);
     S.qi = 0; S.bonnes = 0; question();
   }
   function question() {
