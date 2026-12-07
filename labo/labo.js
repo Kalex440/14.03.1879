@@ -505,7 +505,7 @@ window.Labo = (function () {
     const gouttes = n => { if (!el.offsetWidth || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
       for (let i = 0; i < n; i++) setTimeout(() => { const g = document.createElement("i"); g.className = "lb-lab-goutte"; el.appendChild(g); setTimeout(() => { g.remove(); const r = document.createElement("i"); r.className = "lb-lab-rond-eau"; el.appendChild(r); setTimeout(() => r.remove(), 600); }, 520); }, i * 160);
       lueur = Math.min(.7, lueur + .08); $("#lbLueur").style.opacity = lueur; };
-    $("#lbZone").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || b.getAttribute("role") === "radio" || b.dataset.d || /Note|Re$|Nouvel|Recommencer|Vide|Etal|Der|Dr$/.test(b.id + b.textContent)) return; anim("presse"); gouttes(/goutte|tg/i.test(b.id + b.textContent) ? 1 : 2); });
+    $("#lbZone").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled || b.getAttribute("role") === "radio" || b.dataset.d || b.dataset.asp || /Note|Re$|Nouvel|Recommencer|Vide|Etal|Der|Dr$|ValP|Prend/.test(b.id + b.textContent)) return; anim("presse"); gouttes(/goutte|tg/i.test(b.id + b.textContent) ? 1 : 2); });
     const surAspire = e => anim(e.detail ? "aspire" : ""); window.addEventListener("lb-aspire", surAspire);
     new MutationObserver((m, o) => { if (!document.body.contains(el)) { window.removeEventListener("lb-aspire", surAspire); o.disconnect(); } }).observe(document.body, { childList: true, subtree: true });
     $("#lbMaison").onclick = () => { if (confirm("Quitter ce TP ? Ta progression sur ce sujet sera perdue.")) location.hash = "#labo"; };

@@ -28,7 +28,7 @@ window.LaboSujets = (function () {
   /* ================= 0. Préparer une solution S (prélever à la pipette jaugée) — façon mini-jeu ================= */
   const prelevement = {
     id: "prelevement", titre: "Préparer une solution S", emoji: "🧪", domaine: "Chimie", niveau: "Seconde",
-    resume: "Prélever pile 10,0 mL à la pipette jaugée (maintiens pour aspirer !), verser, agiter et vérifier la concentration.",
+    resume: "Prélever pile 10,00 mL à la pipette jaugée en réglant au mL, au dixième puis au centième, verser, agiter et vérifier la concentration.",
     mission: "Prélever exactement 10,0 mL de solution S, les verser dans le bécher, vérifier la concentration et répondre aux questions.",
     init: () => ({ C: alea(.080, .120, .005), V: 10.0 }),
     contexte: d => `<p>Pour un TP de chimie, le professeur a besoin d'un bécher contenant <b>exactement 10,0 mL</b> de la solution S.</p><p>La solution S a une concentration <b>C = ${sci(d.C)} mol/L</b>. Prélève-la avec la verrerie adaptée, verse-la dans le bécher puis vérifie la concentration à l'agitateur-mesureur.</p>`,
@@ -38,11 +38,11 @@ window.LaboSujets = (function () {
     acceptes: ["pissette", "eau_dist", "papier_abs", "etiquettes", "erlenmeyer"],
     pieges: { eprouvette: "pas assez précise pour prélever exactement 10,0 mL : il faut une pipette jaugée.", pipette_graduee: "pour un volume fixe de 10,0 mL, la pipette jaugée est plus précise.", burette: "elle sert aux titrages, pas à prélever un volume fixe.", fiole_jaugee: "elle sert à préparer un volume précis de solution, pas à prélever." },
     ordre: ["Mettre blouse, lunettes et gants", "Prendre la pipette jaugée de 10,0 mL et sa propipette", "Prélever la solution S jusqu'au trait de jauge (bas du ménisque sur le trait)", "Verser le prélèvement dans le bécher", "Lancer l'agitation et vérifier la concentration"],
-    astuces: ["Pour prélever un volume fixe et précis, on choisit une pipette jaugée… et jamais à la bouche : propipette !", "On s'équipe toujours avant de toucher aux produits.", "Aspire franchement, puis relâche dès que le liquide arrive au trait : le bas du ménisque doit toucher le trait.", "n = C × V : pense à convertir 10,0 mL en litres (0,0100 L)."],
+    astuces: ["Pour prélever un volume fixe et précis, on choisit une pipette jaugée… et jamais à la bouche : propipette !", "On s'équipe toujours avant de toucher aux produits.", "Aspire d'abord mL par mL, puis affine au dixième et au centième de mL : le bas du ménisque doit toucher le trait.", "n = C × V : pense à convertir 10,0 mL en litres (0,0100 L)."],
     aide: {
       materiel: ["Il te faut de quoi prélever <b>exactement</b> 10,0 mL, un récipient pour recevoir le prélèvement et de quoi agiter.", "La liste : pipette jaugée de 10,0 mL + propipette, bécher, agitateur magnétique. Et blouse, lunettes, gants !"],
       protocole: ["On s'équipe d'abord, puis on prend la verrerie, on prélève, on verse et on vérifie."],
-      manip: ["Maintiens le bouton « Aspirer » : le liquide monte dans la pipette. Relâche quand le bas du ménisque est sur le trait rouge.", "Si tu dépasses le trait, vide la pipette (bouton « Vider ») et recommence.", "Verse ensuite tout le prélèvement dans le bécher, puis lance l'agitation."],
+      manip: ["Utilise le « + » de la ligne 1 mL pour monter vite, puis la ligne 0,10 mL et enfin la ligne 0,01 mL pour arriver pile à 10,00 mL.", "Si tu dépasses le trait, le « − » laisse redescendre le liquide. Quand tu es à 10,00 mL, clique sur « Valider le prélèvement ».", "Verse ensuite tout le prélèvement dans le bécher, puis lance l'agitation."],
       questions: ["n = C × V avec V en litres : 10,0 mL = 1,00 × 10⁻² L."]
     },
     manip(z, ctx) {
@@ -63,12 +63,12 @@ window.LaboSujets = (function () {
           <rect class="lb-barreau" x="62" y="332" width="16" height="4" rx="2" fill="#fff" stroke="#8a93a3"/>
         </svg></div>
         <div class="lb-manip-r">
-          <div class="lb-lecture">Volume dans la pipette<br><b id="pV">0,0 mL</b></div>
+          <div class="lb-lecture">Volume dans la pipette<br><b id="pV">0,00 mL</b></div>
           <div id="pCmd"></div>
           <p class="lb-petit">Bécher : <b id="pVb">0,0 mL</b> · Solution S : ${sci(d.C)} mol/L</p></div>`;
       const q = s => z.querySelector(s);
       const dessine = () => {
-        q("#pLiq").setAttribute("y", yBas - h(Vp)); q("#pLiq").setAttribute("height", h(Vp)); q("#pV").textContent = ctx.fr(Vp, 1) + " mL";
+        q("#pLiq").setAttribute("y", yBas - h(Vp)); q("#pLiq").setAttribute("height", h(Vp)); q("#pV").textContent = ctx.fr(Vp) + " mL";
         q("#pBec").setAttribute("y", 336 - Vb * 2.2); q("#pBec").setAttribute("height", Vb * 2.2); q("#pVb").textContent = ctx.fr(Vb, 1) + " mL";
       };
       const cmd = html => { q("#pCmd").innerHTML = `<div class="lb-btns">${html}</div>`; };
@@ -76,18 +76,19 @@ window.LaboSujets = (function () {
         if (ctx.etape) ctx.etape(Math.min(st, 3));
         if (st === 0) { cmd(bt("pPrend", "🧪 Prendre la pipette jaugée + propipette", "lb-btn-violet")); q("#pPrend").onclick = () => { st = 1; ctx.son("clic"); ctx.msg("Parfait ! Pipette jaugée de 10,0 mL et propipette en main.", "ok"); etape(); }; }
         else if (st === 1) {
-          cmd(`${bt("pAsp", "⬆ Maintiens pour aspirer", "lb-btn-or")}${bt("pVide", "↩ Vider la pipette", "lb-btn-clair")}`);
-          const b = q("#pAsp");
-          const stop = () => { if (!timer) return; clearInterval(timer); timer = null; window.dispatchEvent(new CustomEvent("lb-aspire", { detail: false }));
-            if (Vp > 10.25) ctx.msg(`Trop haut (${ctx.fr(Vp, 1)} mL) : le bas du ménisque a dépassé le trait. Vide la pipette et recommence.`, "ko");
-            else if (Vp >= 9.75) { st = 2; ctx.son("ok"); ctx.msg(`Bravo ! Le bas du ménisque est sur le trait : ${ctx.fr(Vp, 1)} mL. 🎯`, "ok"); etape(); }
-            else ctx.msg(`${ctx.fr(Vp, 1)} mL : pas encore au trait. Continue d'aspirer.`, ""); };
-          b.onpointerdown = e => { e.preventDefault(); if (timer) return; window.dispatchEvent(new CustomEvent("lb-aspire", { detail: true }));
-            timer = setInterval(() => { Vp = Math.min(15, Math.round((Vp + (Vp > 8.5 ? .05 : .25)) * 100) / 100); dessine(); if (Vp >= 15) stop(); }, 60); };
-          b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
-          b.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); Vp = Math.min(15, Math.round((Vp + .25) * 100) / 100); dessine(); } };
-          b.onkeyup = e => { if (e.key === " " || e.key === "Enter") { timer = 1; stop(); } };
-          q("#pVide").onclick = () => { Vp = 0; dessine(); ctx.msg("Pipette vidée : recommence l'aspiration.", ""); };
+          /* trois réglages : 1 mL, 0,10 mL et 0,01 mL ; « + » aspire, « − » laisse redescendre */
+          const pas = [[1, "1 mL"], [.1, "0,10 mL"], [.01, "0,01 mL"]];
+          cmd(`<div class="lb-asp">${pas.map(([v, t], k) => `<div class="lb-asp-l"><button type="button" class="lb-btn lb-dose-b" data-asp="-${v}" aria-label="Laisser redescendre ${t}">−</button><span class="lb-asp-v">${t}</span><button type="button" class="lb-btn lb-dose-b" data-asp="${v}" aria-label="Aspirer ${t}">+</button></div>`).join("")}</div>
+            ${bt("pValP", "✔ Valider le prélèvement", "lb-btn-vert")}${bt("pVide", "↩ Vider la pipette", "lb-btn-clair")}`);
+          q("#pCmd").querySelectorAll("[data-asp]").forEach(b => b.onclick = () => {
+            const dv = +b.dataset.asp; Vp = Math.max(0, Math.min(15, Math.round((Vp + dv) * 100) / 100)); dessine(); ctx.son("clic");
+            window.dispatchEvent(new CustomEvent("lb-aspire", { detail: dv > 0 })); setTimeout(() => window.dispatchEvent(new CustomEvent("lb-aspire", { detail: false })), 500);
+            ctx.msg(Vp > 10 ? `${ctx.fr(Vp)} mL : le bas du ménisque est <b>au-dessus</b> du trait. Laisse redescendre avec « − ».` : Vp === 10 ? "Le bas du ménisque est pile sur le trait ! Valide ton prélèvement. 🎯" : `${ctx.fr(Vp)} mL : continue d'aspirer jusqu'au trait (10,00 mL).`, Vp === 10 ? "ok" : "");
+          });
+          q("#pValP").onclick = () => {
+            if (Math.abs(Vp - 10) > .015) { ctx.msg(`${ctx.fr(Vp)} mL : le bas du ménisque n'est pas sur le trait. Ajuste avec les + et − (0,01 mL près du trait).`, "ko"); return; }
+            st = 2; ctx.son("ok"); ctx.msg(`Bravo ! ${ctx.fr(Vp)} mL : le bas du ménisque est sur le trait. 🎯`, "ok"); etape(); };
+          q("#pVide").onclick = () => { Vp = 0; dessine(); ctx.msg("Pipette vidée : recommence le prélèvement.", ""); };
         }
         else if (st === 2) { cmd(bt("pVerse", "💧 Verser dans le bécher (clique plusieurs fois)", "lb-btn-violet"));
           q("#pVerse").onclick = () => { const dv = Math.min(Vp, 2.5); Vp = Math.round((Vp - dv) * 100) / 100; Vb = Math.round((Vb + dv) * 100) / 100; dessine(); ctx.son("clic");

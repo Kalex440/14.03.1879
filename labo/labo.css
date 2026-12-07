@@ -406,3 +406,8 @@
   .lb-lab-retour .lb-msg{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.lb-lab-pointe,.lb-lab-rond.lb-pulse,.lb-lab-eleve,.lb-lab-eleve.presse,.lb-lab-eleve.aspire{animation:none}}
+
+/* Prélèvement : trois réglages (1 mL, 0,10 mL, 0,01 mL) avec − et + */
+.lb-asp{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.lb-asp-l{display:flex;align-items:center;gap:10px}
+.lb-asp-v{min-width:110px;text-align:center;font:700 18px/1.2 "Nunito",sans-serif;color:#3b2a1a;background:#fbf3e4;border:2px solid #d9c3a0;border-radius:12px;padding:8px 10px}
