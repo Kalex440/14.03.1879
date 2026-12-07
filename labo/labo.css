@@ -477,3 +477,19 @@
 .lb-sombre .lb-perso-prof .lp-img{width:170px}
 body:has(.lb-sombre) .fil,body:has(.lb-sombre) .fil a{color:#cfd6ff}
 @media (max-width:700px){.lb-sombre .lb-chat-btn .lp-img{width:64px}}
+/* mode sombre : messages, barre de progression, chat, fête de fin (même lisibilité qu'en clair) */
+.lb-sombre .lb-ok{background:rgba(31,122,68,.22);border-color:#3fbf73;color:#c9f7da}
+.lb-sombre .lb-ko{background:rgba(192,57,43,.2);border-color:#e0675a;color:#ffd6d1}
+.lb-sombre .lb-ok b,.lb-sombre .lb-ko b,.lb-sombre .lb-ok p,.lb-sombre .lb-ko p{color:inherit}
+.lb-sombre .lb-feu{background:rgba(31,122,68,.3);border-color:#3fbf73;color:#c9f7da}
+.lb-sombre .lb-feu b{color:#e6ffef}
+.lb-sombre .lb-barre{background:#0d1233;border-color:#3b4aa0}
+.lb-sombre .lb-barre b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lb-sombre .lb-rapide{background:rgba(40,30,100,.85);border-color:#7d6bff;color:#e3d9ff}
+.lb-sombre .lb-chat-rapide{border-top-color:#2c3778}
+.lb-sombre .lb-chat-saisie{border-top-color:#2c3778}
+.lb-sombre .lb-m.moi{background:linear-gradient(#3a7bff,#2b3fcf);color:#fff}
+.lb-sombre [class^="pg-"] b,.lb-sombre [class*=" pg-"] b,.lb-sombre [class^="pg-"] p{color:inherit}
+.lb-sombre .lb-opt.bon{background:rgba(31,122,68,.35);border-color:#3fbf73}
+.lb-sombre .lb-opt.faux{background:rgba(192,57,43,.3);border-color:#e0675a}
+.lb-sombre .lb-detail td{border-color:#3b4aa0}
