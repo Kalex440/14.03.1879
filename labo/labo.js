@@ -1,7 +1,7 @@
 /* =====================================================================
    🧪 Labo ECE : l'élève s'entraîne à l'épreuve pratique de physique-chimie.
    Déroulé d'un sujet (adresse #labo/<id>) :
-     0. le prof animal donne le sujet  →  le chrono de 60 s démarre
+     0. le prof animal donne le sujet  →  le chrono de 60 minutes démarre (comme le jour de l'épreuve)
      1. Préparer son matériel (le prendre dans « Matériel disponible »)
      2. Réaliser la manipulation : remettre le protocole dans l'ordre,
         puis la manip simulée (mesures avec un peu de « bruit », comme en vrai)
@@ -127,7 +127,7 @@ window.Labo = (function () {
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["ECE", "#physique-chimie/@ece"], ["Labo virtuel", ""]]) : ""}
       <div class="lb-accueil">
         <div class="lb-hero"><span class="lb-anim-prof">${perso("panda", 120)}</span>
-          <div><h1>🧪 Labo virtuel ECE</h1><p>Entraîne-toi à l'épreuve pratique : ton prof te donne un sujet, le <b>chrono de 60 s</b> démarre. Équipe-toi avec le bon matériel, réalise la manip, appelle le prof pour obtenir son <b>feu vert</b>, puis réponds aux questions.</p>
+          <div><h1>🧪 Labo virtuel ECE</h1><p>Entraîne-toi à l'épreuve pratique : ton prof te donne un sujet, le <b>chrono de 60 minutes</b> démarre, comme le jour de l'épreuve. Équipe-toi avec le bon matériel, réalise la manip, appelle le prof pour obtenir son <b>feu vert</b>, puis réponds aux questions.</p>
           <p class="lb-petit">Ton prof, c'est <b>Pr Bambou</b> 🐼. Besoin d'aide ? <b>Pr Minou</b>, le chat du labo, répond à tes questions pendant le TP.</p></div></div>
         <h2>Choisis ton sujet</h2>
         <div class="lb-sujets">${SJ.map(s => { const b = LSget("labo:" + s.id, null); return `
@@ -138,9 +138,9 @@ window.Labo = (function () {
             <span class="lb-sujet-bas">${b ? `${etoiles(b.etoiles)} meilleure note : ${fr(b.best, 1).replace(/,0$/, "")}/20` : "Pas encore tenté"}</span></a>`; }).join("")}</div>
         <p><button class="lb-btn lb-btn-or" id="lbHasard" type="button">🎲 Sujet surprise (comme le jour de l'épreuve)</button></p>
         <div class="lb-carte lb-regles"><h2>Comment c'est noté ?</h2><ul>
-          <li>🧰 <b>Matériel</b> : 4,5 pts (moins si tu dois t'y reprendre)</li><li>📋 <b>Protocole dans l'ordre</b> : 3 pts</li>
-          <li>🔬 <b>Manipulation</b> : 4 pts si le prof valide tes résultats au premier appel</li><li>❓ <b>Questions</b> : 7 pts</li>
-          <li>⚡ <b>Bonus chrono</b> : +0,5 pt par étape finie avant la fin des 60 s</li><li>🐱 Les 2 premiers coups de main de Pr Minou sont gratuits, ensuite −0,25 pt chacun.</li></ul>
+          <li>🧰 <b>Matériel</b> : 5 pts (moins si tu dois t'y reprendre)</li><li>📋 <b>Protocole dans l'ordre</b> : 3 pts</li>
+          <li>🔬 <b>Manipulation</b> : 4 pts si le prof valide tes résultats au premier appel</li><li>❓ <b>Questions</b> : 8 pts</li>
+          <li>⏱️ <b>Chrono</b> : tu as 60 minutes pour tout le TP. Après, tu peux finir, mais tu perds 1 pt.</li><li>🐱 Les 2 premiers coups de main de Pr Minou sont gratuits, ensuite −0,25 pt chacun.</li></ul>
           <p class="lb-petit">Les valeurs changent à chaque essai : tu peux refaire un sujet autant de fois que tu veux. Ta meilleure note compte pour ton XP.</p>
           <p><button class="lb-btn lb-btn-clair" id="lbSon" type="button">${LSget("labo:son", true) ? "🔊 Sons activés" : "🔇 Sons coupés"}</button></p></div>
       </div>`;
@@ -151,13 +151,13 @@ window.Labo = (function () {
   /* ---------- une séance de TP ---------- */
   function seance(main, sj) {
     S = { sj, d: sj.init(), etape: 0, choix: new Set(), essaisMat: 0, essaisOrdre: 0, ordre: [], ordreOk: false, res: null, appels: 0, feuVert: false,
-      qs: null, qi: 0, bonnes: 0, aides: 0, aideIdx: {}, bonus: 0, chrono: null, main, notes: [], fini: false };
+      qs: null, qi: 0, bonnes: 0, aides: 0, aideIdx: {}, chrono: null, main, notes: [], fini: false };
     main.innerHTML = `${A.fil ? A.fil([["Accueil", "#"], ["Physique-Chimie", "#physique-chimie"], ["Labo virtuel ECE", "#labo"], [sj.titre, ""]]) : ""}
     <div class="lb" style="--c:#b54708">
       <div class="lb-top">
         <div class="lb-titre"><span class="lb-titre-ic" aria-hidden="true">🧪</span><div><b>TP : ECE</b><small>Physique-Chimie & SVT</small></div></div>
         <div class="lb-chrono" id="lbChrono" role="timer" aria-label="Temps restant"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="48" class="fd"/><circle cx="60" cy="64" r="48" class="arc" pathLength="100"/><rect x="52" y="4" width="16" height="9" rx="3" class="bt"/><rect x="88" y="16" width="10" height="8" rx="2" transform="rotate(40 93 20)" class="bt"/></svg>
-          <b id="lbTemps">01:00</b><small id="lbTempsTxt">Temps restant</small></div>
+          <b id="lbTemps">60:00</b><small id="lbTempsTxt">Temps restant</small></div>
         <div class="lb-mission"><b><span aria-hidden="true">🎯</span> Ta mission</b><p>${esc(sj.mission)}</p></div>
         <ol class="lb-pastilles" aria-label="Étapes">${ETAPES.map((e, i) => `<li data-i="${i + 1}" title="${esc(e)}"><span>${i + 1}</span></li>`).join("")}</ol>
       </div>
@@ -211,30 +211,34 @@ window.Labo = (function () {
     ul.innerHTML = S.notes.length ? S.notes.map(n => `<li>${n}</li>`).join("") : `<li class="lb-petit">Tes mesures s'écriront ici.</li>`;
   }
 
-  /* ---------- le chrono de 60 s (il repart à chaque étape ; à 0 il continue en rouge, sans bloquer) ---------- */
-  function arreterChrono() { if (S && S.chrono) { clearInterval(S.chrono.id); S.chrono = null; } }
+  /* ---------- le chrono de 60 minutes pour tout le TP (à 0 il continue en rouge, sans bloquer : −1 pt) ---------- */
+  const DUREE = 3600;
+  const mmss = x => String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(Math.floor(x % 60)).padStart(2, "0");
+  function arreterChrono() { if (S && S.chrono) { clearInterval(S.chrono.id); S.chrono.id = null; } }
   function lancerChrono() {
-    arreterChrono();
+    if (S.chrono) return;
     const t0 = Date.now(), el = $("#lbChrono");
-    S.chrono = { t0, id: setInterval(tic, 250), dernier: 61 };
+    const moi = { t0, dernier: DUREE + 1 }; S.chrono = moi; moi.id = setInterval(tic, 250);
     tic();
     function tic() {
-      if (!S || !el || !document.body.contains(el)) { if (S) arreterChrono(); return; }
-      const r = 60 - (Date.now() - t0) / 1000, s = Math.ceil(r);
-      el.classList.toggle("urgent", r <= 10 && r > 0); el.classList.toggle("fini", r <= 0);
-      el.querySelector(".arc").style.strokeDashoffset = String(100 - Math.max(0, r) / 60 * 100);
-      $("#lbTemps").textContent = r > 0 ? (s >= 60 ? "01:00" : "00:" + String(s).padStart(2, "0")) : "+" + String(Math.floor(-r / 60)).padStart(2, "0") + ":" + String(Math.floor(-r % 60)).padStart(2, "0");
+      if (!el || !document.body.contains(el) || !S || S.chrono !== moi) { clearInterval(moi.id); return; }
+      const r = DUREE - (Date.now() - moi.t0) / 1000, s = Math.ceil(r);
+      el.classList.toggle("urgent", r <= 300 && r > 0); el.classList.toggle("fini", r <= 0);
+      el.querySelector(".arc").style.strokeDashoffset = String(100 - Math.max(0, r) / DUREE * 100);
+      $("#lbTemps").textContent = r > 0 ? mmss(s) : "+" + mmss(-r);
       $("#lbTempsTxt").textContent = r > 0 ? "Temps restant" : "Temps dépassé";
-      if (s !== S.chrono.dernier) { if (s <= 5 && s > 0) son("tic"); if (s === 0) { son("ko"); bulle("⏰ Les 60 secondes sont passées ! Pas de panique : continue, tu perds seulement le bonus ⚡ de cette étape."); } S.chrono.dernier = s; }
+      if (s !== moi.dernier) {
+        if (s === 600) bulle("⏰ Plus que <b>10 minutes</b> : pense à appeler le prof pour faire valider tes résultats !");
+        if (s === 300) { son("tic"); bulle("⏰ Plus que <b>5 minutes</b> !"); }
+        if (s <= 10 && s > 0) son("tic");
+        if (s === 0) { son("ko"); bulle("⏰ Les 60 minutes sont écoulées ! Termine quand même ton TP : tu perds seulement 1 point."); }
+        moi.dernier = s;
+      }
     }
   }
-  /* étape terminée : bonus si le chrono n'est pas à 0 */
-  function stopChrono() {
-    if (!S || !S.chrono) return false;
-    const ok = (Date.now() - S.chrono.t0) / 1000 <= 60; arreterChrono();
-    if (ok) { S.bonus += .5; toast("⚡ Bonus chrono : +0,5 pt"); }
-    return ok;
-  }
+  /* temps passé (en secondes) */
+  const tempsPasse = () => S && S.chrono ? ((S.chrono.fin || Date.now()) - S.chrono.t0) / 1000 : 0;
+  function stopChrono() { if (S && S.chrono && !S.chrono.fin) { S.chrono.fin = Date.now(); arreterChrono(); } }
   function toast(t) { const w = $(".lb"); if (!w) return; const d = document.createElement("div"); d.className = "lb-toast"; d.setAttribute("role", "status"); d.textContent = t; w.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
   /* ---------- navigation entre les étapes ---------- */
@@ -249,20 +253,20 @@ window.Labo = (function () {
       w.innerHTML = `<div class="lb-carte lb-sujet-ece"><div class="lb-sujet-tete"><span class="lb-tag ${S.sj.domaine === "Chimie" ? "ch" : "ph"}">${esc(S.sj.domaine)}</span><span class="lb-tag">${esc(S.sj.niveau)}</span><span class="lb-tag">Sujet ECE</span></div>
         <h2>${S.sj.emoji} ${esc(S.sj.titre)}</h2><div class="lb-contexte">${S.sj.contexte(S.d)}</div>
         <div class="lb-donnees"><b>Données</b>${S.sj.donnees(S.d)}</div>
-        <p class="lb-petit">Quand tu cliques sur « Commencer », le chrono de 60 secondes démarre : prends dans <b>Matériel disponible</b> tout ce qu'il faut pour réaliser le TP.</p>
+        <p class="lb-petit">Quand tu cliques sur « Commencer », le chrono de 60 minutes démarre (comme le jour de l'épreuve) : prends dans <b>Matériel disponible</b> tout ce qu'il faut pour réaliser le TP.</p>
         <button class="lb-btn lb-btn-vert lb-gros" id="lbGo" type="button">▶ Commencer : le chrono démarre</button></div>`;
       dr.innerHTML = `<div class="lb-carte"><h3>🧰 Matériel disponible</h3><p class="lb-petit">La réserve s'ouvre quand tu commences.</p></div>`;
       w.querySelector("#lbGo").onclick = () => { son("ok"); allerEtape(1); };
       return;
     }
     if (n === 1) { etapeMateriel(); lancerChrono(); return; }
-    if (n === 2) { etapeOrdre(); lancerChrono(); return; }
-    if (n === 3) { arreterChrono(); etapeQuestions(); lancerChrono(); }
+    if (n === 2) { etapeOrdre(); return; }
+    if (n === 3) etapeQuestions();
   }
 
   /* ----- étape 1 : le matériel ----- */
   function etapeMateriel() {
-    bulle(`Voici ton sujet : <b>${esc(S.sj.titre)}</b>. Équipe-toi avec le matériel nécessaire, sans oublier la sécurité. Le chrono tourne !`);
+    bulle(`Voici ton sujet : <b>${esc(S.sj.titre)}</b>. Équipe-toi avec le matériel nécessaire, sans oublier la sécurité. Le chrono de 60 minutes tourne !`);
     astuce(S.sj.astuces[0] || "N'oublie pas la sécurité !");
     barre(.1, "Préparation du matériel");
     const dr = $("#lbDroite");
@@ -305,7 +309,7 @@ window.Labo = (function () {
     const extras = [...choix].filter(x => !utiles.has(x) && !sj.pieges[x]);
     const trop = extras.length > 4;
     if (!manque.length && !secu.length && !pieges.length && !trop) {
-      son("ok"); stopChrono();
+      son("ok");
       S.notes.push(`🧰 Matériel validé (${S.essaisMat} essai${S.essaisMat > 1 ? "s" : ""})`); majNotes();
       const plus = extras.length ? `<p class="lb-petit">Tu as aussi pris : ${extras.map(x => esc(MAT[x].nom)).join(", ")}. Pas indispensable, mais ça ne gêne pas.</p>` : "";
       $("#lbFb").innerHTML = `<div class="lb-ok">🎉 Parfait, tu as tout ce qu'il faut !</div>${plus}`;
@@ -349,9 +353,9 @@ window.Labo = (function () {
       S.essaisOrdre++;
       const bons = S.ordre.filter((x, i) => x === i).length;
       if (bons === sj.ordre.length) {
-        son("ok"); S.ordreOk = true; stopChrono(); S.notes.push(`📋 Protocole remis dans l'ordre (${S.essaisOrdre} essai${S.essaisOrdre > 1 ? "s" : ""})`); majNotes();
+        son("ok"); S.ordreOk = true; S.notes.push(`📋 Protocole remis dans l'ordre (${S.essaisOrdre} essai${S.essaisOrdre > 1 ? "s" : ""})`); majNotes();
         bulle(`Ton protocole est correct ! À toi de <b>manipuler</b>. Quand tu as ton résultat, <b>appelle-moi</b> pour que je le vérifie.`);
-        etapeManip(); lancerChrono(); return;
+        etapeManip(); return;
       }
       son("ko");
       const premier = S.ordre.findIndex((x, i) => x !== i);
@@ -397,7 +401,7 @@ window.Labo = (function () {
       if (!S) return;
       const v = S.sj.verifier(S.res, S.d);
       if (v.ok) {
-        S.feuVert = true; son("fin"); stopChrono();
+        S.feuVert = true; son("fin");
         bulle(`✅ <b>Résultats plausibles !</b> ${v.msg || ""} Tu as le feu vert : passe aux questions.`);
         $("#lbFeu").hidden = false; $("#lbPasser").hidden = false; $("#lbPasser").focus();
         barre(.8, "Feu vert du prof !");
@@ -448,9 +452,9 @@ window.Labo = (function () {
   /* ----- la note finale ----- */
   function bilan() {
     stopChrono(); S.fini = true; majEtapes();
-    const mat = Math.max(1, 4.5 - 1.5 * (S.essaisMat - 1)), ordre = Math.max(0, 3 - (S.essaisOrdre - 1)), manip = S.appels <= 1 ? 4 : S.appels === 2 ? 3 : 2;
-    const ques = 7 * S.bonnes / S.qs.length, aide = -Math.min(1.5, .25 * Math.max(0, S.aides - 2));
-    const note = Math.max(0, Math.min(20, Math.round((mat + ordre + manip + ques + S.bonus + aide) * 2) / 2));
+    const mat = Math.max(1.5, 5 - 1.5 * (S.essaisMat - 1)), ordre = Math.max(0, 3 - (S.essaisOrdre - 1)), manip = S.appels <= 1 ? 4 : S.appels === 2 ? 3 : 2;
+    const ques = 8 * S.bonnes / S.qs.length, aide = -Math.min(1.5, .25 * Math.max(0, S.aides - 2)), duree = tempsPasse(), retard = duree > DUREE ? -1 : 0;
+    const note = Math.max(0, Math.min(20, Math.round((mat + ordre + manip + ques + aide + retard) * 2) / 2));
     const et = note >= 16 ? 3 : note >= 12 ? 2 : note >= 8 ? 1 : 0;
     const old = LSget("labo:" + S.sj.id, null), record = !old || note > old.best;
     LSset("labo:" + S.sj.id, { best: Math.max(note, old ? old.best : 0), etoiles: Math.max(et, old ? old.etoiles : 0), fois: (old ? old.fois : 0) + 1 });
@@ -461,11 +465,11 @@ window.Labo = (function () {
     $("#lbAppel").hidden = true; $("#lbFeu").hidden = true; $("#lbPasser").hidden = true;
     bulle(note >= 16 ? `Excellent travail ! Tu es prêt(e) pour le jour J. 🏆` : note >= 10 ? `Bon travail ! Encore un essai pour viser les 3 étoiles ?` : `Ne te décourage pas : refais ce sujet, les valeurs changent à chaque fois.`);
     const ligne = (ic, t, p, m) => `<tr><td>${ic} ${t}</td><td><b>${fr(p, 2).replace(/,00$/, "").replace(/0$/, "")}</b>${m ? " / " + String(m).replace(".", ",") : ""}</td></tr>`;
-    $("#lbWork").innerHTML = `<div class="lb-carte lb-bilan"><h2>🏁 TP terminé !</h2>
+    $("#lbWork").innerHTML = `<div class="lb-carte lb-bilan"><h2>🏁 TP terminé !</h2><p class="lb-petit">⏱️ Temps passé : ${mmss(duree)} sur 60:00</p>
       <div class="lb-note"><b>${fr(note, 1).replace(/,0$/, "")}</b><span>/20</span></div>
       <div class="lb-etoiles" role="img" aria-label="${et} étoile${et > 1 ? "s" : ""} sur 3">${[0, 1, 2].map(i => `<span class="${i < et ? "on" : ""}" style="--d:${i * .25}s">★</span>`).join("")}</div>
       ${record && old ? `<p class="lb-record">🎉 Nouveau record sur ce sujet !</p>` : ""}
-      <table class="lb-detail">${ligne("🧰", "Matériel", mat, 4.5)}${ligne("📋", "Protocole", ordre, 3)}${ligne("🔬", "Manipulation", manip, 4)}${ligne("❓", `Questions (${S.bonnes}/${S.qs.length})`, ques, 7)}${ligne("⚡", "Bonus chrono", S.bonus)}${aide ? ligne("🐱", `Coups de main (${S.aides})`, aide) : ""}</table>
+      <table class="lb-detail">${ligne("🧰", "Matériel", mat, 5)}${ligne("📋", "Protocole", ordre, 3)}${ligne("🔬", "Manipulation", manip, 4)}${ligne("❓", `Questions (${S.bonnes}/${S.qs.length})`, ques, 8)}${retard ? ligne("⏱️", "Temps dépassé", retard) : ""}${aide ? ligne("🐱", `Coups de main (${S.aides})`, aide) : ""}</table>
       <div class="lb-fin-btns"><a class="lb-btn lb-btn-vert" href="#labo/${esc(S.sj.id)}" id="lbRefaire">🔁 Refaire (nouvelles valeurs)</a><a class="lb-btn" href="#labo">🧪 Autre sujet</a><a class="lb-btn lb-btn-clair" href="#physique-chimie/@ece">📘 Revoir les fiches ECE</a></div></div>`;
     $("#lbRefaire").onclick = e => { e.preventDefault(); seance(S.main, S.sj); window.scrollTo(0, 0); };
     try { window.Pedago && Pedago.fete($(".lb-bilan"), note / 20, note >= 16 ? "Labo réussi ! 🧪" : null); } catch (e) {}
@@ -491,7 +495,7 @@ window.Labo = (function () {
     r.querySelectorAll("button").forEach(b => b.onclick = () => { dire("eleve", b.textContent); repondre(b.textContent); });
   }
   const FAQ = [
-    [/chrono|temps|minute|60/, "Le chrono de 60 s repart à chaque étape. Il ne bloque rien : si tu finis l'étape avant 0, tu gagnes un bonus ⚡ de 0,5 pt."],
+    [/chrono|temps|minute|60/, "Tu as 60 minutes pour tout le TP, comme le jour de l'épreuve. Le chrono ne bloque rien : si tu dépasses, tu peux finir, mais tu perds 1 point."],
     [/securit|blouse|lunette|gant|protection/, "En chimie : blouse en coton fermée, lunettes de protection, et gants dès qu'on manipule un produit corrosif (acide, soude) ou toxique. Cheveux attachés ! En physique (optique, ondes), pas besoin de blouse, mais attention au laser."],
     [/pipette|preleve/, "Pour prélever un volume <b>précis</b> (10,0 mL), on utilise une pipette jaugée avec une propipette (jamais à la bouche). La pipette graduée est moins précise, l'éprouvette encore moins."],
     [/fiole|dilu/, "Une dilution se fait dans une <b>fiole jaugée</b> : on y verse le prélèvement, on complète aux 2/3, on agite, puis on ajuste au trait de jauge (bas du ménisque) et on homogénéise."],
