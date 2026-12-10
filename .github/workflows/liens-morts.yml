@@ -1,0 +1,47 @@
+# 3. Chasse aux liens morts : chaque lundi à 8 h (heure de La Réunion).
+#    Teste les liens vers d'autres sites dans les chapitres et les pages.
+#    S'il y en a de cassés, une « issue » (fiche) « Liens morts » est créée ou mise à jour
+#    dans l'onglet Issues du dépôt, et GitHub t'envoie un e-mail.
+name: Liens morts
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # lundi 04:00 UTC = 08:00 à La Réunion
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tester les liens
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --max-retries 3 --timeout 30
+            --accept 200..=299,403,429
+            --exclude "kalex440\.github\.io"
+            "contenu/**/*.md" "**/*.html"
+          output: ./liens-morts.md
+          fail: false
+      - name: Chercher une fiche « Liens morts » déjà ouverte
+        id: fiche
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --label liens-morts --state open --json number --jq '.[0].number')" >> "$GITHUB_OUTPUT"
+      - name: Ouvrir ou mettre à jour la fiche « Liens morts »
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Liens morts sur le site
+          content-filepath: ./liens-morts.md
+          labels: liens-morts
+          issue-number: ${{ steps.fiche.outputs.numero }}

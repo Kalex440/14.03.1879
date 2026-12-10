@@ -293,6 +293,18 @@ Elle reprend tout le site 25.05.1976 dans le dossier `nature-justice/`. Elle gar
 - Si tu modifies ou ajoutes un cours, les phrases nouvelles sont lues par la voix de l'appareil, en attendant : demande à Claude de « réenregistrer la voix de Ti Kamé » (outils dans le dossier du projet `sites/outils-voix/`).
 - Podcast d'un chapitre : `contenu/<matière>/podcasts/<chapitre>.mp3` + `.txt` (texte). La carte 🎧 n'apparaît que si le fichier existe.
 
+---
+
+## Les contrôles automatiques (onglet « Actions » sur GitHub)
+
+Trois robots surveillent le site. Tu n'as rien à lancer.
+
+1. **Vérifier les chapitres** : à chaque modification de `contenu/`, il vérifie que chaque nom dans `chapitres.txt` a bien son fichier `.md`, que chaque question de QCM a au moins 2 réponses dont une bonne (`+`), et que les images existent. Si c'est cassé, une croix rouge ❌ apparaît et GitHub t'envoie un e-mail. Clique sur la croix pour voir **le fichier et la ligne** à corriger.
+2. **Version de l'appli hors ligne** : chaque modification change toute seule le numéro de version de `sw.js`, pour que les téléphones des élèves récupèrent les nouveaux cours. Tu verras des enregistrements « Appli hors ligne : version … » faits par `github-actions` : c'est normal.
+3. **Liens morts** : chaque lundi à 8 h, un robot teste les liens vers d'autres sites. S'il en trouve de cassés, une fiche « Liens morts sur le site » apparaît dans l'onglet **Issues**, avec la liste. Corrige les liens, puis ferme la fiche.
+
+Pour lancer un contrôle à la main : onglet **Actions** → choisis le contrôle → **Run workflow**.
+
 ## 11. Fiches, défis, veille du bac, sujets blancs, nouveautés
 
 - **📝 Fiche condensée** : ajoute à la fin d'un chapitre une section `## Fiche` (l'essentiel en une page). Un onglet « Fiche condensée » apparaît dans « Apprendre », avec un bouton pour l'imprimer.
@@ -324,5 +336,5 @@ Les 10 sujets simulés (titrage colorimétrique du vinaigre, dilution, étalonna
 - Le site s'installe comme une appli (icône de Ti Kamé, plein écran) : guide élèves sur la page `#installer` (lien « 📲 Installer l'appli » en bas de chaque page, visible même sans être connecté).
 - Fichiers : `manifest.webmanifest` (nom, couleurs, icônes), `sw.js` (mode hors ligne), `appli/` (icônes, `appli.js`, `appli.css`, `generer-icones.py`).
 - Rien à faire quand tu ajoutes un chapitre : l'appli lit `matieres.txt` et chaque `chapitres.txt`, et se met à jour toute seule quand l'élève est connecté (les cours viennent toujours d'Internet en priorité).
-- Pour forcer tout le monde à repartir de zéro : changer `VERSION` en haut de `sw.js`.
+- `VERSION` en haut de `sw.js` change toute seule à chaque modification du site (contrôle « Version de l'appli hors ligne »). Pas besoin d'y toucher.
 - Les audios (`contenu/voix/`, podcasts) ne sont pas copiés hors ligne (trop lourds).
