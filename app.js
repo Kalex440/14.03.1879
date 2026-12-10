@@ -225,6 +225,7 @@
       <h1 style="--c:${esc(m.couleur)}" class="tmat"><span aria-hidden="true">${esc(mod ? mod.icone : m.icone)}</span> ${esc(mod ? mod.nom : m.nom)}</h1><div class="rule"></div>
       ${mod ? (mod.desc ? `<p class="mut">${esc(mod.desc)}</p>` : "") : m.desc ? `<p class="mut">${esc(m.desc)}</p>` : ""}
       ${mod && mod.id === "ece" && m.id === "physique-chimie" && window.Labo ? LABO_INVIT : ""}
+      ${!mod && window.Tableau ? Tableau.invitation(m.id, esc) : ""}
       ${pres.trim() ? (() => { const e = entete(pres.includes("\n---") ? pres : "---\n" + pres); const libre = (e.infos.style || "").toLowerCase() === "libre";
         return `<div class="${libre ? "presentation" : "affiche"}" style="--c:${esc(m.couleur)}">${md(e.corps)}</div>`; })() : ""}
       ${chaps.length ? `<div class="grid2">${chaps.map(c => {
@@ -257,6 +258,7 @@
       ${pres.trim() ? (() => { const e = entete(pres.includes("\n---") ? pres : "---\n" + pres); const libre = (e.infos.style || "").toLowerCase() === "libre";
         return `<div class="${libre ? "presentation" : "affiche"}" style="--c:${esc(m.couleur)}">${md(e.corps)}</div>`; })() : ""}
       ${m.id === "physique-chimie" && window.Labo ? LABO_INVIT : ""}
+      ${window.Tableau ? Tableau.invitation(m.id, esc) : ""}
       <h2 class="mod-titre">Choisis un module</h2>
       <div class="modules">${mods.map((x, i) => { const f = infos[i]; return `
         <a class="tile module" href="#${esc(m.id)}/@${esc(x.id)}" style="--c:${esc(m.couleur)}">
@@ -699,7 +701,7 @@
 
   /* ---------- Routeur ---------- */
   async function route() {
-    window.papangue && papangue.stop(); window.Pedago && Pedago.quitter(); window.Labo && Labo.quitter();
+    window.papangue && papangue.stop(); window.Pedago && Pedago.quitter(); window.Labo && Labo.quitter(); window.Tableau && Tableau.quitter();
     document.body.classList.remove("avec-fond"); ciel.stop();
     if (location.hash === "#prof" || location.hash === "#prof-off") { store.set("prof", location.hash === "#prof"); history.replaceState(null, "", location.pathname + "#"); }
     let [mid, cid, onglet] = decodeURIComponent(location.hash.slice(1)).split("/");
@@ -712,7 +714,7 @@
       if (mid !== "classe" && window.Classe && Classe.actif()) Classe.quitter();
       const m = MATIERES.find(x => x.id === mid);
       marquerNav(m ? m.id : ["classe", "revision"].includes(mid) ? mid : mid ? "-" : "");
-      if (m) document.body.dataset.matiere = m.id; else if (mid === "labo") document.body.dataset.matiere = "physique-chimie"; else delete document.body.dataset.matiere;
+      if (m) document.body.dataset.matiere = m.id; else if (mid === "labo") document.body.dataset.matiere = "physique-chimie"; else if (mid === "tableau" && MATIERES.some(x => x.id === cid)) document.body.dataset.matiere = cid; else delete document.body.dataset.matiere;
       document.body.classList.toggle("sombre", (!!m && ["maths", "physique-chimie", "svt"].includes(m.id)) || mid === "labo");
       if (mid === "mentions") await pageMentions();
       else if (mid === "installer" && window.Appli) await Appli.page(main, { fil, esc });
@@ -721,6 +723,7 @@
       else if ((mid === "revision" || mid === "methodes") && window.Pedago) await Pedago.page(main, mid);
       else if (["defi", "veille", "blancs"].includes(mid) && window.Plus) await Plus.page(main, mid, cid);
       else if (mid === "labo" && window.Labo) await Labo.page(main, cid, { fil, esc, store });
+      else if (mid === "tableau" && window.Tableau) await Tableau.page(main, cid, onglet, { fil, esc, store, MATIERES });
       else if (mid === "classe") await Classe.page(main, { MATIERES, listeChapitres, chapitre, md, esc, store, avatar, pseudo, fil }, cid);
       else if (m && cid && cid.startsWith("@")) await pageMatiere(m, cid.slice(1));
       else if (m && cid) await pageChapitre(m, cid, onglet);
