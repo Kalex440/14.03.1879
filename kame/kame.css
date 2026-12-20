@@ -1,0 +1,51 @@
+/* ===== Ti Kamé : accueil après la connexion ===== */
+.kame-fond{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:16px;
+  background:rgba(18,48,107,.35);backdrop-filter:blur(2px);opacity:0;transition:opacity .25s}
+.kame-fond.on{opacity:1}
+body.kame-on{overflow:hidden}
+.kame{position:relative;display:flex;align-items:flex-end;gap:6px;width:min(720px,100%);max-height:calc(100vh - 32px);
+  transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.kame-fond.on .kame{transform:none}
+.kame-perso{flex:0 0 170px;align-self:flex-end;animation:kame-flotte 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.kame-perso img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(18,48,107,.25))}
+.kame-perso.saute{animation:kame-saute .6s ease-out,kame-flotte 3.2s ease-in-out .6s infinite}
+.kame-perso.secoue{animation:kame-secoue .5s ease-in-out,kame-flotte 3.2s ease-in-out .5s infinite}
+.kame-cote{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;overflow:auto;max-height:calc(100vh - 60px)}
+.kame-nom{align-self:flex-start;margin:0 0 -6px 18px;position:relative;z-index:1;background:#3f8a2e;color:#fff;font:600 15px "Fredoka",sans-serif;
+  padding:3px 14px;border-radius:99px;box-shadow:0 2px 0 #2c6620}
+.kame-bulle{position:relative;background:#fffdf6;color:var(--ink);border:3px solid #7ccb5e;border-radius:22px;padding:16px 18px;
+  font:600 17px/1.5 "Nunito",sans-serif;box-shadow:0 6px 0 rgba(63,138,46,.25);min-height:64px}
+.kame-bulle::before{content:"";position:absolute;left:-15px;bottom:26px;border:12px solid transparent;border-right:16px solid #7ccb5e;border-left:0}
+.kame-bulle::after{content:"";position:absolute;left:-9px;bottom:29px;border:9px solid transparent;border-right:12px solid #fffdf6;border-left:0}
+.kame-bulle b{color:var(--navy)}
+.kame-actions{display:flex;flex-wrap:wrap;gap:8px}
+.kame-b{font-size:15.5px}
+.kame-opts{display:grid;gap:8px;width:100%}
+.kame-opt{background:#fff}
+.kame-suite{margin-top:2px}
+.kame-q-tete{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font:700 13px "Nunito";color:var(--mut)}
+.kame-q-tete span:last-child{background:#e5f6e7;color:#23793a;border-radius:99px;padding:0 9px;flex:none}
+.kame-q{margin:0;font-size:17px}
+.kame-fb{margin:10px 0 0;padding:9px 12px;border-radius:12px;font-weight:400;font-size:15.5px}
+.kame-fb.bien{background:var(--ok-l)} .kame-fb.rate{background:var(--ko-l)}
+.kame-x{position:absolute;top:-4px;right:0;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#12306b;color:#fff;
+  font-size:16px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.kame-pts i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#3f8a2e;animation:kame-pt 1s infinite}
+.kame-pts i:nth-child(2){animation-delay:.15s} .kame-pts i:nth-child(3){animation-delay:.3s}
+.kame .katex{font-size:1.05em}
+@keyframes kame-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kame-saute{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-26px) scale(1.04,.96)}60%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+@keyframes kame-secoue{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+@keyframes kame-pt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media (max-width:560px){
+  .kame{flex-direction:column;align-items:stretch;gap:0}
+  .kame-perso{flex:none;width:110px;align-self:flex-start;margin:0 0 -14px 8px;order:-1}
+  .kame-cote{margin-bottom:0;max-height:calc(100vh - 180px)}
+  .kame-bulle::before{left:34px;top:-15px;bottom:auto;border:12px solid transparent;border-bottom:16px solid #7ccb5e;border-top:0}
+  .kame-bulle::after{left:37px;top:-9px;bottom:auto;border:9px solid transparent;border-bottom:12px solid #fffdf6;border-top:0}
+  .kame-actions .kame-b{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .kame-fond,.kame{transition:none}
+  .kame-perso,.kame-perso.saute,.kame-perso.secoue,.kame-pts i{animation:none}
+}

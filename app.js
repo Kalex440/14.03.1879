@@ -55,6 +55,7 @@
     document.getElementById("brandSmall").textContent = SITE.sous || "Révisions";
     window.Pedago && Pedago.init({ store, esc, md, fil, MATIERES, listeChapitres, chapitre, erreur: noterErreur });
     window.Plus && Plus.init({ store, esc, md, fil, lire, entete, MATIERES, listeChapitres, chapitre });
+    window.Kame && Kame.init({ store, esc, md, MATIERES, listeChapitres, chapitre, pseudo, erreur: noterErreur });
     nav.innerHTML = `<a href="#" data-v="">Accueil</a>` + MATIERES.map(m => `<a href="#${esc(m.id)}" data-v="${esc(m.id)}"><span aria-hidden="true">${esc(m.icone)}</span> ${esc(m.nom)}</a>`).join("") + `<a href="#revision" data-v="revision">🌱 Réviser</a><a href="#classe" data-v="classe">🏫 Classe</a><a href="#profil" data-v="profil" id="navProfil">🙂 Mon profil</a><a href="#" class="out" onclick="deconnexion();return false">Déconnexion</a>`;
   }
   async function listeChapitres(mid) {
@@ -525,6 +526,7 @@
       const id = f.querySelector("#lid").value.trim().toLowerCase(), mp = pw.value.trim().toLowerCase();
       if (await sha256(id + ":" + mp) !== LOGIN_HASH) { f.querySelector("#lerr").textContent = "Identifiant ou mot de passe incorrect."; pw.value = ""; pw.focus(); return; }
       store.set("auth", { ok: true, t: Date.now(), rem: f.querySelector("#lrem").checked });
+      window.Kame && Kame.apresConnexion();
       let retour = null; try { retour = sessionStorage.getItem("rs:retour"); sessionStorage.removeItem("rs:retour"); } catch (e) {}
       if (retour && retour.startsWith(location.origin)) { location.href = retour; return; }
       nav.hidden = false; route();
@@ -729,6 +731,8 @@
       else if (m && cid) await pageChapitre(m, cid, onglet);
       else if (m) await pageMatiere(m);
       else await pageAccueil();
+      /* Ti Kamé accueille l'élève après la connexion et à la 1re visite du jour */
+      if (!["profil", "mentions", "installer"].includes(mid)) window.Kame && Kame.peutEtre();
     } catch (e) {
       main.innerHTML = `<div class="card"><h1>Oups</h1><p>Le contenu n'a pas pu être chargé (${esc(e.message)}).</p>
         <p class="note">Si tu as ouvert le fichier directement depuis ton ordinateur, c'est normal : le site doit être ouvert depuis son adresse en ligne (GitHub Pages). Voir GUIDE.md.</p></div>`;
