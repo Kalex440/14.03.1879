@@ -271,3 +271,7 @@ html.pg-calme .pg-bravo-ici{animation:none}
 .pg-bravo-ici .pg-gain{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed #e2cba6;font:700 15px Nunito,sans-serif;color:#2f5d23}
 .pg-bravo-ici .pg-gain.gros{color:#a5521d}
 .pg-bravo-ici .pg-gain small{font-weight:400;color:#5a4636}
+
+/* 📄 Version PDF d'un exercice (grilles grand carreau) */
+.pg-pdf { font: 700 .82rem "Nunito", sans-serif; border-radius: 99px; padding: .2rem .7rem; border: 1.5px solid #c9b48f; background: #fff8ec; color: #6b4a1f; cursor: pointer; }
+.pg-pdf:hover { background: #ffefcf; border-color: #a9824a; }

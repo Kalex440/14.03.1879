@@ -308,7 +308,7 @@
       const i = +sec.dataset.i, x = liste[i]; if (!x) return;
       const [ic, nom, cl] = niveau(i), min = x.duree || (cl === "n1" ? 5 : cl === "n2" ? 10 : 20);
       const h2 = sec.querySelector("h2");
-      h2.insertAdjacentHTML("beforebegin", `<div class="pg-exo-tete"><span class="pg-niv ${cl}">${ic} ${nom}</span>${x.prepa ? `<span class="pg-prepa" title="Exercice de niveau classe préparatoire">⭐ Prépa</span>` : ""}<span class="pg-exo-num">${i + 1} / ${n}</span>
+      h2.insertAdjacentHTML("beforebegin", `<div class="pg-exo-tete"><span class="pg-niv ${cl}">${ic} ${nom}</span>${window.PdfExo ? `<button type="button" class="pg-pdf" aria-label="Version PDF de l'exercice ${i + 1}, avec grilles grand carreau">📄 PDF</button>` : ""}${x.prepa ? `<span class="pg-prepa" title="Exercice de niveau classe préparatoire">⭐ Prépa</span>` : ""}<span class="pg-exo-num">${i + 1} / ${n}</span>
         <button type="button" class="pg-chrono" aria-label="Lancer le minuteur de ${min} minutes avec Ti Kamé"><img src="${KAME("salut")}" alt=""><span class="pg-sablier" aria-hidden="true">⏳</span><span class="pg-chrono-t">${min} min</span></button></div>`);
       if (x.indices && x.indices.length) {
         const zone = document.createElement("div"); zone.className = "pg-indices";
@@ -319,6 +319,13 @@
           bt.textContent = k < x.indices.length ? `💡 Indice ${k + 1} / ${x.indices.length}` : "💡 Plus d'indice : à toi de jouer !"; bt.disabled = k >= x.indices.length;
           if (window.renderMathInElement) try { renderMathInElement(li, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); } catch (e) {} };
       }
+      const bp = sec.querySelector(".pg-pdf");
+      if (bp) bp.onclick = () => {
+        const mid = document.body.dataset.matiere, mat = (A.MATIERES || []).find(m => m.id === mid);
+        const h1 = document.querySelector("main h1");
+        PdfExo.ouvrir({ site: (document.getElementById("brandTitle") || {}).textContent || "Révisions", matiere: mat ? mat.nom : "", chapitre: h1 ? h1.textContent.trim() : "",
+          num: i + 1, total: n, niveau: nom + (x.prepa ? " · ⭐ Prépa" : ""), titre: x.titre, enonceHtml: A.md(x.enonce) });
+      };
       const ch = sec.querySelector(".pg-chrono");
       ch.onclick = () => chronoExo(sec, ch, min);
     });
