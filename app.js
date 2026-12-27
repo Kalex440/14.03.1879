@@ -624,7 +624,7 @@
     maj();
     main.querySelector("#pOk").onclick = () => {
       store.set("avatar", cfg); store.set("pseudo", main.querySelector("#pPseudo").value.trim()); majNavProfil();
-      if (premiere) { location.hash = ""; return; }
+      if (premiere) { location.hash = apresProfil; apresProfil = ""; return; }
       main.querySelector("#pMsg").textContent = "Enregistré ✔";
     };
     if (premiere) return;
@@ -702,8 +702,9 @@
   }
 
   /* ---------- Routeur ---------- */
+  let apresProfil = ""; // page demandée (lien d'invitation…) à rouvrir une fois le personnage créé
   async function route() {
-    window.papangue && papangue.stop(); window.Pedago && Pedago.quitter(); window.Labo && Labo.quitter(); window.Tableau && Tableau.quitter();
+    window.papangue && papangue.stop(); window.Pedago && Pedago.quitter(); window.Labo && Labo.quitter(); window.Tableau && Tableau.quitter(); window.Duel && Duel.quitter();
     document.body.classList.remove("avec-fond"); ciel.stop();
     if (location.hash === "#prof" || location.hash === "#prof-off") { store.set("prof", location.hash === "#prof"); history.replaceState(null, "", location.pathname + "#"); }
     let [mid, cid, onglet] = decodeURIComponent(location.hash.slice(1)).split("/");
@@ -711,9 +712,9 @@
       if (!SITE) await chargerReglages();
       if (mid !== "mentions" && mid !== "installer" && !connecte()) { pageConnexion(); return; }
       nav.hidden = false;
-      if (!avatarOk() && mid !== "mentions" && mid !== "installer" && mid !== "profil") { history.replaceState(null, "", "#profil"); mid = "profil"; cid = onglet = undefined; }
+      if (!avatarOk() && mid !== "mentions" && mid !== "installer" && mid !== "profil") { apresProfil = location.hash; history.replaceState(null, "", "#profil"); mid = "profil"; cid = onglet = undefined; }
       majNavProfil();
-      if (mid !== "classe" && window.Classe && Classe.actif()) Classe.quitter();
+      if ((mid !== "classe" || /^duel(-|$)/.test(cid || "")) && window.Classe && Classe.actif()) Classe.quitter();
       const m = MATIERES.find(x => x.id === mid);
       marquerNav(m ? m.id : ["classe", "revision"].includes(mid) ? mid : mid ? "-" : "");
       if (m) document.body.dataset.matiere = m.id; else if (mid === "labo") document.body.dataset.matiere = "physique-chimie"; else if (mid === "tableau" && MATIERES.some(x => x.id === cid)) document.body.dataset.matiere = cid; else delete document.body.dataset.matiere;

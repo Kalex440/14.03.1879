@@ -208,6 +208,10 @@ Un prof animal (6 au choix) présente le cours devant une salle de 10 tables, av
 - L'hôte (celui qui ouvre la salle) doit garder la page ouverte : s'il la quitte, le cours se termine.
 - Pour ajouter un PDF de façon durable, le plus simple reste de l'ouvrir depuis ton ordinateur au moment du cours.
 
+### Le duel de spé
+
+Menu « 🏫 Classe » → « Duel de spé ». Les questions sont tirées dans les `## QCM` des chapitres listés dans `chapitres.txt` : ajouter un QCM à un chapitre l'ajoute au duel. Réglages en haut de `duel/duel.js` : `NB` (nombre de questions), `DUREE` (secondes par question), `SPES` (matières proposées).
+
 ## 3 quater. Modules, fiches TP et animations (SVT)
 
 **Modules (un thème = un module).** Dans `chapitres.txt`, une ligne qui commence par `==` ouvre un module ; les chapitres écrits dessous en font partie :

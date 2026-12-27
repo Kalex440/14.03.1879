@@ -1,0 +1,70 @@
+/* ===== Duel de spé (dans la rubrique Classe, même décor cosy) ===== */
+.du-invite{display:flex;align-items:center;gap:14px;text-decoration:none;color:#4a3322;background:#fff3c4!important;border:2px solid #e0b84a!important}
+.du-invite>span:nth-child(2){flex:1;min-width:0}
+.du-invite b{font:600 21px "Fredoka",sans-serif}
+.du-ic{font-size:34px;line-height:1}
+.du-msg{font-weight:700;color:#7a2b22;background:#fdeaea!important}
+.du-spes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.du-spes label{position:relative;cursor:pointer}
+.du-spes input{position:absolute;opacity:0}
+.du-spe{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;height:100%;padding:14px 8px;border:3px solid #ead9bd;border-radius:16px;background:#fff;color:#4a3322}
+.du-spe b{font:600 18px "Fredoka",sans-serif}
+.du-spe small{color:#6b4d33}
+.du-spes input:checked+.du-spe{border-color:#447f33;background:#e4f4dc}
+.du-spes input:focus-visible+.du-spe{outline:3px solid #a3570b;outline-offset:2px}
+.du-boutons{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.du-code{border-top:2px solid #ead9bd;padding-top:12px}
+.du-code span{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.du-code input{width:150px;padding:8px;border:2px solid #b98d58;border-radius:12px;font:600 20px "Fredoka",sans-serif;text-align:center;background:#fff;color:#4a3322}
+.du-recu{background:#e4f4dc;border-radius:16px;padding:12px 16px;margin-bottom:16px}.du-recu h2{margin-top:0}
+.du-attente,.du-versus,.du-fin{text-align:center;padding:26px 18px}
+.du-attente h1,.du-versus h1,.du-fin h1,.du-q{outline:none}
+.du-epees{font-size:56px;animation:duPulse 1.6s ease-in-out infinite}
+@keyframes duPulse{50%{transform:scale(1.12) rotate(4deg)}}
+.du-grandcode{font:600 46px "Fredoka",sans-serif;letter-spacing:.1em;color:#7a4a26;margin:8px 0}
+.du-face{display:flex;justify-content:center;align-items:center;gap:clamp(12px,6vw,56px);margin:16px 0}
+.du-face>div{display:flex;flex-direction:column;align-items:center;min-width:0;width:150px;overflow-wrap:anywhere}
+.du-face strong{font:600 28px "Fredoka",sans-serif}
+.du-vs{font:600 34px "Fredoka",sans-serif;color:#a3570b}
+.du-fin .du-boutons{justify-content:center}
+.du-tete{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.du-j{display:flex;align-items:center;gap:8px;min-width:0}
+.du-j>svg{flex:none;width:48px;height:auto}
+.du-j>span{flex:1;min-width:0}
+.du-j b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-j strong{font:600 34px/1 "Fredoka",sans-serif;color:#4a3322}
+.du-lui{text-align:right}
+.du-pts{display:flex;gap:2px}.du-lui .du-pts{justify-content:flex-end}
+.du-pts i{flex:1;max-width:12px;height:7px;border-radius:3px;background:#e3d3b8}
+.du-pts i.ok{background:#447f33}.du-pts i.ko{background:#b2414b}
+.du-temps{height:10px;border-radius:6px;background:#ead9bd;overflow:hidden;margin:12px 0 6px}
+.du-temps i{display:block;height:100%;width:100%;background:#447f33;transition:width .2s linear}
+.du-temps.vite i{background:#b2414b}
+.du-infos{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:#4a3322}
+.du-q{font-size:20px;font-weight:700;margin:14px 0;overflow-x:auto}
+.du-q p{margin:0 0 6px}
+.du-reps{display:grid;gap:10px}
+.du-reps button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;text-align:left;font:700 17px "Nunito",sans-serif;color:#3d2e22;background:#fff;border:2px solid #c9a273;border-radius:14px;cursor:pointer}
+.du-reps button>span:last-child{min-width:0;overflow-x:auto}
+.du-reps button:hover:enabled{background:#fff8e8;border-color:#8a5a34}
+.du-reps button:focus-visible{outline:3px solid #a3570b;outline-offset:2px}
+.du-l{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f3e3c7;color:#4a3322}
+.du-reps .choisi{border-color:#1f63d6;background:#eef4ff}
+.du-reps .bon{border-color:#2f6b22;background:#e4f4dc}.du-reps .bon .du-l{background:#447f33;color:#fff}
+.du-reps .faux{border-color:#b2414b;background:#fdeaea}.du-reps .faux .du-l{background:#b2414b;color:#fff}
+.du-exp{margin:14px 0 12px;padding:10px 14px;border-radius:14px;background:#fdf1dc;color:#3d2e22;overflow-x:auto}
+.du-exp.ok>b{color:#2b5f1f}.du-exp.ko>b{color:#8f2630}
+.du-exp p{margin:4px 0 0}
+.du-quitter{margin-top:4px}
+.du-revoir{border-top:1px solid #ead9bd;padding:10px 0;overflow-x:auto}.du-revoir summary{cursor:pointer;font-weight:700}
+@media (max-width:640px){
+  .du-invite{flex-wrap:wrap}.du-invite .btn{width:100%;text-align:center}
+  .du-spe{padding:10px 4px}.du-spe b{font-size:15px}.du-spe small{font-size:12px}
+  .du-boutons .btn{flex:1 1 100%}
+  .du-tete{gap:10px}.du-j>svg{width:36px}.du-j strong{font-size:26px}.du-q{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.du-epees{animation:none}.du-temps i{transition:none}}
+/* score « 2 – 0 » et bouton « suivante » à l'écart du bouton flottant 🎒 sur téléphone */
+.du-lui>strong::before{content:"–";margin-right:16px;color:#a3570b}
+@media (max-width:640px){.du-lui>strong::before{margin-right:10px}#duSuite{display:block;margin-left:auto}.du-tete{column-gap:10px}}
+.du-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
