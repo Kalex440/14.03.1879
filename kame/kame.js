@@ -112,6 +112,7 @@ window.Kame = (() => {
     pose(k === "top" || k === "ok" ? "victoire" : "salut"); bouge("saute");
     tape(`${hasard(REPONSES[k])} Que dirais-tu de répondre à un <b>petit QCM de ${NB} questions</b> avant d'entamer tes révisions ?`, () => boutons([
       { t: "C'est parti ! ✅", f: lancerQcm },
+      ...(window.Brawl && Brawl.prochain() ? [{ t: `⚔️ Affronter ${Brawl.prochain().nom}`, alt: true, f: () => { fermer(); location.hash = "#brawl/" + Brawl.prochain().id; } }] : []),
       { t: "Plus tard", alt: true, f: () => { pose("salut"); tape("Pas de souci ! Bonnes révisions, je reste dans le coin. 🌿", () => boutons([{ t: "Merci Ti Kamé", f: fermer }])); } }
     ]));
   }

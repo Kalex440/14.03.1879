@@ -138,6 +138,7 @@ window.Classe = (function () {
       <h1 class="cv-h1">🏫 Classe virtuelle</h1>
       <p class="mut cv-intro">Un prof animal fait cours devant une salle de 10 tables. Tes amis entrent avec un code, et chacun peut mettre le cours en pause pour poser sa question.</p>
       ${window.Duel ? Duel.carte() : ""}
+      ${window.Brawl ? Brawl.carteClasse(C.store) : ""}
       <div class="cv-entree">
         <form class="card cv-carte" id="cvOuvrir"><h2>Ouvrir une salle de cours</h2>
           <fieldset class="cv-fs"><legend>1. Choisis ton prof</legend><div class="cv-profs">${Profs.LISTE.map(k => `<label class="${k === choixProf ? "on" : ""}"><input type="radio" name="prof" value="${k}"${k === choixProf ? " checked" : ""}>${Profs.svg(k, 92)}<span>${esc(Profs.ESP[k].nom)}</span></label>`).join("")}</div></fieldset>
