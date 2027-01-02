@@ -296,3 +296,5 @@ table.bilan td{padding:8px;border-bottom:1px solid #d9e2f5;vertical-align:top}
 
 /* exercices : de l'air entre les questions, pour que les fractions ne se touchent pas */
 .exo li{margin-bottom:9px}
+/* tableaux de signes et de variations dans les exercices */
+.exo table{border-collapse:collapse;margin:10px 0;display:block;max-width:100%;overflow-x:auto}.exo th,.exo td{border:1px solid #b9a888;padding:6px 11px;text-align:center}
