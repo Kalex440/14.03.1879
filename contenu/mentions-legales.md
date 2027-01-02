@@ -15,6 +15,8 @@ GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francis
 
 Les cours, exercices et QCM sont rédigés par l'éditeur pour ses élèves. L'image de fond de l'accueil a été fournie par l'éditeur ; les phrases qui y figurent sont des encouragements, pas des citations d'auteurs. Les polices (Fredoka, Nunito) sont sous licence SIL Open Font License ; les outils d'affichage (Marked, KaTeX) sont sous licence MIT. Voir le fichier `LICENCES.md`.
 
+**© 2026 Kendji — tous droits réservés.** Les contenus originaux de ce site (cours, exercices, QCM, textes, fiches, personnages Ti Kamé et Ti Tangue, mise en page et code) sont la propriété de l'éditeur et protégés par le droit d'auteur (articles L.111-1 et suivants du Code de la propriété intellectuelle). Toute reproduction, copie, traduction, adaptation ou réutilisation, totale ou partielle, par un humain ou par un système automatisé (y compris l'entraînement ou l'exploitation d'une intelligence artificielle), est interdite sans l'autorisation écrite préalable de l'éditeur. Les éléments tiers restent soumis à leur propre licence (voir `LICENCES.md`).
+
 # Confidentialité
 
 **Le site ne collecte aucune donnée personnelle sans action de ta part.** Il n'y a ni cookie, ni outil de mesure d'audience, ni publicité. Polices et formules sont hébergées sur le site lui-même.
