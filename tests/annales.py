@@ -11,6 +11,11 @@ for x in L:
 pdfs = [f for x in L for f in x[3:5] if f != "-"]; ok(len(pdfs) == len(set(pdfs)), "un PDF est utilisé deux fois")
 an = lambda a: [x for x in L if x[0] == a]
 ok(len(an("2026")) == 18 and len(an("2025")) == 19, "18 sujets 2026, 19 sujets 2025")
+import os
+GR = [g.strip() for x in L if len(x) == 6 for g in x[5].split(",")]
+for g in GR:
+    t = open(f"contenu/maths/grilles/{g}.md").read(); bar = re.search(r"\((\d+) points\)", t)
+    if bar: ok(abs(sum(float(v.replace(",", ".")) for v in re.findall(r"^### .*\(([\d,]+) pts?\)", t, re.M)) - int(bar[1])) < 1e-9, "barème " + g)
 with sync_playwright() as pw:
     nav = pw.chromium.launch(channel="chrome")
     for tel in (False, True):
@@ -29,5 +34,15 @@ with sync_playwright() as pw:
             if CAP:
                 p.locator("#bxListe").scroll_into_view_if_needed(); p.screenshot(path=f"{CAP}/{a}-{'tel' if tel else 'ordi'}.png")
                 p.evaluate("(r=>r.scrollTop=r.scrollHeight)(document.querySelector('.sj-roll'))"); p.wait_for_timeout(200); p.screenshot(path=f"{CAP}/{a}-fin-{'tel' if tel else 'ordi'}.png")
-        p.locator(".chips button[data-a='2024']").click(); ok("apmep.fr/Annee-2024" in p.inner_html("#bxListe"), "année non remplie"); ok(not err, err)
+        p.locator(".chips button[data-a='2024']").click(); ok("apmep.fr/Annee-2024" in p.inner_html("#bxListe"), "année non remplie")
+        for mode, bloc in (("methode", ".mt"), ("copie", "#cpGrille fieldset")):
+            for g in GR:
+                p.evaluate("g=>localStorage.setItem('rs:bac:grille',JSON.stringify(g))", g); p.goto(U + f"?{mode}{GR.index(g)}#maths/limites-fonctions/bac/{mode}"); p.wait_for_selector(bloc, timeout=20000); p.wait_for_timeout(400)
+                ok(p.input_value("#mtG,#cpG") == g, g); ok(p.locator(".katex-error").count() == 0, "formules " + g); ok(p.evaluate("document.documentElement.scrollWidth<=innerWidth"), f"largeur {g} {mode} {tel}")
+                ok("$" not in p.inner_text("main"), "formule non convertie " + g)
+                p.evaluate("document.querySelectorAll('.mt-sol').forEach(d=>d.open=true)")
+                if CAP and "2026" in g: p.add_style_tag(content='#bxZone,main *{max-height:none!important;-webkit-mask:none!important;mask:none!important}'); p.locator("main .card").last.screenshot(path=f"{CAP}/{g}-{mode}-{'tel' if tel else 'ordi'}.png")
+                if mode == "copie":  # tout coché = note maximale
+                    p.evaluate("document.querySelectorAll('#cpGrille input').forEach(c=>c.checked||c.click())"); p.locator("#cpOk").click(); p.wait_for_timeout(200); CAP and print(g, p.inner_text("#cpRes")[:90].replace("\n", " "))
+        ok(not err, err)
 print(n, "contrôles réussis")

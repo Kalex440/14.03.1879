@@ -14,9 +14,9 @@
 2026 | Antilles-Guyane · jour 2 | 17 juin 2026 | BAC_generale_specialite_J2_Sujet_2026-06-17_Antilles-Guyane_FK-v1.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Antilles-Guyane_VT-v3.pdf
 2026 | Polynésie · jour 1 | 16 juin 2026 | Bac_spe_Polynesie_J1_16_06_2026_DV.pdf | CorrigeBac_spe_Polynesie_J1__16_06_2026_FH-2.pdf
 2026 | Polynésie · jour 2 | 17 juin 2026 | BAC_general_specialite_J2_Sujet_17-06-2026_Polynesie_DV-v3.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Polynesie_DV-v1.pdf
-2026 | Métropole · jour 1 | 16 juin 2026 | BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf | BAC_General_Specialite_Corrige_J1_metropole_FK-v3.pdf
-2026 | Métropole · jour 2 | 17 juin 2026 | BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Metropole_FK-v2.pdf
-2026 | Métropole · jour 1 (septembre) | 8 septembre 2026 | Metropole_J_spe_8osep_2026.pdf | Corrige_Metropole_J1_spe_8_sept_2026_FB.pdf
+2026 | Métropole · jour 1 | 16 juin 2026 | BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf | BAC_General_Specialite_Corrige_J1_metropole_FK-v3.pdf | metropole-j1-2026-ex3
+2026 | Métropole · jour 2 | 17 juin 2026 | BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Metropole_FK-v2.pdf | metropole-j2-2026-ex1
+2026 | Métropole · jour 1 (septembre) | 8 septembre 2026 | Metropole_J_spe_8osep_2026.pdf | Corrige_Metropole_J1_spe_8_sept_2026_FB.pdf | reunion-sept-2026-ex1
 2026 | Métropole · jour 2 (septembre) | 9 septembre 2026 | BAC_generale_specialite_J2_Sujet_2025-09-09_Metropole_DV-v2.pdf | BAC_generale_specialite_J2_Corrige_2026-09-09_Metropole_LB-v3.pdf
 2026 | Amérique du Sud · jour 1 | 12 novembre 2026 | BAC_generale_specialite_J1_Sujet_2026-11-12_Amerique-du-Sud_DV-v6-2.pdf | BAC_generale_specialite_J1_Corrige_2026-11-12_AmDuSud_ES-3.pdf
 2026 | Amérique du Sud · jour 2 | 13 novembre 2026 | BAC_generale_specialite_J2_Sujet_2026-11-13_Amerique-du-Sud_DV-v2.pdf | BAC_generale_specialite_J2_Corrige_2026-11-13_AmDuSud_AP-4.pdf
