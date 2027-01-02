@@ -192,9 +192,9 @@ Allèle :: Une version d'un gène
 
 ## 3 bis. Les sujets de bac de maths (APMEP)
 
-- `contenu/maths/annales.txt` : une ligne par sujet, `année | lieu | date | PDF du sujet | PDF du corrigé | grilles`. Les noms de PDF sont ceux de l'APMEP (par exemple, sur https://www.apmep.fr/Annee-2025, clic droit sur l'icône PDF > copier l'adresse, et garder seulement la fin après `IMG/pdf/`). On fait un lien, on ne recopie pas les PDF.
+- `contenu/maths/annales.txt` : une ligne par sujet, `année | lieu | date | PDF du sujet | PDF du corrigé | grilles`. Les noms de PDF sont ceux de l'APMEP (par exemple, sur https://www.apmep.fr/Annee-2025, clic droit sur l'icône PDF > copier l'adresse, et garder seulement la fin après `IMG/pdf/`). On fait un lien, on ne recopie pas les PDF. Mets `-` à la place du corrigé s'il n'existe pas. Ouvre toujours les deux PDF avant d'ajouter une ligne : la page de l'APMEP contient parfois des erreurs de date ou de fichier.
 - `contenu/maths/grilles/<nom>.md` : une grille d'autocorrection. En-tête `titre:` et `consigne:`, puis `---`, puis un `### Titre (1,5 pts)` par partie, avec une ligne `- …` par point à vérifier et des lignes `> …` de conseils (affichés si un point est oublié). Ajoute le nom de la grille en 6e colonne de `annales.txt`.
-- Pour les autres années, le site renvoie vers la page de l'APMEP correspondante.
+- Années remplies : 2025 et 2026. Pour les autres, le site renvoie vers la page de l'APMEP correspondante.
 
 ## 3 ter. La classe virtuelle (menu « 🏫 Classe »)
 

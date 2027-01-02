@@ -1,5 +1,6 @@
 # Journal des nouveautés (affiché sur l'accueil)
 # Une ligne par nouveauté : - AAAA-MM-JJ · texte (le plus récent peut être en haut ou en bas)
+- 2027-01-02 · 🎓 **Sujets de bac 2026** : les 18 sujets de maths (spécialité) de l'année, avec leurs corrigés.
 - 2027-01-02 · 🌶️ **La dérivation** : 12 nouveaux exercices, plus corsés (drone, boîte d'un litre, vidéo qui fait le buzz…).
 - 2026-12-27 · ⚔️ **Duel de spé** : affronte un élève de ta spécialité en 15 questions (menu Classe).
 - 2026-12-07 · 📚 **Banque des sujets ECE 2023 → 2026** dans le Labo : tous les sujets officiels avec PDF et corrigé vidéo, et 5 nouvelles manips à simuler (titrages pH-métrique et conductimétrique, cinétique, condensateur, diffraction).

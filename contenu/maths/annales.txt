@@ -1,7 +1,27 @@
 # Annales du bac de maths (spécialité), source : APMEP, https://www.apmep.fr/Annales-Terminale-Generale
 # Une ligne par sujet : année | lieu | date | fichier PDF du sujet | fichier PDF du corrigé | grilles (facultatif, séparées par des virgules)
 # Les fichiers sont ceux de https://www.apmep.fr/IMG/pdf/ (on fait un lien, on ne recopie rien).
+# Un tiret « - » à la place du corrigé : pas de corrigé en ligne (le bouton ne s'affiche pas).
+# Nouvelle-Calédonie 2025 : la page 2025 de l'APMEP donne par erreur des fichiers de 2026 (vérifié le 2 janvier 2027). Sujet du jour 2 = page 92 du recueil 2025.
 # Les grilles sont dans contenu/maths/grilles/<nom>.md
+2026 | Amérique du Nord · jour 1 | 20 mai 2026 | Amerique_du_Nord_J1_spe_20_05_2026_FK.pdf | BAC_general_Specialite_corrige_J1_Amerique__du_Nord_2026_VT-v2.pdf
+2026 | Amérique du Nord · jour 2 | 21 mai 2026 | Amerique_du_Nord_21_05_2026_DV-2.pdf | Corrige_Amerique_du_Nord_J2_21_05_2026_VT_FH_2.pdf
+2026 | Asie · jour 1 | 9 juin 2026 | BAC_Specialite_Sujet_2026_J1_Asie_FK.pdf | Corrige_BAC_Specialite_2026_J1_Asie_FK.pdf
+2026 | Asie · jour 2 | 10 juin 2026 | BAC_Spe_J2_Asie_juin_2026_FK.pdf | BAC_generale_specialite_J2_Corrige_2026-06-10_Asie_FP-v2.pdf
+2026 | Centres étrangers · jour 1 | 10 juin 2026 | BAC_Specialite_Sujet_2026_J1_Centres_Etrangers_FK-v3-2.pdf | Bac_Specialite_Corrige_2026_J1_Centres_Etrangers_VT_v2.pdf
+2026 | Centres étrangers · jour 2 | 11 juin 2026 | BAC_generale_specialite_J2_Sujet_2026-06-11_Centres-etrangers_FK-v4.pdf | BAC_generale_specialite_J2_Corrige_2026-06-11_Centres-etrangers_VT-v3.pdf
+2026 | Antilles-Guyane · jour 1 | 16 juin 2026 | Bac_generale_specialite_J1_Sujet_2026-06-16_Antilles-Guyane_DV-v2.pdf | BAC_generale_specialite_J1_Corrige_2026_06_16_Antilles-Guyane_VT-v1.pdf
+2026 | Antilles-Guyane · jour 2 | 17 juin 2026 | BAC_generale_specialite_J2_Sujet_2026-06-17_Antilles-Guyane_FK-v1.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Antilles-Guyane_VT-v3.pdf
+2026 | Polynésie · jour 1 | 16 juin 2026 | Bac_spe_Polynesie_J1_16_06_2026_DV.pdf | CorrigeBac_spe_Polynesie_J1__16_06_2026_FH-2.pdf
+2026 | Polynésie · jour 2 | 17 juin 2026 | BAC_general_specialite_J2_Sujet_17-06-2026_Polynesie_DV-v3.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Polynesie_DV-v1.pdf
+2026 | Métropole · jour 1 | 16 juin 2026 | BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf | BAC_General_Specialite_Corrige_J1_metropole_FK-v3.pdf
+2026 | Métropole · jour 2 | 17 juin 2026 | BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf | BAC_generale_specialite_J2_Corrige_2026-06-17_Metropole_FK-v2.pdf
+2026 | Métropole · jour 1 (septembre) | 8 septembre 2026 | Metropole_J_spe_8osep_2026.pdf | Corrige_Metropole_J1_spe_8_sept_2026_FB.pdf
+2026 | Métropole · jour 2 (septembre) | 9 septembre 2026 | BAC_generale_specialite_J2_Sujet_2025-09-09_Metropole_DV-v2.pdf | BAC_generale_specialite_J2_Corrige_2026-09-09_Metropole_LB-v3.pdf
+2026 | Amérique du Sud · jour 1 | 12 novembre 2026 | BAC_generale_specialite_J1_Sujet_2026-11-12_Amerique-du-Sud_DV-v6-2.pdf | BAC_generale_specialite_J1_Corrige_2026-11-12_AmDuSud_ES-3.pdf
+2026 | Amérique du Sud · jour 2 | 13 novembre 2026 | BAC_generale_specialite_J2_Sujet_2026-11-13_Amerique-du-Sud_DV-v2.pdf | BAC_generale_specialite_J2_Corrige_2026-11-13_AmDuSud_AP-4.pdf
+2026 | Nouvelle-Calédonie · jour 1 | 19 novembre 2026 | BAC_generale_spe_J1_19-11-2026_Nouvelle-Caledonie_SD.pdf | BAC_general_spe_J1_Corrige_19-11-2026_Nlle-Caledonie_SD-4.pdf
+2026 | Nouvelle-Calédonie · jour 2 | 20 novembre 2026 | BAC_general_spe_J2_20-11-2026_Nouvelle-Caledonie_DV.pdf | BAC_general_spe_J2_corrige_20-11-2026_Nouvelle-Caledonie_FH_3.pdf
 2025 | Amérique du Nord · jour 1 | 21 mai 2025 | Ame_rique_du_Nord_J1_spe_21_05_2025_FK.pdf | Corrige_Ame_rique_du_Nord_J1_spe_21_05_2025_FK_VT.pdf
 2025 | Amérique du Nord · jour 2 | 22 mai 2025 | Amerique_du_Nord_J2_spe_22_05_2025_DV_FK.pdf | Corrige_Am_du_Nord_J2_2025_DV_2.pdf
 2025 | Amérique du Nord · jour 2 (secours) | 22 mai 2025 | Amerique_du_Nord_J2_secours_spe_22_05_2025_FK.pdf | Corrige__Ame_rique_du_Nord_J2_secours_spe_22_05_2025_FK.pdf
@@ -17,7 +37,7 @@
 2025 | Asie · jour 1 (septembre) | 5 septembre 2025 | Asie_spe_J1_05_09_2025_FK.pdf | Corrige_Asie_spe_J1_05_09_2025_FH.pdf
 2025 | Métropole · jour 1 (septembre) | 9 septembre 2025 | Metropole_J1_sept_2025_DV_2.pdf | Corrige__Metropole_J1_sept_2025_FK.pdf
 2025 | Métropole · jour 2 (septembre) | 10 septembre 2025 | Metropole_J2_sept_2025_DV.pdf | Corrige_Metropole_spe_J2_10_09_2025_AP3.pdf
-2025 | Amérique du Sud · jour 1 | 13 novembre 2025 | Ameri_du_Sud_J1__13_11_2025_DV.pdf | Corrige_Ameri_du_Sud_J1__13_11_2025_FH.pdf
+2025 | Amérique du Sud · jour 1 | 13 novembre 2025 | Ameri_du_Sud_J1__13_11_2025_DV.pdf | Corrige_Ameri_du_Sud_J1__13_11_2025_FH-v2.pdf
 2025 | Amérique du Sud · jour 2 | 14 novembre 2025 | Ame_du_Sud_J2_14_11_2025_DV.pdf | Corrige_Am_du_Sud_J2_nov_2025_DV.pdf
-2025 | Nouvelle-Calédonie · jour 1 | 20 novembre 2025 | Caledonie_J1_20_11_2025_DV_2.pdf | BAC_general_spe_J1_Corrige_19-11-2026_Nlle-Caledonie_SD-2-2.pdf
-2025 | Nouvelle-Calédonie · jour 2 | 21 novembre 2025 | BAC_general_spe_J2_20-11-2026_Nouvelle-Caledonie_DV-2.pdf | Corrige_EDS_NC_sujet2-21-11_2025_SD_2.pdf
+2025 | Nouvelle-Calédonie · jour 1 | 20 novembre 2025 | Caledonie_J1_20_11_2025_DV_2.pdf | -
+2025 | Nouvelle-Calédonie · jour 2 | 21 novembre 2025 | Annee_spe_2025_DV_4.pdf#page=92 | Corrige_EDS_NC_sujet2-21-11_2025_SD_2.pdf
