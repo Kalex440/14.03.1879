@@ -43,7 +43,7 @@
     const faits = LSget("piments", {});
     p.querySelectorAll("section.exo[data-i], section.etude[data-i]").forEach(sec => {
       const i = +sec.dataset.i, x = liste[i]; if (!x) return;
-      const n = pimentsExo(x, i, liste.length), cle = `${m.id}/${cid}/${i}`;
+      const n = pimentsExo(x, i, liste.length), cle = `${m.id}/${cid}/${x.id || i}`;
       const tete = sec.querySelector(".pg-exo-tete");
       tete ? tete.insertAdjacentHTML("beforeend", piments(n, true)) : sec.querySelector("h2").insertAdjacentHTML("beforebegin", `<div class="pg-exo-tete">${piments(n, true)}</div>`);
       const z = document.createElement("div"); z.className = "pl-reussi";

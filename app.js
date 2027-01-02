@@ -139,8 +139,9 @@
       const [enonce0, ...corr] = reste.split(/^\s*\**correction\s*:?\**\s*$/im);
       /* lignes « Indice : … » (une ou plusieurs, dévoilées une à une) et « Durée : 10 min » ; ⭐ dans le titre = exercice prépa */
       const indices = [], dur = (enonce0.match(/^\s*Dur[ée]e\s*:\s*(\d+)/im) || [])[1], pim = (enonce0.match(/^\s*Piments?\s*:\s*(\d)/im) || [])[1];
-      const enonce = enonce0.replace(/^\s*Indice\s*:\s*(.+)$/gim, (mm, t) => { indices.push(t.trim()); return ""; }).replace(/^\s*Dur[ée]e\s*:.*$/gim, "").replace(/^\s*Piments?\s*:.*$/gim, "");
-      return { titre: titre.replace(/\s*⭐\s*/g, " ").trim(), prepa: /⭐/.test(titre), indices, duree: dur ? +dur : 0, piments: pim ? Math.min(5, Math.max(1, +pim)) : 0, enonce: enonce.trim(), corr: corr.join("\n").trim() };
+      const enonce = enonce0.replace(/^\s*Indice\s*:\s*(.+)$/gim, (mm, t) => { indices.push(t.trim()); return ""; }).replace(/^\s*Dur[ée]e\s*:.*$/gim, "").replace(/^\s*Piments?\s*:.*$/gim, "").replace(/^\s*Id\s*:.*$/gim, "");
+      const id = (enonce0.match(/^\s*Id\s*:\s*([\w-]+)/im) || [])[1] || ""; /* nom de l'exercice pour garder les réussites même si l'ordre change */
+      return { id, titre: titre.replace(/\s*⭐\s*/g, " ").trim(), prepa: /⭐/.test(titre), indices, duree: dur ? +dur : 0, piments: pim ? Math.min(5, Math.max(1, +pim)) : 0, enonce: enonce.trim(), corr: corr.join("\n").trim() };
     });
   }
 

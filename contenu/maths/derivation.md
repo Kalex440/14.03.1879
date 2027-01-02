@@ -30,6 +30,7 @@ $$y = f'(a)(x-a)+f(a)$$
 | $x^n$ | $nx^{n-1}$ |
 | $\dfrac{1}{x}$ | $-\dfrac{1}{x^2}$ |
 | $\sqrt{x}$ | $\dfrac{1}{2\sqrt{x}}$ |
+| $e^x$ | $e^x$ |
 
 ### 4. Opérations
 
@@ -37,6 +38,7 @@ $$y = f'(a)(x-a)+f(a)$$
 - $(ku)' = ku'$
 - $(uv)' = u'v+uv'$
 - $\left(\dfrac{u}{v}\right)' = \dfrac{u'v-uv'}{v^2}$
+- la dérivée de $x \mapsto g(ax+b)$ est $x \mapsto a\,g'(ax+b)$ ; en particulier, $\left(e^{ax+b}\right)' = a\,e^{ax+b}$
 
 ### 5. Dérivée et variations
 
@@ -46,140 +48,293 @@ $$y = f'(a)(x-a)+f(a)$$
 
 ## Exercices
 
-### Exercice 1 — Dérivées usuelles
-
-Durée : 5 min
-
-Calcule la dérivée de chaque fonction :
-
-1. $f_1(x) = x^5$
-2. $f_2(x) = 7$
-3. $f_3(x) = 4x^3$
-4. $f_4(x) = \sqrt{x} + \dfrac{1}{x}$ (pour $x>0$)
-
-Indice : Utilise le tableau des dérivées usuelles : $(x^n)' = nx^{n-1}$, la dérivée d'une constante est $0$.
-Indice : Pour $f_3$, $(ku)' = ku'$ ; pour $f_4$, la dérivée d'une somme est la somme des dérivées.
-
-Correction :
-
-1. $f_1'(x) = 5x^4$
-2. $f_2'(x) = 0$ (fonction constante)
-3. $f_3'(x) = 4 \times 3x^2 = 12x^2$
-4. $f_4'(x) = \dfrac{1}{2\sqrt{x}} - \dfrac{1}{x^2}$
-
-### Exercice 2 — Calculer des dérivées
-
-Durée : 5 min
-
-Calcule la dérivée de chaque fonction :
-
-1. $f(x) = 3x^2 - 5x + 2$
-2. $g(x) = x^3 + \dfrac{1}{x}$
-
-Indice : Dérive chaque terme séparément : $(3x^2)' = 3 \times 2x$, $(-5x)' = -5$, $(2)' = 0$.
-Indice : $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$.
-
-Correction :
-
-1. $f'(x) = 3 \times 2x - 5 = 6x - 5$
-2. $g'(x) = 3x^2 - \dfrac{1}{x^2}$
-
-### Exercice 3 — Le taux d'accroissement
+### Exercice 1 — Le drone qui décolle
 
 Durée : 10 min
+Piments : 2
+Id : drone
 
-Soit $f(x) = x^2$ et $a = 3$.
+Un drone décolle à la verticale. Pendant les 10 premières secondes, son altitude, en mètres, est $h(t) = 0{,}5t^2 + 2t$, où $t$ est le temps en secondes.
 
-1. Calcule le taux d'accroissement $\dfrac{f(3+h)-f(3)}{h}$ pour $h \neq 0$.
-2. En déduire que $f$ est dérivable en $3$ et donner $f'(3)$.
+1. Soit $k \neq 0$ tel que $3+k \in [0\,;10]$. Montre que la vitesse moyenne entre les instants $3$ et $3+k$ est égale à $5 + 0{,}5k$.
+2. Déduis-en la vitesse du drone à l'instant $t = 3$.
+3. Calcule $h'(t)$ et retrouve ce résultat. À quel instant la vitesse atteint-elle $9$ m/s ?
 
-Indice : Développe $(3+h)^2 = 9 + 6h + h^2$.
-Indice : Simplifie par $h$, puis fais tendre $h$ vers $0$.
+Indice : La vitesse moyenne est le taux d'accroissement : $\dfrac{h(3+k)-h(3)}{k}$.
+Indice : Développe $(3+k)^2 = 9 + 6k + k^2$, puis simplifie par $k$.
+Indice : La vitesse à un instant est la limite de la vitesse moyenne quand $k$ tend vers $0$ : c'est le nombre dérivé.
 
 Correction :
 
-1. $\dfrac{(3+h)^2 - 9}{h} = \dfrac{6h + h^2}{h} = 6 + h$.
-2. Quand $h$ tend vers $0$, $6 + h$ tend vers $6$ : $f$ est dérivable en $3$ et $f'(3) = 6$ (ce qu'on retrouve avec $f'(x) = 2x$).
+1. $h(3) = 10{,}5$ et $h(3+k) = 0{,}5(9 + 6k + k^2) + 6 + 2k = 10{,}5 + 5k + 0{,}5k^2$. Donc $\dfrac{h(3+k)-h(3)}{k} = 5 + 0{,}5k$.
+2. Quand $k$ tend vers $0$, ce quotient tend vers $5$ : la vitesse est de **5 m/s**.
+3. $h'(t) = t + 2$ et $h'(3) = 5$. $t + 2 = 9$ donne $t = 7$ : la vitesse atteint $9$ m/s au bout de **7 secondes**.
 
-### Exercice 4 — Tangente
+### Exercice 2 — Corrige la copie
 
 Durée : 10 min
+Piments : 2
+Id : copie
 
-Soit $f(x) = x^2$. Donne l'équation de la tangente à la courbe au point d'abscisse $1$.
+Un élève a rendu les trois calculs suivants. Chacun contient une erreur : nomme-la, puis donne la bonne dérivée.
 
-Indice : La formule est $y = f'(a)(x-a) + f(a)$ avec $a = 1$.
-Indice : Calcule d'abord $f(1)$, puis $f'(x)$ et $f'(1)$.
+1. « $f(x) = (2x+1)\,e^{3x}$ donc $f'(x) = 2 \times 3e^{3x} = 6e^{3x}$. »
+2. « $g(x) = \dfrac{1}{x^2+1}$ donc $g'(x) = \dfrac{1}{2x}$. »
+3. « $h(x) = (5-x)^3$ donc $h'(x) = 3(5-x)^2$. »
 
-Correction :
-
-$f(1) = 1$ et $f'(x) = 2x$ donc $f'(1) = 2$.
-Équation : $y = 2(x-1) + 1$, soit $y = 2x - 1$.
-
-### Exercice 5 — Dérivée d'un produit
-
-Durée : 10 min
-
-Soit $f(x) = (2x+1)(x^2-3)$. Calcule $f'(x)$ de deux façons : avec la formule du produit, puis en développant d'abord.
-
-Indice : Pose $u(x) = 2x+1$ et $v(x) = x^2-3$, puis utilise $(uv)' = u'v + uv'$.
-Indice : En développant : $f(x) = 2x^3 + x^2 - 6x - 3$.
+Indice : La dérivée d'un produit n'est pas le produit des dérivées : $(uv)' = u'v + uv'$. Et $\left(e^{3x}\right)' = 3e^{3x}$.
+Indice : Pour $g$, utilise la formule du quotient avec $u(x) = 1$ et $v(x) = x^2+1$.
+Indice : Pour $h$ : la dérivée de $x \mapsto g(ax+b)$ est $a \times g'(ax+b)$. Ici, combien vaut $a$ ?
 
 Correction :
 
-Avec la formule : $u' = 2$, $v' = 2x$, donc $f'(x) = 2(x^2-3) + (2x+1)(2x) = 2x^2 - 6 + 4x^2 + 2x = 6x^2 + 2x - 6$.
-En développant : $f(x) = 2x^3 + x^2 - 6x - 3$, donc $f'(x) = 6x^2 + 2x - 6$. Les deux méthodes donnent le même résultat.
+1. Il a multiplié les deux dérivées. Avec $(uv)' = u'v + uv'$ : $f'(x) = 2e^{3x} + (2x+1) \times 3e^{3x} = (6x+5)\,e^{3x}$.
+2. Il a pris l'inverse de la dérivée. Avec la formule du quotient : $g'(x) = \dfrac{0 \times (x^2+1) - 1 \times 2x}{(x^2+1)^2} = -\dfrac{2x}{(x^2+1)^2}$.
+3. Il a oublié le coefficient de $x$ dans $5 - x$, qui vaut $-1$. Donc $h'(x) = -3(5-x)^2$.
 
-### Exercice 6 — Dérivée d'un quotient
-
-Durée : 10 min
-
-Soit $f(x) = \dfrac{3x-1}{x+2}$ pour $x \neq -2$. Calcule $f'(x)$ et donne son signe.
-
-Indice : Pose $u(x) = 3x-1$ et $v(x) = x+2$, puis utilise $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$.
-Indice : Un carré est toujours positif : regarde le signe du numérateur.
-
-Correction :
-
-$u' = 3$ et $v' = 1$, donc $f'(x) = \dfrac{3(x+2) - (3x-1)}{(x+2)^2} = \dfrac{7}{(x+2)^2}$.
-Le numérateur $7$ est positif et le dénominateur est un carré : $f'(x) > 0$. $f$ est croissante sur $]-\infty\,;-2[$ et sur $]-2\,;+\infty[$.
-
-### Exercice 7 — Variations
-
-Durée : 10 min
-
-Étudie les variations de $f(x) = x^2 - 4x + 1$ sur $\mathbb{R}$.
-
-Indice : Calcule $f'(x)$, puis cherche quand $f'(x) > 0$.
-Indice : Là où $f'$ change de signe, $f$ admet un extremum : calcule sa valeur.
-
-Correction :
-
-$f'(x) = 2x - 4$. $f'(x) > 0 \iff x > 2$.
-Donc $f$ est décroissante sur $]-\infty\,;2]$ et croissante sur $[2\,;+\infty[$.
-Minimum en $x = 2$ : $f(2) = 4 - 8 + 1 = -3$.
-
-### Exercice 8 — Variations d'une fonction de degré 3
+### Exercice 3 — Sans à-coup
 
 Durée : 15 min
+Piments : 2
+Id : chariot
 
-Soit $f(x) = x^3 - 12x + 5$ sur $\mathbb{R}$.
+Un chariot se déplace sur un rail. Un programme calcule sa position $p(t)$, en mètres, à l'instant $t \in [0\,;4]$, en secondes. Il change de formule à l'instant $2$ :
 
-1. Calcule $f'(x)$ et factorise-la.
-2. Dresse le tableau de signes de $f'$ puis le tableau de variations de $f$.
-3. Donne les extremums locaux de $f$.
+$$p(t) = \begin{cases} at + b & \text{si } t \leq 2 \\[4pt] \dfrac{1}{4}t^2 - \dfrac{1}{2}t + 2 & \text{si } t > 2 \end{cases}$$
 
-Indice : $f'(x) = 3x^2 - 12 = 3(x^2 - 4)$ : reconnais une identité remarquable.
-Indice : $x^2 - 4 = (x-2)(x+2)$ s'annule en $-2$ et en $2$ ; entre les racines, le signe est celui de $-3$.
+1. Le chariot ne peut pas « sauter » d'un endroit à un autre : à l'instant $2$, les deux formules doivent donner la même position. Quelle relation entre $a$ et $b$ cela impose-t-il ?
+2. On veut aussi que la vitesse soit la même juste avant et juste après l'instant $2$. Détermine $a$ et $b$.
+3. À quel instant la vitesse vaut-elle $1$ m/s ? Où se trouve alors le chariot ?
+
+Indice : Remplace $t$ par $2$ dans les deux formules.
+Indice : La vitesse est la dérivée de la position : dérive chaque formule, puis compare en $t = 2$.
 
 Correction :
 
-1. $f'(x) = 3x^2 - 12 = 3(x-2)(x+2)$.
-2. $f'(x) > 0$ sur $]-\infty\,;-2[$ et sur $]2\,;+\infty[$, $f'(x) < 0$ sur $]-2\,;2[$. Donc $f$ est croissante sur $]-\infty\,;-2]$, décroissante sur $[-2\,;2]$, croissante sur $[2\,;+\infty[$.
-3. Maximum local : $f(-2) = -8 + 24 + 5 = 21$. Minimum local : $f(2) = 8 - 24 + 5 = -11$.
+1. En $t = 2$, la deuxième formule donne $1 - 1 + 2 = 2$. Il faut donc $2a + b = 2$.
+2. La vitesse vaut $a$ avant l'instant $2$, puis $\dfrac{1}{2}t - \dfrac{1}{2}$, soit $\dfrac{1}{2}$ en $t = 2$. Il faut donc $a = \dfrac{1}{2}$, puis $b = 2 - 2a = 1$.
+3. Avant l'instant $2$, la vitesse vaut $\dfrac{1}{2}$ m/s. Après, $\dfrac{1}{2}t - \dfrac{1}{2} = 1$ donne $t = 3$ s. Le chariot est alors à $p(3) = \dfrac{9}{4} - \dfrac{3}{2} + 2 = 2{,}75$ m.
 
-### Exercice 9 — Tangentes passant par un point ⭐
+### Exercice 4 — Attention, c'est la dérivée !
+
+Durée : 15 min
+Piments : 2
+Id : lecture-derivee
+
+Cette courbe est celle de la **dérivée** $f'$ d'une fonction $f$ définie sur $[-2\,;5]$. On sait que $f(0) = 1$.
+
+![Courbe de la dérivée de f sur l'intervalle de -2 à 5 : une parabole tournée vers le bas qui part du point (-2 ; -2,5), coupe l'axe des abscisses en -1 et en 3, passe par (0 ; 1,5), a son sommet en (1 ; 2) et finit en (5 ; -6)](images/derivee-lecture.svg)
+
+1. Donne le sens de variation de $f$ sur $[-2\,;5]$.
+2. Pour quelles valeurs de $x$ dans $]-2\,;5[$ la fonction $f$ a-t-elle un extremum local ? Est-ce un minimum ou un maximum ?
+3. Lis $f'(0)$, puis donne l'équation de la tangente à la courbe de $f$ au point d'abscisse $0$.
+4. Range dans l'ordre croissant $f(-1)$, $f(0)$ et $f(3)$.
+
+Indice : Ne regarde pas si la courbe monte ou descend, mais si elle est au-dessus ou au-dessous de l'axe : c'est le **signe** de $f'$ qui compte.
+Indice : La tangente a pour équation $y = f'(0)(x-0) + f(0)$.
+
+Correction :
+
+1. $f'$ est négative sur $[-2\,;-1]$, positive sur $[-1\,;3]$, négative sur $[3\,;5]$. Donc $f$ est décroissante sur $[-2\,;-1]$, croissante sur $[-1\,;3]$, décroissante sur $[3\,;5]$.
+2. $f'$ s'annule en changeant de signe en $-1$ (de $-$ à $+$ : **minimum** local) et en $3$ (de $+$ à $-$ : **maximum** local).
+3. $f'(0) = 1{,}5$ et $f(0) = 1$ : la tangente a pour équation $y = 1{,}5x + 1$.
+4. $f$ est strictement croissante sur $[-1\,;3]$, donc $f(-1) < f(0) < f(3)$.
+
+### Exercice 5 — Lisse ou anguleux ?
+
+Durée : 15 min
+Piments : 3
+Id : anguleux
+
+On considère les fonctions $u$ et $v$ définies sur $\mathbb{R}$ par $u(x) = |x-3|$ et $v(x) = x\,|x|$.
+
+1. Étudie le taux d'accroissement de $u$ en $3$, pour $h < 0$ puis pour $h > 0$. La fonction $u$ est-elle dérivable en $3$ ?
+2. Montre que $v$ est dérivable en $0$ et donne $v'(0)$.
+3. Que voit-on sur la courbe de $u$ au point d'abscisse $3$ ? Et sur celle de $v$ au point d'abscisse $0$ ?
+
+Indice : $|h| = h$ si $h \geq 0$ et $|h| = -h$ si $h < 0$.
+Indice : Pour $u$, le quotient est $\dfrac{|h|}{h}$ : donne sa valeur dans chaque cas.
+
+Correction :
+
+1. $\dfrac{u(3+h)-u(3)}{h} = \dfrac{|h|}{h}$, égal à $-1$ si $h < 0$ et à $1$ si $h > 0$. Le quotient ne tend pas vers un seul nombre : $u$ n'est **pas dérivable** en $3$.
+2. $\dfrac{v(h)-v(0)}{h} = \dfrac{h\,|h|}{h} = |h|$, qui tend vers $0$. Donc $v$ est dérivable en $0$ et $v'(0) = 0$.
+3. La courbe de $u$ a un « coin » (un point anguleux) en $(3\,;0)$. Celle de $v$ est lisse en $0$ : sa tangente en $(0\,;0)$ est l'axe des abscisses.
+
+### Exercice 6 — Une tangente qui traverse
+
+Durée : 15 min
+Piments : 3
+Id : tangente-cube
+
+On note $\Gamma$ la courbe de la fonction cube et $T$ sa tangente au point d'abscisse $1$.
+
+1. Détermine l'équation de $T$.
+2. Vérifie que $x^3 - 3x + 2 = (x-1)^2(x+2)$.
+3. Étudie la position de $\Gamma$ par rapport à $T$. Une tangente peut-elle recouper sa courbe ?
+
+Indice : Pour la position, étudie le signe de la différence $x^3 - (3x-2)$.
+Indice : Un carré est toujours positif ou nul : le signe de $(x-1)^2(x+2)$ est celui de $x+2$, sauf en $1$ où le produit est nul.
+
+Correction :
+
+1. La dérivée $3x^2$ vaut $3$ en $1$ : $T$ a pour équation $y = 3(x-1) + 1 = 3x - 2$.
+2. $(x-1)^2(x+2) = (x^2-2x+1)(x+2) = x^3 + 2x^2 - 2x^2 - 4x + x + 2 = x^3 - 3x + 2$.
+3. L'écart $x^3 - (3x-2)$ vaut $(x-1)^2(x+2)$. $\Gamma$ est au-dessous de $T$ sur $]-\infty\,;-2[$ et au-dessus sur $]-2\,;+\infty[$, sauf en $1$ où elle la touche. **Oui**, une tangente peut recouper sa courbe : ici au point $(-2\,;-8)$.
+
+### Exercice 7 — La boîte d'un litre
+
+Durée : 25 min
+Piments : 3
+Id : boite
+
+Dans une feuille de carton de $30$ cm sur $20$ cm, on découpe à chaque coin un carré de côté $x$ cm, puis on plie pour former une boîte sans couvercle.
+
+![Rectangle de 30 cm sur 20 cm avec un carré de côté x à enlever dans chaque coin ; le rectangle en pointillés au centre est le fond de la boîte](images/boite-patron.svg)
+
+1. À quel intervalle $x$ appartient-il (en acceptant les cas limites où la boîte est plate) ? Montre que le volume, en cm³, est $V(x) = 4x^3 - 100x^2 + 600x$.
+2. Étudie les variations de $V$. Quel découpage donne le plus grand volume ? Arrondis au millimètre.
+3. Vérifie que $V(x) - 1000 = 4(x-5)(x^2-20x+50)$.
+4. Quels découpages donnent une boîte d'exactement un litre ($1000$ cm³) ?
+
+Indice : Le fond mesure $30-2x$ sur $20-2x$, et la hauteur est $x$.
+Indice : $V'(x) = 12x^2 - 200x + 600 = 4(3x^2 - 50x + 150)$ : calcule le discriminant de $3x^2 - 50x + 150$.
+Indice : Un produit est nul si l'un de ses facteurs est nul. Ne garde que les solutions comprises entre $0$ et $10$.
+
+Correction :
+
+1. On retire deux carrés sur le côté de $20$ cm, donc $0 \leq x \leq 10$. $V(x) = x(30-2x)(20-2x) = x(600 - 100x + 4x^2) = 4x^3 - 100x^2 + 600x$.
+2. $V'(x) = 4(3x^2 - 50x + 150)$, avec $\Delta = 2500 - 1800 = 700$. Racines : $\dfrac{25-5\sqrt{7}}{3} \approx 3{,}92$ et $\dfrac{25+5\sqrt{7}}{3} \approx 12{,}74$, qui dépasse $10$. Sur $[0\,;10]$, $V'$ est positive avant la première racine, négative ensuite : $V$ est croissante, puis décroissante. Le volume est maximal pour $x \approx$ **3,9 cm** ; il vaut environ $1056$ cm³.
+3. $4(x-5)(x^2-20x+50) = 4(x^3 - 25x^2 + 150x - 250) = 4x^3 - 100x^2 + 600x - 1000$.
+4. $x = 5$, ou $x^2 - 20x + 50 = 0$, soit $x = 10 - 5\sqrt{2}$ ou $x = 10 + 5\sqrt{2}$, qui dépasse $10$. Deux découpages conviennent : **5 cm** et $10 - 5\sqrt{2} \approx$ **2,9 cm**.
+
+### Exercice 8 — Polynôme contre exponentielle
+
+Durée : 15 min
+Piments : 3
+Id : poly-expo
+
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = (x^2-3)\,e^x$.
+
+1. Montre que $f'(x) = (x-1)(x+3)\,e^x$.
+2. Dresse le tableau de variations de $f$, avec les valeurs exactes des extremums locaux.
+3. Donne l'équation de la tangente à la courbe de $f$ au point d'abscisse $0$.
+4. Montre que, pour tout $x \geq -3$, $f(x) \geq -2e$.
+
+Indice : Utilise $(uv)' = u'v + uv'$ et $(e^x)' = e^x$, puis mets $e^x$ en facteur.
+Indice : $e^x$ est toujours strictement positif : $f'(x)$ a le signe de $(x-1)(x+3)$.
+Indice : Pour la question 4, lis le minimum de $f$ sur $[-3\,;+\infty[$ dans le tableau.
+
+Correction :
+
+1. $f'(x) = 2x\,e^x + (x^2-3)\,e^x = (x^2+2x-3)\,e^x$, et $(x-1)(x+3) = x^2 + 2x - 3$.
+2. Voir le tableau en dessous. Maximum local : $f(-3) = 6e^{-3}$. Minimum local : $f(1) = -2e$.
+3. $f(0) = -3$ et $f'(0) = -3$ : $y = -3x - 3$.
+4. Sur $[-3\,;+\infty[$, $f$ décroît jusqu'en $1$, puis croît : son minimum est $f(1) = -2e$. Donc $f(x) \geq -2e$.
+
+| $x$ | $-\infty$ | | $-3$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $f'(x)$ | | $+$ | $0$ | $-$ | $0$ | $+$ | |
+| $f(x)$ | | ↗ | $6e^{-3}$ | ↘ | $-2e$ | ↗ | |
+
+### Exercice 9 — Le centre caché
 
 Durée : 20 min
+Piments : 3
+Id : centre
+
+Soit $f$ la fonction définie pour $x \neq 2$ par $f(x) = \dfrac{x^2-3x+6}{x-2}$, et $\mathcal{C}$ sa courbe.
+
+1. Montre que, pour tout $x \neq 2$, $f(x) = x - 1 + \dfrac{4}{x-2}$.
+2. Montre que $f'(x) = \dfrac{x(x-4)}{(x-2)^2}$ et donne les variations de $f$.
+3. Donne les extremums locaux de $f$. Le maximum local est-il plus grand que le minimum local ?
+4. Montre que, pour tout réel $h \neq 0$, $f(2+h) + f(2-h) = 2$. Qu'en déduit-on pour $\mathcal{C}$ ?
+
+Indice : Pour la question 1, pars du membre de droite et mets tout sur $x-2$.
+Indice : Le signe de $f'(x)$ est celui de $x(x-4)$. Attention, $f$ n'est pas définie en $2$ : donne les variations de chaque côté.
+Indice : Pour la question 4, utilise l'écriture de la question 1. Que dire du milieu des points d'abscisses $2+h$ et $2-h$ ?
+
+Correction :
+
+1. $x - 1 + \dfrac{4}{x-2} = \dfrac{(x-1)(x-2)+4}{x-2} = \dfrac{x^2-3x+6}{x-2} = f(x)$.
+2. $f'(x) = \dfrac{(2x-3)(x-2)-(x^2-3x+6)}{(x-2)^2} = \dfrac{x^2-4x}{(x-2)^2} = \dfrac{x(x-4)}{(x-2)^2}$. $f$ est croissante sur $]-\infty\,;0]$, décroissante sur $[0\,;2[$, décroissante sur $]2\,;4]$, croissante sur $[4\,;+\infty[$.
+3. Maximum local : $f(0) = -3$. Minimum local : $f(4) = 5$. Le maximum local est **plus petit** que le minimum local ! C'est possible, car la courbe est coupée en deux morceaux.
+4. $f(2+h) = 1 + h + \dfrac{4}{h}$ et $f(2-h) = 1 - h - \dfrac{4}{h}$ : la somme vaut $2$. Les points d'abscisses $2+h$ et $2-h$ ont toujours pour milieu le point $(2\,;1)$ : $\mathcal{C}$ est **symétrique par rapport à ce point**.
+
+### Exercice 10 — Le bon paramètre
+
+Durée : 20 min
+Piments : 4
+Id : parametre
+
+Pour tout réel $m$, on pose $g_m(x) = x^3 + mx^2 + 3x$ sur $\mathbb{R}$.
+
+1. Étudie les variations de $g_0$, puis celles de $g_5$.
+2. Pour quelles valeurs de $m$ la fonction $g_m$ est-elle strictement croissante sur $\mathbb{R}$ ?
+
+Indice : $m$ est un nombre fixé : dérive par rapport à $x$. $g_m'(x) = 3x^2 + 2mx + 3$.
+Indice : $g_m'$ est un trinôme : calcule son discriminant en fonction de $m$.
+Indice : Un trinôme $ax^2+bx+c$ avec $a > 0$ reste positif ou nul sur $\mathbb{R}$ exactement quand $\Delta \leq 0$.
+
+Correction :
+
+1. $g_0'(x) = 3x^2 + 3 > 0$ : $g_0$ est strictement croissante. $g_5'(x) = 3x^2 + 10x + 3 = (3x+1)(x+3)$ : $g_5$ est croissante sur $]-\infty\,;-3]$, décroissante sur $\left[-3\,;-\dfrac{1}{3}\right]$, croissante sur $\left[-\dfrac{1}{3}\,;+\infty\right[$.
+2. $\Delta = 4m^2 - 36$. Si $-3 < m < 3$, $\Delta < 0$ et $g_m' > 0$ : $g_m$ est strictement croissante. Si $m = 3$, $g_3'(x) = 3(x+1)^2$ ; si $m = -3$, $g_{-3}'(x) = 3(x-1)^2$ : la dérivée ne s'annule qu'en un point et reste positive de chaque côté, donc $g_m$ est encore strictement croissante. Sinon, $\Delta > 0$ et $g_m'$ est négative entre ses deux racines : $g_m$ n'est pas croissante. Réponse : $m \in [-3\,;3]$.
+
+### Exercice 11 — Au plus près
+
+Durée : 25 min
+Piments : 4
+Id : distance
+
+Dans un repère orthonormé, $\mathcal{P}$ est la parabole d'équation $y = x^2$ et $A$ le point de coordonnées $(3\,;0)$. Pour tout réel $x$, on note $M$ le point de $\mathcal{P}$ d'abscisse $x$.
+
+1. Exprime $AM^2$ en fonction de $x$. On note $d(x)$ cette expression.
+2. Montre que $d'(x) = 2(x-1)(2x^2+2x+3)$.
+3. Quel point de la parabole est le plus proche de $A$ ? À quelle distance se trouve-t-il ?
+4. Montre qu'en ce point, la tangente à $\mathcal{P}$ est perpendiculaire à la droite $(AM)$.
+
+Indice : $AM^2 = (x_M - x_A)^2 + (y_M - y_A)^2$, avec $M(x\,;x^2)$.
+Indice : Pour la question 2, développe l'expression proposée et compare. Le trinôme $2x^2+2x+3$ a un discriminant négatif.
+Indice : Un vecteur directeur de la tangente est $\vec{u}(1\,;2)$ : calcule $\vec{u} \cdot \overrightarrow{AM}$.
+
+Correction :
+
+1. $d(x) = (x-3)^2 + (x^2)^2 = x^4 + x^2 - 6x + 9$.
+2. $d'(x) = 4x^3 + 2x - 6$, et $2(x-1)(2x^2+2x+3) = 2(2x^3 + x - 3) = 4x^3 + 2x - 6$.
+3. $2x^2+2x+3$ a pour discriminant $-20$ et son coefficient de $x^2$ est positif : il est toujours strictement positif. $d'(x)$ a donc le signe de $x-1$, et $d$ a son minimum en $1$. Une distance est positive, donc $AM$ est minimale en même temps que $AM^2$. Le point le plus proche est $M(1\,;1)$, avec $AM = \sqrt{d(1)} = \sqrt{5}$.
+4. La tangente en $M$ a pour pente $2 \times 1 = 2$ : $\vec{u}(1\,;2)$ la dirige. $\overrightarrow{AM}(-2\,;1)$. $\vec{u} \cdot \overrightarrow{AM} = 1 \times (-2) + 2 \times 1 = 0$ : les droites sont **perpendiculaires**.
+
+### Exercice 12 — La vidéo qui fait le buzz
+
+Durée : 25 min
+Piments : 4
+Id : video
+
+Une vidéo est mise en ligne. Son nombre total de vues, en milliers, $t$ jours après la mise en ligne, est modélisé pour $t \geq 0$ par :
+
+$$N(t) = \frac{20}{1 + 19e^{-0{,}5t}}$$
+
+1. Combien de vues la vidéo a-t-elle au départ ?
+2. Montre que $N'(t) = \dfrac{190e^{-0{,}5t}}{\left(1+19e^{-0{,}5t}\right)^2}$ et déduis-en les variations de $N$.
+3. Explique pourquoi, selon ce modèle, la vidéo n'atteindra jamais $20\,000$ vues.
+4. Calcule $N'(2)$, $N'(6)$ et $N'(10)$ à $0{,}1$ près. Un ami affirme : « Ta vidéo gagne des vues de plus en plus vite, tous les jours. » Que lui répondre ?
+
+Indice : $\left(e^{at}\right)' = a\,e^{at}$, donc $\left(e^{-0{,}5t}\right)' = -0{,}5e^{-0{,}5t}$.
+Indice : Utilise la formule du quotient avec $u(t) = 20$ et $v(t) = 1 + 19e^{-0{,}5t}$.
+Indice : $N'(t)$ est le **rythme** à l'instant $t$, en milliers de vues par jour.
+
+Correction :
+
+1. $N(0) = \dfrac{20}{1+19} = 1$ : **1 000 vues**.
+2. $v'(t) = -9{,}5e^{-0{,}5t}$, donc $N'(t) = \dfrac{0 \times v(t) - 20 \times (-9{,}5e^{-0{,}5t})}{v(t)^2} = \dfrac{190e^{-0{,}5t}}{\left(1+19e^{-0{,}5t}\right)^2}$. Une exponentielle est strictement positive : $N'(t) > 0$, donc $N$ est strictement croissante.
+3. $19e^{-0{,}5t} > 0$, donc le dénominateur est strictement supérieur à $1$ et $N(t) < 20$ pour tout $t$.
+4. $N'(2) \approx 1{,}1$ ; $N'(6) \approx 2{,}5$ ; $N'(10) \approx 1{,}0$. L'ami se trompe : au bout de 2 jours, elle gagne des vues au rythme d'environ $1\,100$ par jour ; au bout de 6 jours, $2\,500$ ; au bout de 10 jours, seulement $1\,000$. Le total augmente toujours, mais **de moins en moins vite** à la fin.
+
+### Exercice 13 — Tangentes passant par un point ⭐
+
+Durée : 20 min
+Id : 8
 
 Soit $f(x) = x^2$ et $\mathcal{C}$ sa courbe. On cherche les tangentes à $\mathcal{C}$ qui passent par le point $A(1\,;-3)$.
 
@@ -197,9 +352,10 @@ Correction :
 2. $A$ est sur la tangente si $-3 = 2a \times 1 - a^2$, soit $a^2 - 2a - 3 = 0$. $\Delta = 4 + 12 = 16$, donc $a = \dfrac{2 - 4}{2} = -1$ ou $a = \dfrac{2 + 4}{2} = 3$.
 3. Pour $a = -1$ : $y = -2x - 1$. Pour $a = 3$ : $y = 6x - 9$. Il y a **deux tangentes** qui passent par $A$.
 
-### Exercice 10 — Dérivable ou pas en 0 ? ⭐
+### Exercice 14 — Dérivable ou pas en 0 ? ⭐
 
 Durée : 20 min
+Id : 9
 
 1. Avec le taux d'accroissement, montre que $g(x) = \sqrt{x}$ n'est **pas** dérivable en $0$.
 2. Soit $f(x) = x\sqrt{x}$ sur $[0\,;+\infty[$. Montre que $f$ est dérivable en $0$ et donne $f'(0)$.
@@ -475,14 +631,15 @@ Pour étudier les variations de $f$, on calcule d'abord sa [[dérivée]] $f'(x)$
 - **Tangente** en $a$ : $y=f'(a)(x-a)+f(a)$.
 
 ### Dérivées usuelles
-| $f(x)$ | $k$ | $x$ | $x^2$ | $x^n$ | $\dfrac1x$ | $\sqrt x$ |
-|---|---|---|---|---|---|---|
-| $f'(x)$ | $0$ | $1$ | $2x$ | $nx^{n-1}$ | $-\dfrac1{x^2}$ | $\dfrac1{2\sqrt x}$ |
+| $f(x)$ | $k$ | $x$ | $x^2$ | $x^n$ | $\dfrac1x$ | $\sqrt x$ | $e^x$ |
+|---|---|---|---|---|---|---|---|
+| $f'(x)$ | $0$ | $1$ | $2x$ | $nx^{n-1}$ | $-\dfrac1{x^2}$ | $\dfrac1{2\sqrt x}$ | $e^x$ |
 
 ### Opérations
 - $(u+v)'=u'+v'$ et $(ku)'=ku'$
 - $(uv)'=u'v+uv'$
 - $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$
+- $\left(g(ax+b)\right)'=a\,g'(ax+b)$ et $\left(e^{ax+b}\right)'=a\,e^{ax+b}$
 
 ### Dérivée et variations
 - $f'>0$ sur un intervalle : $f$ **croissante** ; $f'<0$ : $f$ **décroissante**.
