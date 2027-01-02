@@ -1,0 +1,25 @@
+# 1. Vérificateur de chapitres : se lance à chaque modification du dossier contenu/.
+#    Si un chapitre est cassé, le contrôle devient rouge et GitHub t'envoie un e-mail
+#    avec le fichier et la ligne à corriger.
+name: Vérifier les chapitres
+
+on:
+  push:
+    paths: ["contenu/**", ".github/scripts/verifier_contenu.py"]
+  pull_request:
+    paths: ["contenu/**", ".github/scripts/verifier_contenu.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier contenu/
+        run: python .github/scripts/verifier_contenu.py --github
